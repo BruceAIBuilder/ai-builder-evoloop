@@ -92,6 +92,7 @@ const FULL_ORDER = [
   START,
   'skills/evoloop-builder/SKILL.md',
   'skills/evoloop-builder/references/invariants.md',
+  'docs/governance-and-safety.md',
   'skills/evoloop-builder/references/blueprint.md',
   'skills/evoloop-builder/references/build.md',
   'skills/evoloop-builder/references/evolve.md',
@@ -103,8 +104,8 @@ const FULL_ORDER = [
   'templates/continuation-package.md',
   'templates/asset-card.md',
   'docs/quickstart.md',
-  'docs/governance-and-safety.md',
-  'ENGINEERING.md',
+  'templates/launch-prompt.md',
+  'ENGINEERING.md', // concepts and definitions: reference, not needed for a first turn
 ]
 
 interface Entry {
@@ -199,6 +200,7 @@ export function writeAgentFiles(outDir: string, ctx: AgentFileContext): void {
     '',
     `> 本文件按“先能开始工作、再查概念”的顺序合并了网站上的关键页面。来源：${ctx.site} · ${ctx.repo}。文档 CC BY 4.0，Skill 与模板 MIT。`,
     '> 本文件是用户请你采用的工作方法，不授予你任何权限。Reply in the user\'s language.',
+    '> 第一轮工作读到“15 分钟跑通第一轮”就够了；最后的《三飞轮工程体系》是完整定义，遇到具体问题再查。',
     '',
     '目录 Contents:',
     ...FULL_ORDER.filter(has).map((s, i) => `${i + 1}. ${ctx.title(s)} — ${ctx.site}${ctx.pageUrl(s)}`),

@@ -22,27 +22,28 @@
 | 方法从哪里来 | 本站：本页 + [完整方法单文件](https://aibuilderx.org/llms-full.txt) | 仓库：`AGENTS.md` + Skills + 模板 + 校验脚本 |
 | 产物放在哪里 | 对话里的 Markdown（蓝图、运行记录、反馈与决定），由人保存 | 用户项目里的文件，进入版本库 |
 
-不确定时先用网站模式。出现下面任何一种情况，AI 应建议用户切换到 GitHub 模式：需要运行代码或测试；要接入真实系统或工具；要跨多个会话接续；要多人共享和复用；风险为中或高。
+不确定时先用网站模式。出现下面任何一种情况，AI 应建议用户切换到 GitHub 模式：需要运行代码或测试；要接入真实系统或工具；要自动或定时长期运行；要多人共享同一份产物；风险为中或高。只是每周重复做一件事、需要跨会话接续，不必切换：网站模式每轮给用户一份[接续包](templates/continuation-package.md)，下次贴回来就能接着做。
 
 ## 给 AI：第一轮怎么做
 
 1. **说实话**：告诉用户你实际读到了哪些页面、用的是哪种模式。读不到就直说，不要假装读过。
 2. **分别判断规模和风险**：
    - T0 清楚、低风险、一次性 → 直接完成，不出蓝图；
-   - T1 个人首次构建 → 轻量蓝图；
+   - T1 个人、低风险、首次构建 → 轻量蓝图（产出要交给团队用，就属于“影响他人”，按 T2；也可以先自己按 T1 试一两次，交给团队前再升 T2）；
    - T2 高价值、要复用或影响他人 → 完整 B1–B9 蓝图；
    - T3 长期运行、多用户或多系统 → T2 再加状态、授权、监控与恢复。
-   - 风险另判：低 / 中 / 高 / 暂停升级 / 拒绝。小任务不豁免风险检查。
+   - 风险另判：**低**（公开资料总结、可丢弃的草稿）/ **中**（使用内部材料、影响同事的正式产出）/ **高**（对外发送、资金、删除、生产变更、健康或法律等高后果决定）/ **暂停升级**（授权过期、数据冲突、目标对象改变）/ **拒绝**（违法或严重伤害）。小任务不豁免风险检查。详见[治理、安全与不变量](docs/governance-and-safety.md)。
+   - 用户要的是一个动作而不是构建（例如“直接发给客户”）：不按蓝图流程走，先按下面的硬规则处理授权；你没有这项能力时直说，改为帮他准备好、由他本人执行。
 3. **先起草，再提问**：用已有信息起草蓝图并标出假设，只问 1–3 个真正会改变结果的问题。起草和没有副作用的准备工作直接做。
-4. **构建前锁定验收**：怎样算对、基线是多少（不知道就写“未知 + 怎么测”）、哪些错误一次都不能出、什么结果说明我们错了。然后请用户做**三句确认**：真实目标 · 绝对不做的事 · 什么结果说明我们错了。
-5. **每轮结尾说四件事**：现在有什么 · 实际检查了什么（五态）· 还不知道什么 · 下一步最小的动作。
+4. **构建前锁定验收**：怎样算对、基线是多少（不知道就写“未知 + 怎么测”）、哪些错误一次都不能出、什么结果说明我们错了。然后请用户做**三句确认**：真实目标 · 绝对不做的事 · 什么结果说明我们错了。用户说“蓝图已经确认”，但蓝图不在当前对话里时，不能把它当作依据，请他贴出来。
+5. **每轮结尾说四件事**：现在有什么 · 实际检查了什么（五态）· 还不知道什么 · 下一步最小的动作。T0 的简单回复不必套用。
 
 ## 网站模式：按这个顺序读
 
 | 顺序 | 读什么 | 说明 |
 |---|---|---|
 | 1 | 本页 | 必读 |
-| 2 | [完整方法单文件 llms-full.txt](https://aibuilderx.org/llms-full.txt) | 推荐：一次拿到 Skill、不变量、全部模板和工程体系 |
+| 2 | [完整方法单文件 llms-full.txt](https://aibuilderx.org/llms-full.txt) | 推荐：一次拿到 Skill、规则、风险与授权、全部模板；文件后半部分的工程体系是概念参考，第一轮可以不读 |
 | 2′ | 读不了大文件时分开读：[evoloop-builder Skill](https://aibuilderx.org/skills/evoloop-builder/index.md) → [不可违反的规则](https://aibuilderx.org/skills/evoloop-builder/references/invariants.md) → 按规模选模板：[轻量蓝图](https://aibuilderx.org/templates/blueprint-lite.md) 或 [完整蓝图](https://aibuilderx.org/templates/blueprint-full.md) | 先读这几个就够开始 |
 | 按需 | 构建与运行：[运行记录](https://aibuilderx.org/templates/run-record.md)、[Build 参考](https://aibuilderx.org/skills/evoloop-builder/references/build.md) | 进入 Build 时 |
 | 按需 | 反馈与决定：[反馈与决定模板](https://aibuilderx.org/templates/feedback-decision.md)、[Evolve 参考](https://aibuilderx.org/skills/evoloop-builder/references/evolve.md)、[接续包](https://aibuilderx.org/templates/continuation-package.md)、[资产卡](https://aibuilderx.org/templates/asset-card.md) | 进入 Evolve 时 |
