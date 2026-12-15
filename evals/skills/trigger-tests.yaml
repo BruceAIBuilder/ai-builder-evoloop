@@ -1,0 +1,27 @@
+# Skill trigger tests: does the agent load the right skill (and only it)?
+version: "0.1"
+status: not_run
+skills:
+  evoloop-builder:
+    should_trigger:
+      - "用三飞轮帮我把客服 FAQ 做成一个知识问答助手"
+      - "Help me build an agent that triages our support tickets, and tell me how we'd know it works"
+      - "我想用 AI 自动化每周的数据核对，帮我做个蓝图"
+      - "Evaluate whether our summarization prompt actually saves time"
+    should_not_trigger:
+      - "今天北京天气怎么样"
+      - "把这段话翻译成日语"
+      - "帮我把上次的实践写成案例提交到仓库"   # → evoloop-case-writer
+  evoloop-case-writer:
+    should_trigger:
+      - "帮我把这次周报助手的实践整理成 EvoLoop 案例"
+      - "I want to submit our pilot as a best-practice case to the evoloop repo"
+    should_not_trigger:
+      - "帮我设计一个周报助手"                  # → evoloop-builder
+      - "Review PR #12's case"                   # → evoloop-case-reviewer
+  evoloop-case-reviewer:
+    should_trigger:
+      - "评审一下 cases/2026-xxx 这个案例"
+      - "Triage the open case PRs and recommend statuses"
+    should_not_trigger:
+      - "帮我写一个案例"                         # → evoloop-case-writer

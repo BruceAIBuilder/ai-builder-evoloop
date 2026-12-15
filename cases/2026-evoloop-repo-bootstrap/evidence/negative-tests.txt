@@ -1,0 +1,20 @@
+# python scripts/test_validator.py  (2026-12-15T02:07Z)
+PASS  rejects: value gate on offline trial
+PASS  rejects: E3 without real business run
+PASS  rejects: adoption claimed on offline replay
+PASS  rejects: built but has run scope
+PASS  rejects: usage outcome without adoption
+PASS  rejects: pass check without evidence
+PASS  rejects: reusable asset without tests
+PASS  rejects: asset gate without reusable asset
+PASS  rejects: practice gate on offline trial
+PASS  rejects: no publication permission
+PASS  rejects: personal data flagged
+PASS  rejects: example with non-synthetic data
+PASS  rejects: verified without assessment
+PASS  rejects: unknown enum
+PASS  rejects: missing evidence file
+PASS  rejects: E4 without measured baseline
+PASS  rejects: GitHub token in a case file
+
+17/17 negative tests passed

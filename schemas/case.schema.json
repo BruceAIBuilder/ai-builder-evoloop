@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/BruceAIBuilder/ai-builder-evoloop/schemas/case.schema.json",
+  "title": "AI Builder EvoLoop Case",
+  "description": "Machine-readable record of one EvoLoop practice (Blueprint → Build → Evolve). Structural contract only: honesty rules that span fields are enforced by scripts/validate.py.",
+  "type": "object",
+  "required": ["schema_version", "case_id", "title", "summary", "language", "example", "submitted_at", "authors", "review", "context", "harness", "blueprint", "build", "evolve", "assets", "evidence", "rights", "ai_disclosure"],
+  "additionalProperties": false,
+  "$defs": {
+    "check_state": {"enum": ["pass", "fail", "not_checked", "tool_error", "not_applicable"]},
+    "gate_state": {"enum": ["pass", "fail", "not_checked", "in_progress"]},
+    "evidence_level": {"enum": ["E0", "E1", "E2", "E3", "E4", "E5"]},
+    "nonempty": {"type": "string", "minLength": 1},
+    "strlist": {"type": "array", "items": {"type": "string"}}
+  },
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "case_id": {"type": "string", "pattern": "^[0-9]{4}-[a-z0-9]+(-[a-z0-9]+)*$"},
+    "title": {"$ref": "#/$defs/nonempty"},
+    "summary": {"$ref": "#/$defs/nonempty"},
+    "language": {"type": "string", "minLength": 2},
+    "example": {"type": "boolean"},
+    "submitted_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "authors": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["handle", "role"], "additionalProperties": false,
+        "properties": {
+          "handle": {"$ref": "#/$defs/nonempty"},
+          "role": {"enum": ["builder", "domain_expert", "maintainer", "reviewer"]}
+        }
+      }
+    },
+    "review": {
+      "type": "object", "required": ["status", "reviewers", "evidence_level_assessed"], "additionalProperties": false,
+      "properties": {
+        "status": {"enum": ["submitted", "in_review", "needs_changes", "accepted", "verified", "featured", "withdrawn"]},
+        "reviewers": {"$ref": "#/$defs/strlist"},
+        "evidence_level_assessed": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/evidence_level"}]}
+      }
+    },
+    "context": {
+      "type": "object", "required": ["domain", "archetype", "task_scale", "risk", "run_level", "setting"], "additionalProperties": false,
+      "properties": {
+        "domain": {"$ref": "#/$defs/nonempty"},
+        "archetype": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["A", "B", "C", "D", "E"]}},
+        "task_scale": {"enum": ["TASK-T0", "TASK-T1", "TASK-T2", "TASK-T3"]},
+        "risk": {"enum": ["low", "medium", "high"]},
+        "run_level": {"enum": ["RUN-L0", "RUN-L1", "RUN-L2", "RUN-L3", "RUN-L4"]},
+        "setting": {"enum": ["personal", "team", "organization", "customer", "open_source"]}
+      }
+    },
+    "harness": {
+      "type": "object", "required": ["tools", "models", "structure", "skills_used"], "additionalProperties": false,
+      "properties": {
+        "tools": {"$ref": "#/$defs/strlist"},
+        "models": {"$ref": "#/$defs/strlist"},
+        "structure": {"enum": ["S0", "S1", "S2", "S3"]},
+        "skills_used": {"$ref": "#/$defs/strlist"}
+      }
+    },
+    "blueprint": {
+      "type": "object", "required": ["problem", "beneficiary", "alternatives_considered", "success_criteria", "critical_errors", "baseline", "three_sentences"], "additionalProperties": false,
+      "properties": {
+        "problem": {"$ref": "#/$defs/nonempty"},
+        "beneficiary": {"$ref": "#/$defs/nonempty"},
+        "alternatives_considered": {"$ref": "#/$defs/strlist"},
+        "success_criteria": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "critical_errors": {"$ref": "#/$defs/strlist"},
+        "baseline": {
+          "type": "object", "required": ["status", "description"], "additionalProperties": false,
+          "properties": {
+            "status": {"enum": ["measured", "estimated", "unknown"]},
+            "description": {"type": "string"}
+          }
+        },
+        "three_sentences": {
+          "type": "object", "required": ["goal", "never", "wrong_if"], "additionalProperties": false,
+          "properties": {
+            "goal": {"$ref": "#/$defs/nonempty"},
+            "never": {"$ref": "#/$defs/nonempty"},
+            "wrong_if": {"$ref": "#/$defs/nonempty"}
+          }
+        }
+      }
+    },
+    "build": {
+      "type": "object", "required": ["artifact_state", "run_scope", "adoption", "checks", "cost"], "additionalProperties": false,
+      "properties": {
+        "artifact_state": {"enum": ["built", "trialed", "real_use", "reusable"]},
+        "run_scope": {"enum": ["none", "offline_replay", "live_shadow", "real_business"]},
+        "adoption": {"enum": ["none", "pilot", "formal"]},
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["id", "kind", "status", "evidence"], "additionalProperties": false,
+            "properties": {
+              "id": {"$ref": "#/$defs/nonempty"},
+              "kind": {"enum": ["rule", "fact", "expert", "real_effect", "security"]},
+              "status": {"$ref": "#/$defs/check_state"},
+              "evidence": {"$ref": "#/$defs/strlist"},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "cost": {
+          "type": "object", "required": ["human_hours", "money", "notes"], "additionalProperties": false,
+          "properties": {
+            "human_hours": {"type": ["number", "null"], "minimum": 0},
+            "money": {"type": ["string", "number", "null"]},
+            "notes": {"type": "string"}
+          }
+        }
+      }
+    },
+    "evolve": {
+      "type": "object", "required": ["outcome_level", "evidence_level_claimed", "result", "net_value", "gates", "decision", "lessons", "failures", "human_growth"], "additionalProperties": false,
+      "properties": {
+        "outcome_level": {"type": "integer", "minimum": 1, "maximum": 5},
+        "evidence_level_claimed": {"$ref": "#/$defs/evidence_level"},
+        "result": {"type": "string"},
+        "net_value": {"type": "string"},
+        "gates": {
+          "type": "object", "required": ["practice", "value", "asset"], "additionalProperties": false,
+          "properties": {
+            "practice": {"$ref": "#/$defs/gate_state"},
+            "value": {"$ref": "#/$defs/gate_state"},
+            "asset": {"$ref": "#/$defs/gate_state"}
+          }
+        },
+        "decision": {"enum": ["continue", "revise", "rollback_or_compensate", "freeze", "stop", "pending"]},
+        "lessons": {"$ref": "#/$defs/strlist"},
+        "failures": {"$ref": "#/$defs/strlist"},
+        "human_growth": {"type": "string"}
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["name", "type", "path", "status", "new_input_test", "reuse_records", "approved_by"], "additionalProperties": false,
+        "properties": {
+          "name": {"$ref": "#/$defs/nonempty"},
+          "type": {"enum": ["skill", "tool", "template", "knowledge", "eval", "workflow", "blueprint"]},
+          "path": {"type": "string"},
+          "status": {"enum": ["candidate", "validated", "reusable"]},
+          "new_input_test": {"$ref": "#/$defs/strlist"},
+          "reuse_records": {"$ref": "#/$defs/strlist"},
+          "approved_by": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "kind", "path_or_url", "description"], "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/$defs/nonempty"},
+          "kind": {"enum": ["trace", "test_report", "screenshot", "metric", "user_feedback", "document", "other"]},
+          "path_or_url": {"$ref": "#/$defs/nonempty"},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "rights": {
+      "type": "object", "required": ["data_source", "contains_personal_data", "contains_secrets", "publication_permission", "content_license"], "additionalProperties": false,
+      "properties": {
+        "data_source": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["synthetic", "public", "own", "authorized"]}},
+        "contains_personal_data": {"type": "boolean"},
+        "contains_secrets": {"type": "boolean"},
+        "publication_permission": {"type": "boolean"},
+        "content_license": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "ai_disclosure": {"type": "string"}
+  }
+}

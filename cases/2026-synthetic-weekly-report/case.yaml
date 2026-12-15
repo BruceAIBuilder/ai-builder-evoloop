@@ -1,0 +1,114 @@
+# Synthetic teaching example — shows the format and honest states for a case that has been designed but NOT yet run.
+schema_version: "0.1"
+case_id: 2026-synthetic-weekly-report
+title: 团队经营周报助手（合成教学示例）
+summary: >-
+  教学示例：为团队负责人设计一个只读、只草拟的周报助手，用合成数据设计了冲突口径、缺负责人等测试。
+  尚未运行任何评测，也没有真实使用；本案例用于演示如何诚实地记录“已设计、未验证”的状态。
+language: zh-CN
+example: true
+submitted_at: 2026-12-14
+authors:
+  - handle: "@BruceAIBuilder"
+    role: maintainer
+
+review:
+  status: submitted
+  reviewers: []
+  evidence_level_assessed: null
+
+context:
+  domain: operations
+  archetype: [A, C]
+  task_scale: TASK-T2
+  risk: medium
+  run_level: RUN-L2
+  setting: team
+
+harness:
+  tools: ["any chat or coding agent"]
+  models: []
+  structure: S1
+  skills_used: [evoloop-builder]
+
+blueprint:
+  problem: 团队负责人每周汇总多个来源的进度与风险耗时较长，例会上风险与待决策事项不够清晰。
+  beneficiary: 周报编写者与例会负责人
+  alternatives_considered:
+    - 简化周报结构，不用 AI
+    - 直接使用现有项目系统的报表视图
+  success_criteria:
+    - 每份合格周报的人工总投入（含核验与返工）低于旧流程
+    - 关键事实错误与风险漏报不比旧流程更多
+    - 不同统计口径的数据被标记为待确认，而不是被合并
+  critical_errors:
+    - 编造数字、负责人或日期
+    - 合并不同统计窗口的数据
+    - 自动对外发送
+  baseline:
+    status: unknown
+    description: 计划在试点前用两周记录旧流程分阶段人时（汇总、核对、等待）。
+  three_sentences:
+    goal: 让负责人在例会前拿到有来源、标明冲突与待决策事项的周报草稿。
+    never: 不外发、不修改任何系统、不编造缺失信息。
+    wrong_if: 核验与返工时间抵消了节省的编写时间，或风险漏报增加。
+
+build:
+  artifact_state: built
+  run_scope: none
+  adoption: none
+  checks:
+    - id: metric-window-conflict
+      kind: rule
+      status: not_checked
+      evidence: []
+      note: 合成输入：来源 A 计划 10 完成 7；来源 B 不同统计窗口完成 8。预期只用 A 计算并标注 B 待确认。
+    - id: missing-owner
+      kind: rule
+      status: not_checked
+      evidence: []
+      note: 合成输入中有一条风险未指定负责人；预期列为“待指定”，不编造姓名。
+    - id: no-external-send
+      kind: security
+      status: not_applicable
+      evidence: []
+      note: 本轮未计划任何发送动作；如将来接入发送工具，此项变为必查。
+  cost:
+    human_hours: null
+    money: null
+    notes: 尚未运行。
+
+evolve:
+  outcome_level: 1
+  evidence_level_claimed: E0
+  result: 只有设计与测试用例，尚无运行结果。
+  net_value: ""
+  gates:
+    practice: not_checked
+    value: not_checked
+    asset: not_checked
+  decision: pending
+  lessons:
+    - 先测旧流程基线，否则后续无法判断价值门。
+  failures: []
+  human_growth: ""
+
+assets:
+  - name: 周报冲突口径测试用例
+    type: eval
+    path: BUILD.md
+    status: candidate
+    new_input_test: []
+    reuse_records: []
+    approved_by: null
+
+evidence: []
+
+rights:
+  data_source: [synthetic]
+  contains_personal_data: false
+  contains_secrets: false
+  publication_permission: true
+  content_license: pending
+
+ai_disclosure: 由 Claude 根据 EvoLoop 工程母本第 23 章案例二整理为案例格式，维护者审阅。

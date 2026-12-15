@@ -1,0 +1,30 @@
+name: 📐 框架改进 / Framework proposal
+description: 对定义、九要素、模板、Schema、校验规则或 Skill 的改进建议
+title: "[proposal] "
+labels: ["framework", "proposal"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 现有规范的问题与失败证据 / Problem and evidence
+      description: 最好引用具体案例或评测结果
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: 候选变更 / Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: simpler
+    attributes:
+      label: 为什么不用更简单的方式 / Why not something simpler
+  - type: textarea
+    id: risks
+    attributes:
+      label: 反例、风险与不可接受条件 / Counter-examples and risks
+  - type: textarea
+    id: validation
+    attributes:
+      label: 最小验证方法与停止条件 / Minimal validation
