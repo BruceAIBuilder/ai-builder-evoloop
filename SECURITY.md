@@ -4,7 +4,7 @@
 
 **请不要在公开 issue、PR 或 Discussion 中披露安全问题或泄露的凭据。**
 
-请使用 GitHub 的私密漏洞报告：仓库页面 → **Security** → **Report a vulnerability**。（维护者需在仓库设置中启用 Private vulnerability reporting。）
+请使用 GitHub 的私密漏洞报告（已启用）：仓库页面 → **Security** → **Advisories** → **Report a vulnerability**，或直接打开 <https://github.com/BruceAIBuilder/ai-builder-evoloop/security/advisories/new>。
 
 ## 范围
 

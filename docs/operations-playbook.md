@@ -48,7 +48,19 @@ Star、Fork、阅读量只作为参考，不作为成功标准。
 - **厂商实践跟踪**：每季度更新 [vendor-best-practices.md](vendor-best-practices.md)，只链接与转述，标注检索日期。
 - **征集活动**：按主题征集案例（如“研究简报”“团队周报”“客服知识库”“个人学习”），每期提供一个合成示例作起点。
 - **新人通道**：`good first issue` 包括：为模板补充英文版、为某个 Harness 写兼容说明、跑一遍 quickstart 并报告卡点。
-- 开通 GitHub Discussions：`Q&A`、`Show & Tell（案例草稿）`、`Ideas（提案前讨论）`。
+- GitHub Discussions 的分类与分组（Discussions 用于交流与征求意见；需要维护者跟进的事项走 Issues）：
+
+| 分组 | 分类 | 格式 | 用途 |
+|---|---|---|---|
+| 🚀 社区 | 📣 公告 Announcements | 公告 | 版本发布、精选案例、案例征集活动；置顶欢迎帖 |
+| | 💬 综合交流 General | 开放讨论 | 不属于其他分类的话题 |
+| | 🗳 投票 Polls | 投票 | 选择下一期案例征集主题等（可选） |
+| 🧭 使用 | 🙏 使用问答 Q&A | 问答 | 使用三飞轮、模板、Skill、校验脚本的问题 |
+| | 🧪 评测结果 Evals | 开放讨论 | 分享各 Harness 上的 evals 结果；正式结果仍走 PR |
+| 🧩 共建 | 🧩 案例草稿 Case drafts | 开放讨论 | 正式提交案例 PR 前分享与征求意见；诚实的失败也欢迎 |
+| | 💡 想法与提案 Ideas | 开放讨论 | 对框架、模板、Skill 的改进想法；成熟后转为 `proposals/` |
+
+维护动作：讨论中出现可复现的问题 → 转为 Issue；成熟的想法 → 写提案；案例草稿 → 引导用 `evoloop-case-writer` 提交 PR。
 
 ## 5. 维护者用 AI 运营仓库的边界
 
