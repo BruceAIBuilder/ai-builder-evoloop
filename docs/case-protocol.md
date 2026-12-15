@@ -94,7 +94,7 @@ stateDiagram-v2
 ## 8. 权属与许可
 
 - 只提交你有权公开的内容；脱敏不等于获得许可。
-- 仓库许可证确定前，`rights.content_license` 填 `pending`；许可证确定后，提交即表示同意按仓库许可证发布（以 CONTRIBUTING 为准）。
+- 案例按 [CC BY 4.0](../LICENSE-CC-BY-4.0) 发布：`rights.content_license` 必须为 `CC-BY-4.0`，提交即表示同意按该许可发布（入站即出站，见 [CONTRIBUTING](../CONTRIBUTING.md)）。案例中附带的可执行代码或 Skill 若希望按 MIT 复用，请放到仓库的 `skills/` 或 `templates/` 并走提案。
 - 引用第三方资料请链接并转述，不粘贴全文。
 
 ## 9. 案例被如何使用

@@ -45,6 +45,7 @@ CASES = [
     ("practice gate on offline trial", {"evolve.gates.practice": "pass"}, "practice gate 'pass' requires a real run"),
     ("no publication permission", {"rights.publication_permission": False}, "publication_permission must be true"),
     ("personal data flagged", {"rights.contains_personal_data": True}, "contains_personal_data"),
+    ("case under a different license", {"rights.content_license": "All rights reserved"}, "content_license must be"),
     ("example with non-synthetic data", {"example": True}, "data_source: [synthetic]"),
     ("verified without assessment", {"review.status": "verified"}, "requires evidence_level_assessed"),
     ("unknown enum", {"build.run_scope": "production"}, "schema:"),

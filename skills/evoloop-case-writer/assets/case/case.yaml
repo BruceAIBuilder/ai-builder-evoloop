@@ -93,6 +93,6 @@ rights:
   contains_personal_data: false
   contains_secrets: false
   publication_permission: false      # set true only if you have the right to publish everything in this folder
-  content_license: pending           # pending until the repository license is decided
+  content_license: CC-BY-4.0          # cases are published under CC BY 4.0 (see CONTRIBUTING.md)
 
 ai_disclosure: ""                    # how AI helped produce this case (e.g. "drafted by Claude Code, reviewed by author")

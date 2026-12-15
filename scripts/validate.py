@@ -43,6 +43,7 @@ CASE_DIR_RE = re.compile(r"^[0-9]{4}-[a-z0-9]+(-[a-z0-9]+)*$")
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 SKILL_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 EV_ORDER = {f"E{i}": i for i in range(6)}
+CASE_LICENSE = "CC-BY-4.0"  # inbound = outbound for cases/ (see CONTRIBUTING.md)
 
 # (copy in skill assets) -> (canonical template)
 SYNC_PAIRS = [
@@ -122,6 +123,9 @@ def honesty_rules(c: dict, where: str, case_dir: Path, r: Report) -> None:
         r.err(where, "rights.contains_personal_data is true — remove identifiable personal data before submitting")
     if rights["contains_secrets"]:
         r.err(where, "rights.contains_secrets is true — remove secrets before submitting")
+    if rights["content_license"] != CASE_LICENSE:
+        r.err(where, f"rights.content_license must be '{CASE_LICENSE}' (cases are published under CC BY 4.0; "
+                     "see CONTRIBUTING.md)")
     if c["example"] and rights["data_source"] != ["synthetic"]:
         r.err(where, "example: true cases must use data_source: [synthetic] only")
 

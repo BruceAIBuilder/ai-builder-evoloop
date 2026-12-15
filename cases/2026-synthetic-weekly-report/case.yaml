@@ -109,6 +109,6 @@ rights:
   contains_personal_data: false
   contains_secrets: false
   publication_permission: true
-  content_license: pending
+  content_license: CC-BY-4.0
 
 ai_disclosure: 由 Claude 根据 EvoLoop 工程母本第 23 章案例二整理为案例格式，维护者审阅。
