@@ -17,6 +17,7 @@ Skills live in `skills/` (also exposed at `.agents/skills/` and `.claude/skills/
 
 ## Repository map
 
+- `START.md` — the entry page for AI agents given only the website URL (`/start`): website mode vs GitHub mode, first turn, reading order. Keep it short and self-contained.
 - `ENGINEERING.md` — the engineering system (start here for concepts).
 - `docs/` — quickstart, case protocol, vendor best practices, governance & safety, operations playbook, framework source notes.
 - `templates/` — blueprint (lite/full), run record, feedback & decision, asset card, continuation package, value hypothesis, launch prompt, `case/` template.
@@ -24,7 +25,7 @@ Skills live in `skills/` (also exposed at `.agents/skills/` and `.claude/skills/
 - `cases/<YYYY>-<slug>/` — submitted practice cases (`case.yaml`, `BLUEPRINT.md`, `BUILD.md`, `EVOLVE.md`).
 - `evals/` — behavior tests for "does an AI actually follow EvoLoop", and skill trigger tests.
 - `scripts/validate.py` — validates cases, skills and template sync; CI runs it on every PR.
-- `site/` + `.vitepress/` — the website https://aibuilderx.org, built from the Markdown files where they live (see `site/README.md`).
+- `site/` + `.vitepress/` — the website https://aibuilderx.org, built from the Markdown files where they live; the build also writes `llms.txt`, `llms-full.txt`, a `.md` version of every page and the kit zip (see `site/README.md`).
 
 ## Commands
 
@@ -57,5 +58,5 @@ npm ci && npm run docs:build                    # build the website (CI does thi
 - Keep `AGENTS.md` and each `SKILL.md` short; put detail in `references/`.
 - The homepage is bilingual: `README.md` (English, default) and `README.zh-CN.md` (Chinese). Change both in the same PR.
 - Templates under `skills/*/assets/` must stay identical to `templates/` (the validator checks).
-- Website: write normal GitHub Markdown with relative links; the site resolves them. Don't copy docs into `site/`; only the home pages live there.
+- Website: write normal GitHub Markdown with relative links; the site resolves them. Don't copy docs into `site/`; only the home pages live there. When you add a doc or template an agent needs to work, add it to the reading lists in `.vitepress/agent-files.ts` and, if essential, to `START.md`.
 - Commit messages: `type(scope): summary` (e.g. `case(weekly-report): add evolve evidence`).

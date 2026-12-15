@@ -3,6 +3,13 @@
 ## Unreleased
 
 ### Added
+- One URL for AI agents: `START.md` (`/start`) explains website mode (any AI that reads web pages, for most building tasks) and GitHub mode (coding agents, for professional builds), the first turn, the reading order and the hard rules. The launch prompt, quickstart and READMEs now start from it.
+- Website files for AI agents, generated at build time: `/llms.txt`, `/llms-full.txt` (the working method in one file), a `.md` version of every page with absolute links, and `/kit/evoloop-kit.zip`; `<link rel="alternate">` on every page; `robots.txt` with content signals `search=yes, ai-input=yes, ai-train=no`; `_headers` for UTF-8 text and CORS.
+- `evals/methodology/single-url.yaml`: first-turn tests for an agent given only the website URL.
+
+### Changed
+- Home page (zh/en) leads with the one-URL start, keeps "每个人都可以成为 AI Builder" unchanged, adds website mode vs GitHub mode and what one turn of the flywheel produces. "Why now", "endless renewal", "value is the only test" and "three propositions" move to the vision page, renamed **愿景与初心** (Vision and origins) in the navigation; its URL is unchanged.
+- Site links to `skills/*/assets/*.md` now open the identical template page.
 - Launch prompt v2 (`templates/launch-prompt.md`): quick start that gives the AI one entry point, the repository URL; six scenario cards (personal first build, team value stream, building skills/agents, reviewing an existing AI solution, writing a case, learning and mentoring), an offline full version, and an English quick start.
 - `docs/why-ai-builder.md` — philosophy page: endless renewal (生生不息), human–AI collaboration, AI Builder triple flywheel and the three capabilities (steering, building, evolving), value as the only test; 7 public research sources cited and paraphrased.
 - Website: new AI Builder X logo (owner-provided) with light/dark variants, warm orange brand palette, animated triple-flywheel diagram, rewritten zh/en home pages around the philosophy.

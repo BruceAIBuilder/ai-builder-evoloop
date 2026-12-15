@@ -14,7 +14,7 @@
 ![skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-blue)
 ![license](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-green)
 
-🌐 [aibuilderx.org](https://aibuilderx.org) · [为什么是 AI Builder](docs/why-ai-builder.md) · [15 分钟上手](docs/quickstart.md) · [工程体系](ENGINEERING.md) · [提交案例](docs/case-protocol.md) · [社区讨论](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions)
+🌐 [aibuilderx.org](https://aibuilderx.org) · [从这里开始](START.md) · [愿景与初心](docs/why-ai-builder.md) · [15 分钟上手](docs/quickstart.md) · [工程体系](ENGINEERING.md) · [提交案例](docs/case-protocol.md) · [社区讨论](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions)
 
 </div>
 
@@ -44,7 +44,14 @@ flowchart LR
 
 ## 快速开始
 
-**使用 coding agent（Claude Code · Codex · Gemini CLI）：**
+**网站模式（适合大多数人）：** 把一个网址发给任何 AI，在末尾写上真实任务：
+
+```text
+请先阅读 https://aibuilderx.org/start ，按其中的 AI Builder 三飞轮方法和我一起工作。
+我的任务是：（你的真实问题或想法）
+```
+
+**GitHub 模式（专业构建）：** 使用 coding agent（Claude Code · Codex · Gemini CLI）：
 
 ```bash
 git clone https://github.com/BruceAIBuilder/ai-builder-evoloop && cd ai-builder-evoloop
@@ -56,7 +63,7 @@ Agent 会读取 [`AGENTS.md`](AGENTS.md)，并从 [`skills/`](skills/) 加载 Sk
 
 **使用 Hermes Agent 或其他支持 Agent Skills 的 Agent：** 安装 [`skills/`](skills/) 中的 Skill。
 
-**使用网页版聊天 AI：** 粘贴[启动指令](templates/launch-prompt.md)。
+**AI 打不开网址：** 粘贴[启动指令](templates/launch-prompt.md)里的离线完整版。两种模式怎么选，见[从这里开始](START.md)。
 
 **第一次使用？** → [15 分钟跑通第一轮](docs/quickstart.md)
 
@@ -86,7 +93,8 @@ EvoLoop 把 **Anthropic**（Agent 设计、工具、上下文、评测、FDE 交
 
 ```text
 ENGINEERING.md        工程体系（操作版）
-AGENTS.md             所有 AI Agent 的统一入口
+START.md              从这里开始：把网址交给 AI（网站模式 / GitHub 模式）
+AGENTS.md             GitHub 模式下 AI Agent 的统一入口
 skills/               evoloop-builder · evoloop-case-writer · evoloop-case-reviewer
 templates/            蓝图、运行记录、反馈与决定、资产卡、案例模板
 schemas/              case.schema.json
@@ -94,7 +102,7 @@ cases/                案例库
 evals/                方法论评测：AI 是否真的按 EvoLoop 工作？
 scripts/              validate.py · test_validator.py · new_case.py
 docs/                 快速上手 · 案例协议 · 厂商实践 · 治理与安全 · 运营手册
-site/ .vitepress/     网站 aibuilderx.org，由上面的 Markdown 直接生成
+site/ .vitepress/     网站 aibuilderx.org，由上面的 Markdown 直接生成；构建时另出 llms.txt、llms-full.txt、页面 .md 和工具包
 proposals/            框架改进提案
 ```
 

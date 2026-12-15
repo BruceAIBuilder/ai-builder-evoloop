@@ -14,7 +14,7 @@ Hand it to any AI agent and build with it — then share your practice as an evi
 ![skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-blue)
 ![license](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-green)
 
-🌐 [aibuilderx.org](https://aibuilderx.org) · [Why AI Builder (zh)](docs/why-ai-builder.md) · [Quickstart](docs/quickstart.md) · [Engineering system](ENGINEERING.md) · [Submit a case](docs/case-protocol.md) · [Discussions](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions)
+🌐 [aibuilderx.org](https://aibuilderx.org) · [Start here](START.md) · [Vision and origins (zh)](docs/why-ai-builder.md) · [Quickstart](docs/quickstart.md) · [Engineering system](ENGINEERING.md) · [Submit a case](docs/case-protocol.md) · [Discussions](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions)
 
 </div>
 
@@ -44,7 +44,14 @@ Three independent goals that never offset each other: **Build Intelligence · Cr
 
 ## Quick start
 
-**With a coding agent (Claude Code · Codex · Gemini CLI):**
+**Website mode (for most people):** send one URL to any AI and add your real task:
+
+```text
+Please read https://aibuilderx.org/start first and work with me using the AI Builder triple flywheel described there.
+My task: (your real problem or idea)
+```
+
+**GitHub mode (professional builds):** with a coding agent (Claude Code · Codex · Gemini CLI):
 
 ```bash
 git clone https://github.com/BruceAIBuilder/ai-builder-evoloop && cd ai-builder-evoloop
@@ -56,7 +63,7 @@ The agent reads [`AGENTS.md`](AGENTS.md) and loads skills from [`skills/`](skill
 
 **With Hermes Agent or any Agent Skills–compatible agent:** install the skills in [`skills/`](skills/).
 
-**With a chat assistant:** paste the [launch prompt](templates/launch-prompt.md).
+**AI can't open URLs?** Paste the offline version of the [launch prompt](templates/launch-prompt.md). Which mode to use: see [Start here](START.md).
 
 **First time?** → [15-minute quickstart](docs/quickstart.md)
 
@@ -86,7 +93,8 @@ Built on open standards: [Agent Skills](https://agentskills.io/specification) ·
 
 ```text
 ENGINEERING.md        engineering system (operational edition)
-AGENTS.md             entry point for every AI agent
+START.md              start here: give your AI one URL (website mode / GitHub mode)
+AGENTS.md             entry point for AI agents in GitHub mode
 skills/               evoloop-builder · evoloop-case-writer · evoloop-case-reviewer
 templates/            blueprints, run record, feedback & decision, asset card, case template
 schemas/              case.schema.json
@@ -94,7 +102,7 @@ cases/                submitted practice cases
 evals/                does an AI actually follow EvoLoop?
 scripts/              validate.py · test_validator.py · new_case.py
 docs/                 quickstart · case protocol · vendor practices · governance · operations
-site/ .vitepress/     website aibuilderx.org, built from the Markdown above
+site/ .vitepress/     website aibuilderx.org, built from the Markdown above, plus llms.txt, llms-full.txt, page .md files and the kit
 proposals/            framework change proposals
 ```
 

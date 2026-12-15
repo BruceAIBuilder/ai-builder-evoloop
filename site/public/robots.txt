@@ -1,0 +1,26 @@
+# AI Builder X · https://aibuilderx.org
+#
+# AI assistants and agents are welcome to read this site so they can help people
+# use AI Builder EvoLoop. Start here: https://aibuilderx.org/start
+# Index for AI agents: https://aibuilderx.org/llms.txt
+#
+# Content signals (https://contentsignals.org):
+#   search=yes    search engines may index and link to this site
+#   ai-input=yes  AI assistants may read pages to answer or act for a user (RAG, agents)
+#   ai-train=no   pages may not be used to train or fine-tune AI models
+# The training crawlers listed below are asked not to crawl. Assistants and agents
+# fetching pages for a user are not affected.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+Disallow: /
+
+Sitemap: https://aibuilderx.org/sitemap.xml
