@@ -22,3 +22,5 @@ jobs:
         run: python scripts/validate.py
       - name: Validator negative tests (must reject dishonest records)
         run: python scripts/test_validator.py
+      - name: Project tools (new_project.py, triage.py)
+        run: python scripts/test_tools.py

@@ -38,13 +38,14 @@ Judge **risk separately** (low / medium / high / pause-and-escalate / refuse). S
 3. Build the smallest runnable thing, test it on normal, edge, negative, and adversarial inputs, then iterate: run → read traces → cluster failures → fix the most common → rerun.
 4. Record checks in five states: `pass | fail | not_checked | tool_error | not_applicable`. Keep artifact state, run scope, and adoption separate. Use [assets/run-record.md](assets/run-record.md).
 5. Side effects (send, pay, delete, publish, prod change) need explicit authorization for that exact action, then read back the real state. Details: [references/build.md](references/build.md).
+6. When a coding agent builds: compile the blueprint into a run package with writable / read-only / forbidden areas, executable specs and a step order ([assets/run-package.md](assets/run-package.md)); log design doubts in [assets/build-questions.md](assets/build-questions.md) and keep going on the most conservative reading; end each session with [assets/build-receipt.md](assets/build-receipt.md).
 
 ## Step 3 — Evolve (真实反馈进化)
 
 1. Collect reality: what users said, what they actually did, process metrics vs baseline, target outcomes.
 2. Judge outcome level (output → usage → process effect → target result → long-term value) and evidence level (E0–E5) per claim. Judge the **practice / value / asset gates** separately.
 3. Trace deviations back to B1–B9, Harness, environment, or measurement.
-4. Make one decision: **continue · revise · rollback-or-compensate · freeze · stop**. Use [assets/feedback-decision.md](assets/feedback-decision.md); for multi-session work hand off with [assets/continuation-package.md](assets/continuation-package.md).
+4. Make one decision: **continue · revise · rollback-or-compensate · freeze · stop**. Suggest it with the overridable default table ([assets/decision-rules.md](assets/decision-rules.md)); a person decides. Changes to the blueprint *or* the build mechanism go through [assets/change-request.md](assets/change-request.md). Use [assets/feedback-decision.md](assets/feedback-decision.md); for multi-session work hand off with [assets/continuation-package.md](assets/continuation-package.md).
 5. Propose reusable assets as **candidates** only; promotion needs new-input tests, real reuse, and owner approval ([assets/asset-card.md](assets/asset-card.md)).
 6. If the user wants, check their own growth with 1–3 questions (explain, predict, take over, transfer). Never force it.
    Details: [references/evolve.md](references/evolve.md). Value accounting: [assets/value-hypothesis.md](assets/value-hypothesis.md).

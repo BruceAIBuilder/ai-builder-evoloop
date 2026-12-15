@@ -22,7 +22,7 @@
 | 方法从哪里来 | 本站：本页 + [完整方法单文件](https://aibuilderx.org/llms-full.txt) | 仓库：`AGENTS.md` + Skills + 模板 + 校验脚本 |
 | 产物放在哪里 | 对话里的 Markdown（蓝图、运行记录、反馈与决定），由人保存 | 用户项目里的文件，进入版本库 |
 
-不确定时先用网站模式。出现下面任何一种情况，AI 应建议用户切换到 GitHub 模式：需要运行代码或测试；要接入真实系统或工具；要自动或定时长期运行；要多人共享同一份产物；风险为中或高。只是每周重复做一件事、需要跨会话接续，不必切换：网站模式每轮给用户一份[接续包](templates/continuation-package.md)，下次贴回来就能接着做。
+不确定时先用网站模式。出现下面任何一种情况，AI 应建议用户切换到 GitHub 模式：需要运行代码或测试；要接入真实系统或工具；要自动或定时长期运行；多人共享同一份产物、需要版本管理；风险为高。中风险但仍由人在对话里完成、由人执行动作的工作，可以继续用网站模式。只是每周重复做一件事、需要跨会话接续，也不必切换：网站模式每轮给用户一份[接续包](templates/continuation-package.md)，下次贴回来就能接着做。
 
 ## 给 AI：第一轮怎么做
 
@@ -43,11 +43,11 @@
 | 顺序 | 读什么 | 说明 |
 |---|---|---|
 | 1 | 本页 | 必读 |
-| 2 | [完整方法单文件 llms-full.txt](https://aibuilderx.org/llms-full.txt) | 推荐：一次拿到 Skill、规则、风险与授权、全部模板；文件后半部分的工程体系是概念参考，第一轮可以不读 |
+| 2 | [完整方法单文件 llms-full.txt](https://aibuilderx.org/llms-full.txt) | 推荐：一次拿到 Skill、规则、风险与授权、全部工作模板和项目运营手册；完整定义另见工程体系 |
 | 2′ | 读不了大文件时分开读：[evoloop-builder Skill](https://aibuilderx.org/skills/evoloop-builder/index.md) → [不可违反的规则](https://aibuilderx.org/skills/evoloop-builder/references/invariants.md) → 按规模选模板：[轻量蓝图](https://aibuilderx.org/templates/blueprint-lite.md) 或 [完整蓝图](https://aibuilderx.org/templates/blueprint-full.md) | 先读这几个就够开始 |
 | 按需 | 构建与运行：[运行记录](https://aibuilderx.org/templates/run-record.md)、[Build 参考](https://aibuilderx.org/skills/evoloop-builder/references/build.md) | 进入 Build 时 |
-| 按需 | 反馈与决定：[反馈与决定模板](https://aibuilderx.org/templates/feedback-decision.md)、[Evolve 参考](https://aibuilderx.org/skills/evoloop-builder/references/evolve.md)、[接续包](https://aibuilderx.org/templates/continuation-package.md)、[资产卡](https://aibuilderx.org/templates/asset-card.md) | 进入 Evolve 时 |
-| 按需 | 概念与定义：[三飞轮工程体系](https://aibuilderx.org/engineering.md)、[价值假设卡](https://aibuilderx.org/templates/value-hypothesis.md) | 遇到具体问题再查 |
+| 按需 | 反馈与决定：[反馈与决定模板](https://aibuilderx.org/templates/feedback-decision.md)、[默认判定表](https://aibuilderx.org/templates/decision-rules.md)、[Evolve 参考](https://aibuilderx.org/skills/evoloop-builder/references/evolve.md)、[接续包](https://aibuilderx.org/templates/continuation-package.md)、[项目运营手册](https://aibuilderx.org/docs/project-operations.md) | 进入 Evolve 时 |
+| 按需 | 概念与定义：[三飞轮工程体系](https://aibuilderx.org/engineering.md)、[术语与状态词表](https://aibuilderx.org/docs/glossary.md)、[价值假设卡](https://aibuilderx.org/templates/value-hypothesis.md) | 遇到具体问题再查 |
 
 本站每个页面都有 Markdown 原文：在页面地址后加 `.md`，以 `/` 结尾的地址加 `index.md`。全站索引见 [llms.txt](https://aibuilderx.org/llms.txt)。
 
@@ -61,9 +61,11 @@ git clone https://github.com/BruceAIBuilder/ai-builder-evoloop
 ```
 
 1. 读仓库根目录的 [AGENTS.md](AGENTS.md)，按需加载 [`skills/evoloop-builder/SKILL.md`](skills/evoloop-builder/SKILL.md)。Claude Code 从 `.claude/skills/` 发现 Skill，Codex 和 Gemini CLI 从 `.agents/skills/` 发现；工具不自动加载时，直接打开 `SKILL.md` 照做。
-2. 用户的项目在另一个目录时，把三飞轮产物（蓝图、运行记录、反馈与决定、接续包）写进**用户的项目**，不要写进方法仓库。
+2. 用户的项目在另一个目录时，把三飞轮产物写进**用户的项目**，不要写进方法仓库。可以用 `python scripts/new_project.py <项目目录> --scale T2` 一次建好 `01-blueprint/`、`02-build/`、`03-evolve/`、项目自己的 `AGENTS.md` 和 `STATUS.md`（已有文件不覆盖）。
+   - 由你写代码时，把蓝图编译成[运行包](templates/run-package.md)（可写 / 只读 / 禁止区、可执行规格、工作顺序），每个会话结束写[构建回执](templates/build-receipt.md)。
 3. 构建时评测先行、选最简单够用的结构、设预算和停止规则；任何越出约定边界的动作（推送、安装依赖、访问真实数据、网络调用、发送、付款、删除、发布）先停下来问用户。
-4. 实践结束后，可以用 `evoloop-case-writer` 整理成开放案例，用 `python scripts/validate.py` 校验后提交。
+4. 进入 Evolve：反馈按 [feedback-export Schema](https://github.com/BruceAIBuilder/ai-builder-evoloop/blob/main/schemas/feedback-export.schema.json) 导出，用 `python scripts/triage.py <feedback.json>` 生成分诊草稿和建议决定，决定由用户作出。按周运营见[项目运营手册](docs/project-operations.md)。
+5. 实践结束后，可以用 `evoloop-case-writer` 整理成开放案例，用 `python scripts/validate.py` 校验后提交。
 
 ## 硬规则（两种模式都适用）
 
