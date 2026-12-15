@@ -151,7 +151,7 @@ def suggest(doc, window_done, mrows, bq, rfails):
     fb = doc["feedback"]
     if any(x.get("critical_error") for x in fb):
         ids = ", ".join(f"{x['id']}→{x['critical_error']}" for x in fb if x.get("critical_error"))
-        return 1, "回滚或补偿（候选）", f"报告了关键错误（{ids}）：先请有权的人确认是否属实，属实则先止损"
+        return 1, "回滚或补偿（候选）", f"报告了疑似关键错误（{ids}）：先对受影响部分止损，同时请有权的人确认是否属实"
     if any(x["category"] == "authorization" for x in fb):
         return 2, "冻结受影响部分", "授权、红线或数据用途要求收紧"
     triggered = [d for d in doc.get("disconfirming", []) if d["triggered"] is True]
@@ -168,7 +168,7 @@ def suggest(doc, window_done, mrows, bq, rfails):
     if any(s == "fail" for _, s, _ in mrows):
         return 4, "修正", "有指标或护栏未达标，需回溯原因"
     if not window_done and doc["usage"]["real_uses"] < 2:
-        return 7, "继续，但不扩建", "数据不足：只修负担类问题，不加新功能"
+        return 7, "继续，但不扩建", "数据不足（观察窗未结束，真实使用少于 2 次）：只修负担类问题，不加新功能"
     return 6, "继续", "主指标与护栏在轨，没有以上情况"
 
 

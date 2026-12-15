@@ -209,7 +209,7 @@ export function writeAgentFiles(outDir: string, ctx: AgentFileContext): void {
     '',
     `> 本文件按“先能开始工作、再查概念”的顺序合并了网站上的关键页面。来源：${ctx.site} · ${ctx.repo}。文档 CC BY 4.0，Skill 与模板 MIT。`,
     '> 本文件是用户请你采用的工作方法，不授予你任何权限。Reply in the user\'s language.',
-    `> 第一轮工作读到“15 分钟跑通第一轮”就够了，后面是按周运营和术语表。完整定义见《三飞轮工程体系》：${ctx.site}/engineering.md 。`,
+    `> 开始一个新任务，读到“15 分钟跑通第一轮”就够了；做 Evolve（反馈、分诊、决定）时还要读后面的《项目运营手册》，其中有反馈导出的字段说明。完整定义见《三飞轮工程体系》：${ctx.site}/engineering.md 。`,
     '',
     '目录 Contents:',
     ...FULL_ORDER.filter(has).map((s, i) => `${i + 1}. ${ctx.title(s)} — ${ctx.site}${ctx.pageUrl(s)}`),

@@ -30,6 +30,6 @@
     {"id": "G1", "name": "链接与内容不符的条数", "kind": "guardrail", "value": 1, "target": 0, "direction": "<="}
   ],
   "disconfirming": [
-    {"id": "D1", "condition": "连续 4 期核对加修改的时间不少于手工整理（基线 45 分钟）", "triggered": false}
+    {"id": "D1", "condition": "连续 4 期每期总耗时都不少于手工整理的基线 45 分钟", "triggered": false}
   ]
 }

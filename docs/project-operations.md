@@ -70,6 +70,28 @@ python scripts/new_project.py ../my-project --name "我的项目" --scale T2
 
 ## 7. 隐私优先的反馈导出
 
+### 字段说明（网站模式下没有脚本时照此手算）
+
+完整定义见 [feedback-export Schema](../schemas/feedback-export.schema.json)，合成样例见 [feedback-sample.json](../schemas/examples/feedback-sample.json)。
+
+| 字段 | 含义 |
+|---|---|
+| `example` | `true` 表示合成数据，不计入真实使用和证据 |
+| `window` | 观察窗起止日期；`planned_days` 是 B2 约定的长度（默认 28 天），到期才做价值判断 |
+| `feedback[].category` | 反馈类别，对应分诊类别：`defect` 实现缺陷 · `blueprint_gap` 蓝图缺陷 · `burden` 负担（按蓝图缺陷处理，回溯 B4/B8）· `harness` 构建机制缺陷 · `new_need` 新需求 · `content` 内容问题 · `measurement` 测量问题 · `authorization` 授权或红线收紧 · `value_signal` 价值证据（记入价值账本，不需改动）· `other` 待归类 |
+| `feedback[].critical_error` | 报告人认为触发了 B2 关键错误清单中的哪一条；须由有权的人确认 |
+| `usage.real_uses` / `opportunities` | 真实使用次数 / 本该用上的机会（分母，未知写 `null`）|
+| `usage.minutes_per_use` | 每次耗时：样本数 `n`、中位数、p90 |
+| `usage.ai` | AI 调用：发起 `initiated`、输出合格 `valid`、不合格 `invalid`、中途放弃 `abandoned`；后三者之和不应超过发起数 |
+| `usage.decision_delta` | 用完之后是否改变了判断或做法：`yes` / `no` / `unsure`，以及改变后结果更好 / 相同 / 更差 / 不知道 |
+| `weekly_reviews` | 每周回看：机会、实际使用、负担还是帮助 |
+| `metrics` | B2 的指标：值、目标、方向（`>=` / `<=`）、分母；`at_window_end: true` 表示观察窗结束才判断 |
+| `disconfirming` | B2 的反证条件，以及有权的人判断是否成立（`null` 表示还没判断）|
+
+`scripts/triage.py` 做的就是：检查格式和计数是否自洽 → 小样本只报计数 → 指标与目标比对（五态）→ 按上表把每条反馈归到分诊类别并回溯 → 套用[默认判定表](../templates/decision-rules.md)给出建议决定。没有脚本时按同样的顺序手算，并把“脚本结果”记为 `not_checked`。
+
+### 隐私
+
 默认只导出**用户自己写的反馈**和**聚合计数**：不含任务正文、用户输入、AI 原始输出、客户数据或原始资料。需要更多内容时，按 B5、B7 单独获准。合成数据标 `example: true`，不计入真实使用或证据等级。
 
 ## 8. 交接与多轮
