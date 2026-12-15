@@ -4,6 +4,7 @@
 
 ### Added
 - Website https://aibuilderx.org (VitePress): built directly from the repository Markdown, zh-CN + English home pages, Chinese-aware local search, lazily loaded Mermaid diagrams, links to non-page files resolved to GitHub. Deploys to Cloudflare Workers static assets (`wrangler.jsonc`); CI builds the site on every PR. Brand: AI Builder X.
+- `deploy` workflow: GitHub Actions deploys the site to Cloudflare on every push to `main`; custom domains `aibuilderx.org` and `www.aibuilderx.org` are declared in `wrangler.jsonc`.
 
 ### Changed
 - Homepage is now bilingual: `README.md` (English, default) and `README.zh-CN.md` (Chinese), with a language switcher; adds a Community section (Discussions, Issues, private vulnerability reporting).

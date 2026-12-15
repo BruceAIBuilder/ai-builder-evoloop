@@ -1,9 +1,18 @@
 // Cloudflare Workers (static assets only) for https://aibuilderx.org
 // Build: npm ci && npm run docs:build   Deploy: npx wrangler deploy
+// Deployed by .github/workflows/deploy.yml on every push to main.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "aibuilderx",
+  // Not a secret: identifies the Cloudflare account that owns the aibuilderx.org zone.
+  "account_id": "6f6592f76217b20198046b59dabc5492",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // Custom Domains: Cloudflare creates the DNS records and certificates on deploy.
+  "routes": [
+    { "pattern": "aibuilderx.org", "custom_domain": true },
+    { "pattern": "www.aibuilderx.org", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./.vitepress/dist",
     "not_found_handling": "404-page",

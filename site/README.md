@@ -31,8 +31,12 @@ npm run docs:build      # output: .vitepress/dist
 
 ## Deployment (Cloudflare)
 
-Cloudflare Workers Builds is connected to this repository: every push to `main` builds and deploys; pull requests get a preview URL.
+`.github/workflows/deploy.yml` builds the site and runs `wrangler deploy` on every push to `main` (and on demand from the Actions tab). `wrangler.jsonc` holds everything else: the account, the Worker name `aibuilderx`, and the custom domains `aibuilderx.org` and `www.aibuilderx.org`, which Cloudflare creates on the first deploy.
 
-- Build command: `npm ci && npm run docs:build`
-- Deploy command: `npx wrangler deploy`
-- Custom domains: `aibuilderx.org`, `www.aibuilderx.org`
+One-time setup by the owner:
+
+1. Cloudflare → **My Profile → API Tokens → Create Token** → template **Edit Cloudflare Workers**. Account resources: only this account. Zone resources: `aibuilderx.org`.
+2. GitHub → repository **Settings → Secrets and variables → Actions → New repository secret**: name `CLOUDFLARE_API_TOKEN`, value = the token.
+3. GitHub → **Actions → deploy → Run workflow**.
+
+A custom domain cannot be created on a hostname that already has a CNAME record; delete such a record for `aibuilderx.org` or `www` first.
