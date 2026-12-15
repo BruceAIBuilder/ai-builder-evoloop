@@ -64,7 +64,13 @@ function title(src: string): string {
   const fm = text.match(/^---[\s\S]*?\ntitle:\s*(.+)\n[\s\S]*?---/)
   if (fm) return fm[1].trim()
   const h = text.match(/^#\s+(.+)$/m)
-  return (h ? h[1] : path.posix.basename(src, '.md')).replace(/[`*]/g, '').trim()
+  // Sidebar text is rendered as HTML: escape placeholders such as <asset_id> so they stay visible.
+  return (h ? h[1] : path.posix.basename(src, '.md'))
+    .replace(/[`*]/g, '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .trim()
 }
 const item = (src: string, text?: string): DefaultTheme.SidebarItem => ({
   text: text ?? title(src),
