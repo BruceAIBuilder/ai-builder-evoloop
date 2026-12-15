@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `docs/why-ai-builder.md` — philosophy page: endless renewal (生生不息), human–AI collaboration, AI Builder triple flywheel and the three capabilities (steering, building, evolving), value as the only test; 7 public research sources cited and paraphrased.
+- Website: new AI Builder X logo (owner-provided) with light/dark variants, warm orange brand palette, animated triple-flywheel diagram, rewritten zh/en home pages around the philosophy.
 - Website https://aibuilderx.org (VitePress): built directly from the repository Markdown, zh-CN + English home pages, Chinese-aware local search, lazily loaded Mermaid diagrams, links to non-page files resolved to GitHub. Deploys to Cloudflare Workers static assets (`wrangler.jsonc`); CI builds the site on every PR. Brand: AI Builder X.
 - `deploy` workflow: GitHub Actions deploys the site to Cloudflare on every push to `main`; custom domains `aibuilderx.org` and `www.aibuilderx.org` are declared in `wrangler.jsonc`.
 

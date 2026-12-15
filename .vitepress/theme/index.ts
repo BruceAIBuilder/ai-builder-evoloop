@@ -2,6 +2,7 @@ import DefaultTheme from 'vitepress/theme'
 import { useData, useRoute } from 'vitepress'
 import { nextTick, onMounted, watch } from 'vue'
 import './custom.css'
+import TriFlywheel from './components/TriFlywheel.vue'
 
 let counter = 0
 
@@ -25,6 +26,9 @@ async function renderMermaid(isDark: boolean) {
 
 export default {
   extends: DefaultTheme,
+  enhanceApp({ app }) {
+    app.component('TriFlywheel', TriFlywheel)
+  },
   setup() {
     const route = useRoute()
     const { isDark } = useData()

@@ -14,7 +14,7 @@
 ![skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-blue)
 ![license](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-green)
 
-🌐 [aibuilderx.org](https://aibuilderx.org) · [15 分钟上手](docs/quickstart.md) · [工程体系](ENGINEERING.md) · [提交案例](docs/case-protocol.md) · [社区讨论](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions)
+🌐 [aibuilderx.org](https://aibuilderx.org) · [为什么是 AI Builder](docs/why-ai-builder.md) · [15 分钟上手](docs/quickstart.md) · [工程体系](ENGINEERING.md) · [提交案例](docs/case-protocol.md) · [社区讨论](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions)
 
 </div>
 

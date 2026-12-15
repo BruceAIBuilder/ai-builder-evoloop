@@ -14,7 +14,7 @@ Hand it to any AI agent and build with it — then share your practice as an evi
 ![skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-blue)
 ![license](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-green)
 
-🌐 [aibuilderx.org](https://aibuilderx.org) · [Quickstart](docs/quickstart.md) · [Engineering system](ENGINEERING.md) · [Submit a case](docs/case-protocol.md) · [Discussions](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions)
+🌐 [aibuilderx.org](https://aibuilderx.org) · [Why AI Builder (zh)](docs/why-ai-builder.md) · [Quickstart](docs/quickstart.md) · [Engineering system](ENGINEERING.md) · [Submit a case](docs/case-protocol.md) · [Discussions](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions)
 
 </div>
 
