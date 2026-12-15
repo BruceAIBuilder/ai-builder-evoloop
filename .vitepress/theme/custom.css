@@ -86,3 +86,7 @@
 .quote-strong { margin: 20px 0; padding: 14px 20px; border-left: 4px solid #ea6a0c; background: var(--vp-c-brand-soft);
   border-radius: 0 10px 10px 0; font-weight: 700; font-size: 17px; }
 .vp-doc sup a { text-decoration: none; font-weight: 600; }
+
+/* Prompts in ```text blocks wrap instead of scrolling (copy still returns the original lines) */
+.vp-doc div.language-text pre { white-space: pre-wrap; word-break: break-word; }
+.vp-doc div.language-text pre code { white-space: pre-wrap; }
