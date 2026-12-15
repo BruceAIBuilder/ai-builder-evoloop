@@ -44,7 +44,9 @@ flowchart LR
 
 ## 快速开始
 
-**网站模式（适合大多数人）：** 把一个网址发给任何 AI，在末尾写上真实任务：
+**马上做一个（15 分钟，不写代码）：** 挑一个现成[配方](recipes/README.md)，复制给你常用的 AI，换成你的材料，改到能用；用一周再决定留不留。→ [马上做一个](docs/first-build.md) · [带团队落地](docs/team.md)
+
+**网站模式：** 把一个网址发给任何 AI，在末尾写上真实任务：
 
 ```text
 请先阅读 https://aibuilderx.org/start ，按其中的 AI Builder 三飞轮方法和我一起工作。
@@ -94,6 +96,7 @@ EvoLoop 把 **Anthropic**（Agent 设计、工具、上下文、评测、FDE 交
 ```text
 ENGINEERING.md        工程体系（操作版）
 START.md              从这里开始：把网址交给 AI（网站模式 / GitHub 模式）
+recipes/              配方库：拿来就能用的 AI 小助手（被他人复用前均为候选）
 AGENTS.md             GitHub 模式下 AI Agent 的统一入口
 skills/               evoloop-builder · evoloop-case-writer · evoloop-case-reviewer
 templates/            蓝图、运行记录、反馈与决定、资产卡、案例模板
@@ -101,7 +104,7 @@ schemas/              case.schema.json
 cases/                案例库
 evals/                方法论评测：AI 是否真的按 EvoLoop 工作？
 scripts/              validate.py · new_case.py · new_project.py · triage.py · 测试
-docs/                 快速上手 · 项目运营手册 · 术语表 · 案例协议 · 厂商实践 · 治理与安全 · 仓库运营手册
+docs/                 马上做一个 · 带团队落地 · 可用性测试 · 快速上手 · 项目运营手册 · 术语表 · 案例协议 · 厂商实践 · 治理与安全 · 仓库运营手册
 site/ .vitepress/     网站 aibuilderx.org，由上面的 Markdown 直接生成；构建时另出 llms.txt、llms-full.txt、页面 .md 和工具包
 proposals/            框架改进提案
 ```

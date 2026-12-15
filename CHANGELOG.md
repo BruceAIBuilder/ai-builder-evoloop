@@ -3,6 +3,12 @@
 ## Unreleased
 
 ### Added
+- First success before everything else (proposal `proposals/2026-first-success.md`, approved by the owner on 2026-12-15 except the localized tool chain):
+  - `recipes/`: five ready-to-use recipes (meeting notes → to-dos, notes → weekly report, points → customer email draft, public sources → brief, notes → study cards), a template and an index. All `candidate`; examples are synthetic. `scripts/validate.py` checks recipes and refuses `verified` without ≥3 reuse records and a passing test, and refuses high-risk recipes; 4 new negative tests.
+  - `docs/first-build.md` (build one now, one screen) and `docs/team.md` (bring it to your team in two weeks).
+  - `docs/usability-test.md`: the 15-minute usability test protocol (10 non-technical participants, pass = ≥7 usable within 15 minutes, day-7 follow-up).
+  - `evals/`: R2 control-arm protocol (`kit` vs `control`, 3 runs each, blind judging, raw counts) and `evals/results/README.md`; cases A30, A31, U07 (plain language, recipe first, codes only when the user uses them).
+  - Concept budget in `AGENTS.md` mode D; 90-day plan in `ROADMAP.md`.
 - Evolve you can operate, from the first T2 practice: overridable default decision table (`templates/decision-rules.md`), change requests for the blueprint **or** the build mechanism (`templates/change-request.md`, ENGINEERING §4.9 meta loop), weekly review, privacy-first `schemas/feedback-export.schema.json` with a synthetic example, and `scripts/triage.py` (metrics, count consistency, small-sample rule, routing, suggested decision; a person decides).
 - Build for coding agents: `templates/run-package.md` (writable / read-only / forbidden areas, executable specs, trace table, step order with exit checks, walkthrough), `templates/build-receipt.md`, `templates/build-questions.md` ("write the question, continue on the most conservative reading"); "test the testers" in ENGINEERING §3.7 and the Build reference.
 - `scripts/new_project.py` + `templates/project/`: the triple-flywheel layout (01-blueprint / 02-build / 03-evolve, AGENTS.md, STATUS.md, ledger) in a user's project; never overwrites.
@@ -15,6 +21,10 @@
 - `evals/methodology/single-url.yaml`: first-turn tests for an agent given only the website URL.
 
 ### Changed
+- Home page (zh/en): three entries (build one now · bring it to your team · professional build) and the recipes lead; "每个人都可以成为 AI Builder" is kept unchanged; the two-modes and "what one turn gives you" sections move out (the start page keeps both). Navigation adds 马上做一个 · 配方 · 带团队 · 专业构建.
+- `evoloop-builder` Skill and `START.md`: offer a matching recipe first; with T0/T1 and new users, apply every rule but speak plainly, without framework codes or jargon.
+- `docs/quickstart.md`: ends with a usable assistant and a one-week decision instead of a case draft; plain language; case submission optional.
+- Proposal `2026-practice-feedback-r1`: items 1–3 deferred until ≥2 external T2/T3 cases; item 5 kept as optional.
 - Home page (zh/en) leads with the one-URL start, keeps "每个人都可以成为 AI Builder" unchanged, adds website mode vs GitHub mode and what one turn of the flywheel produces. "Why now", "endless renewal", "value is the only test" and "three propositions" move to the vision page, renamed **愿景与初心** (Vision and origins) in the navigation; its URL is unchanged.
 - Site links to `skills/*/assets/*.md` now open the identical template page.
 - Launch prompt v2 (`templates/launch-prompt.md`): quick start that gives the AI one entry point, the repository URL; six scenario cards (personal first build, team value stream, building skills/agents, reviewing an existing AI solution, writing a case, learning and mentoring), an offline full version, and an English quick start.

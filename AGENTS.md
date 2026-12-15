@@ -11,12 +11,13 @@ Respond in the user's language. Docs here are mainly Chinese (zh-CN); keep Engli
 | **A. Build with EvoLoop** | "help me build / plan / automate / evaluate …", "用三飞轮帮我…" | Load skill `evoloop-builder`. Size the task (TASK-T0..T3) and risk first; T0 → just do it. |
 | **B. Submit a case** | "turn this into a case", "提交案例", "写最佳实践" | Load skill `evoloop-case-writer`. Scaffold with `python scripts/new_case.py <slug>`, fill, then run the validator. |
 | **C. Review a case / PR** | "review this case", "评审案例" | Load skill `evoloop-case-reviewer`. Never raise an evidence level without the evidence itself. |
-| **D. Maintain the framework** | edits to `ENGINEERING.md`, `docs/`, `templates/`, `schemas/` | Small fixes: edit directly. Changes to definitions, B1–B9, gates, invariants: write a proposal in `proposals/` first. |
+| **D. Maintain the framework** | edits to `ENGINEERING.md`, `docs/`, `templates/`, `schemas/`, `recipes/` | Small fixes: edit directly. Changes to definitions, B1–B9, gates, invariants: write a proposal in `proposals/` first. **Concept budget:** a new numbered concept, term or required field needs evidence from ≥2 external practices and must retire or merge one ([proposal](proposals/2026-first-success.md)). |
 
 Skills live in `skills/` (also exposed at `.agents/skills/` and `.claude/skills/`). If your tool doesn't auto-load skills, open `skills/<name>/SKILL.md` and follow it.
 
 ## Repository map
 
+- `recipes/` — ready-to-use prompts for a first build. Offer a matching recipe before a blank blueprint. A recipe is `candidate` until ≥3 reuse records by others (the validator checks).
 - `START.md` — the entry page for AI agents given only the website URL (`/start`): website mode vs GitHub mode, first turn, reading order. Keep it short and self-contained.
 - `ENGINEERING.md` — the engineering system (start here for concepts).
 - `docs/` — quickstart, case protocol, vendor best practices, governance & safety, operations playbook, framework source notes.

@@ -124,6 +124,12 @@ function skillItems(): DefaultTheme.SidebarItem[] {
     })
 }
 
+function recipeItems(): DefaultTheme.SidebarItem[] {
+  return SOURCES.filter((s) => /^recipes\/[^/]+\.md$/.test(s) && !/\/(README|TEMPLATE)\.md$/.test(s))
+    .sort()
+    .map((s) => item(s))
+}
+
 function templateItems(): DefaultTheme.SidebarItem[] {
   return SOURCES.filter((s) => /^templates\/[^/]+\.md$/.test(s))
     .sort()
@@ -134,12 +140,19 @@ const zhSidebar: DefaultTheme.Sidebar = [
   {
     text: '开始',
     items: [
-      item('START.md', '从这里开始（把网址交给 AI）'),
+      item('docs/first-build.md', '马上做一个（15 分钟）'),
+      item('docs/team.md', '带团队落地（两周）'),
+      item('START.md', '专业构建 · 从这里开始（把网址交给 AI）'),
       item('docs/quickstart.md', '15 分钟跑通第一轮'),
       item('templates/launch-prompt.md', '启动指令（复制给任意 AI）'),
       item('AGENTS.md', 'AGENTS.md（GitHub 模式入口）'),
       item('README.zh-CN.md', '概览'),
     ],
+  },
+  {
+    text: '配方',
+    collapsed: false,
+    items: [item('recipes/README.md', '配方库'), ...recipeItems()],
   },
   {
     text: '愿景与初心',
@@ -176,6 +189,7 @@ const zhSidebar: DefaultTheme.Sidebar = [
       item('proposals/README.md', '提案'),
       item('ROADMAP.md', '路线图'),
       item('GOVERNANCE.md', '治理'),
+      item('docs/usability-test.md', '15 分钟可用性测试'),
       item('docs/operations-playbook.md', '运营手册'),
       item('CODE_OF_CONDUCT.md', '行为准则'),
       item('SECURITY.md', '安全'),
@@ -197,6 +211,9 @@ const enSidebar: DefaultTheme.Sidebar = [
   {
     text: 'Chinese documentation',
     items: [
+      item('docs/first-build.md', 'Build one now (zh)'),
+      item('recipes/README.md', 'Recipes (zh)'),
+      item('docs/team.md', 'Bring it to your team (zh)'),
       item('docs/why-ai-builder.md', 'Vision and origins (zh)'),
       item('docs/quickstart.md', '15-minute quickstart (zh)'),
       item('ENGINEERING.md', 'Engineering system (zh)'),
@@ -286,7 +303,10 @@ export default defineConfig({
         lang: 'zh-CN',
         themeConfig: {
           nav: [
-            { text: '开始', link: '/start' },
+            { text: '马上做一个', link: '/docs/first-build' },
+            { text: '配方', link: '/recipes/' },
+            { text: '带团队', link: '/docs/team' },
+            { text: '专业构建', link: '/start' },
             { text: '工程体系', link: '/engineering' },
             { text: '工具包', link: '/skills/evoloop-builder/' },
             { text: '案例', link: '/cases/' },

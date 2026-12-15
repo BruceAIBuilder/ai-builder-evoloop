@@ -6,34 +6,119 @@ titleTemplate: 构建智能 · 创造价值 · 进化自己
 hero:
   name: AI Builder X
   text: 构建智能 · 创造价值 · 进化自己
-  tagline: AI 让每个人有机会成为创造者。亲手把业务问题做成能运行、能验证、能创造价值的智能能力，人和能力一起成长。
+  tagline: 15 分钟，用你已经在用的 AI，做出一个下周还能接着用的小助手。不用写代码，不用先学方法。
   image:
     light: /logo.png
     dark: /logo-dark.png
     alt: AI Builder X 标志
   actions:
     - theme: brand
-      text: 把网址交给你的 AI
+      text: 马上做一个
+      link: /docs/first-build
+    - theme: alt
+      text: 带团队落地
+      link: /docs/team
+    - theme: alt
+      text: 专业构建
       link: /start
-    - theme: alt
-      text: 15 分钟开始构建
-      link: /docs/quickstart
-    - theme: alt
-      text: 愿景与初心
-      link: /docs/why-ai-builder
 ---
 
 <div class="home-sections">
 
+## 你想做什么？
+
+<div class="card-grid three">
+<div class="x-card">
+
+<p class="kicker">个人 · 15 分钟</p>
+
+### 马上做一个
+
+挑一个现成配方，复制给你常用的 AI，换成你的材料，改到能用。一周后决定留不留。
+
+[开始 →](/docs/first-build)
+
+</div>
+<div class="x-card">
+
+<p class="kicker">团队 · 两周</p>
+
+### 带团队落地
+
+两三个人在同一件事上用同一份指令，每周回顾一次，用记录而不是感觉做决定。
+
+[开始 →](/docs/team)
+
+</div>
+<div class="x-card">
+
+<p class="kicker">开发者与 Agent</p>
+
+### 专业构建
+
+用 Claude Code、Codex、Gemini CLI 等 coding agent，在你的项目里按三飞轮写代码、接工具、长期运行。
+
+[开始 →](/start)
+
+</div>
+</div>
+
+## 从一个配方开始
+
+<div class="card-grid three">
+<div class="x-card">
+
+### [会议纪要 → 待办清单](/recipes/meeting-notes-to-todos)
+
+谁、做什么、什么时候；没写清楚的标“待确认”，不替你猜。
+
+</div>
+<div class="x-card">
+
+### [零散记录 → 周报](/recipes/weekly-report)
+
+一周的零碎记录整理成四段周报，不夸大进度。
+
+</div>
+<div class="x-card">
+
+### [要点 → 客户邮件初稿](/recipes/customer-email-draft)
+
+写好初稿，并把每个价格、日期和承诺列出来让你核实。
+
+</div>
+<div class="x-card">
+
+### [公开资料 → 要点简报](/recipes/research-brief)
+
+一页要点，每条有出处，分清事实和观点。
+
+</div>
+<div class="x-card">
+
+### [学习笔记 → 复习卡片](/recipes/study-cards)
+
+问答卡片，加上“用自己的话解释”的题，检验你是不是真懂了。
+
+</div>
+<div class="x-card">
+
+### [全部配方 →](/recipes/)
+
+首批配方都是候选，用过之后告诉我们效果，帮它们升级成“已验证”。
+
+</div>
+</div>
+
 <div class="agent-start">
 
-## 一个网址，让你的 AI 开始三飞轮
-
-复制下面这段话，发给任何 AI，在末尾写上你的真实任务：
+### 没有合适的配方？把这段发给你的 AI
 
 ```text
-请先阅读 https://aibuilderx.org/start ，按其中的 AI Builder 三飞轮方法和我一起工作。
-我的任务是：（写下你的真实问题或想法）
+请先阅读 https://aibuilderx.org/start ，按其中的方法帮我做一个 AI 小助手。
+我想让 AI 帮谁做什么：
+怎样算做好了？我现在做一次大概要花多久：
+什么绝对不能发生：
 ```
 
 <p class="fine">给 AI Agent：从 <a href="/start">aibuilderx.org/start</a> 开始；全站索引 <a href="/llms.txt">llms.txt</a>，完整方法单文件 <a href="/llms-full.txt">llms-full.txt</a>。不要把客户数据、密码、密钥或公司保密资料发给 AI。</p>
@@ -84,98 +169,9 @@ AI 快速实现，在边界内真实运行。评测先行，每项检查如实�
 
 AI Builder 三飞轮是 AI Builder X 的原创开放方法，完整体系见[三飞轮工程体系](/engineering)。
 
-## 两种方式：网站模式与 GitHub 模式
+## 背后的方法
 
-<div class="start-grid two">
-<div class="start-card">
-
-<span class="tag">网站模式 · 适合大多数人</span>
-
-### 把网址交给任何 AI
-
-网页版聊天 AI、能联网的助手都可以
-
-把上面那段话发给 AI。它会读[从这里开始](/start)和完整方法，在对话里陪你走一遍 Blueprint → Build → Evolve：判断规模和风险、起草蓝图、锁定验收、记录检查结果、根据反馈做决定。
-
-适合大部分 AI 构建任务：个人第一次实践、提示词或 Skill 设计、团队价值流梳理、检视已有的 AI 方案。
-
-第一次？先看 [15 分钟跑通第一轮](/docs/quickstart)。AI 打不开网址？用[启动指令](/templates/launch-prompt)里的离线完整版。
-
-</div>
-<div class="start-card">
-
-<span class="tag">GitHub 模式 · 适合专业构建</span>
-
-### 让 coding agent 在你的项目里开工
-
-Claude Code · Codex · Gemini CLI · 支持 Agent Skills 的 Agent
-
-```bash
-git clone https://github.com/BruceAIBuilder/ai-builder-evoloop
-# 不能用 git：下载 aibuilderx.org/kit/evoloop-kit.zip
-# 启动你的 Agent，然后说：
-# 「用 evoloop-builder 帮我：（你的真实任务）」
-```
-
-Agent 读取 [AGENTS.md](/agents)，按需加载 [Skills](/skills/evoloop-builder/)，在你的项目里留下蓝图、运行记录和决定。适合要写代码、接工具、长期运行、多人协作的任务，以及[提交开放案例](/docs/case-protocol)。
-
-</div>
-</div>
-
-## 一轮三飞轮，你会得到什么
-
-<div class="card-grid three">
-<div class="x-card">
-
-<p class="kicker">① Blueprint</p>
-
-### 一份能交接的图纸
-
-按规模裁剪的蓝图、构建前锁定的验收契约（主指标、基线、关键错误、反证条件），以及三句确认：目标 · 绝对不做 · 什么结果说明我们错了。
-
-</div>
-<div class="x-card">
-
-<p class="kicker">② Build</p>
-
-### 一个真实跑过的能力
-
-最简够用的实现、评测先行的测试，和一份运行记录：每项检查用五态如实记录，没跑过的不会写成通过。
-
-</div>
-<div class="x-card">
-
-<p class="kicker">③ Evolve</p>
-
-### 一个有证据的决定
-
-对照基线看使用和效果，三道门分别判断；在继续、修正、回滚、冻结、停止中做一个决定，留下接续包和候选资产。
-
-</div>
-</div>
-
-跑通不等于被采用，被采用不等于有净价值。为什么坚持用价值检验，见[愿景与初心](/docs/why-ai-builder#7-价值是唯一的检验)。
-
-## 愿景与初心
-
-<div class="card-grid two">
-<div class="x-card">
-
-### 为什么是 AI Builder
-
-AI 的进化以月计，组织的进化以年计；别把发电机装进蒸汽工厂。AI 转型的第一原则，不是更快，而是生生不息：企业有价值，人有成长，社会能延续。
-
-</div>
-<div class="x-card">
-
-### 读完整的愿景与初心
-
-进化时差 · 电力的启示 · 生生不息 · 人机协同 · 价值是唯一的检验 · 三个时代命题，以及全部研究来源。
-
-[阅读愿景与初心 →](/docs/why-ai-builder)
-
-</div>
-</div>
+配方和三个问题背后，是一套完整的开放工程体系：怎样定义问题、怎样验收、怎样根据现实决定下一步，以及怎样把验证过的经验变成团队的资产。新手不用先读它，AI 会替你照着做。想深入时，读[三飞轮工程体系](/engineering)和[愿景与初心](/docs/why-ai-builder)。
 
 ## 一起让它走向世界
 
