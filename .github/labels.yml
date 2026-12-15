@@ -1,0 +1,19 @@
+# Label definitions (see docs/operations-playbook.md). Create with e.g.:
+#   gh label create "case" --color 0E8A16 --description "Case submission"
+- {name: case, color: "0E8A16", description: "Case submission"}
+- {name: "case:needs-evidence", color: "FBCA04", description: "Claims exceed the evidence provided"}
+- {name: "case:needs-rights", color: "D93F0B", description: "Rights or privacy must be confirmed"}
+- {name: "case:accepted", color: "C2E0C6", description: "Valid, honest, useful"}
+- {name: "case:verified", color: "5319E7", description: "Evidence inspected by a maintainer"}
+- {name: "case:featured", color: "FFD700", description: "E3+ with a transferable lesson or reusable asset"}
+- {name: framework, color: "1D76DB", description: "Definitions, templates, schema"}
+- {name: proposal, color: "0052CC", description: "Needs the proposal process"}
+- {name: skill, color: "BFD4F2", description: "Agent Skills"}
+- {name: eval, color: "C5DEF5", description: "Methodology evals and skill trigger tests"}
+- {name: "harness:claude-code", color: "EDEDED", description: "Claude Code compatibility"}
+- {name: "harness:codex", color: "EDEDED", description: "Codex compatibility"}
+- {name: "harness:gemini-cli", color: "EDEDED", description: "Gemini CLI compatibility"}
+- {name: "harness:hermes", color: "EDEDED", description: "Hermes Agent compatibility"}
+- {name: "good first issue", color: "7057FF", description: "Good for newcomers"}
+- {name: "help wanted", color: "008672", description: "Extra attention is needed"}
+- {name: security, color: "B60205", description: "Security (details go through SECURITY.md)"}

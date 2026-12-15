@@ -1,0 +1,98 @@
+# EvoLoop Case — machine-readable record. Spec: docs/case-protocol.md · Schema: schemas/case.schema.json
+# Rule of thumb: record only what actually happened. "unknown", "not_checked" and "none" are valid, honest answers.
+schema_version: "0.1"
+case_id: 2026-your-case-slug        # must equal the folder name: <YYYY>-<kebab-slug>
+title: ""
+summary: ""                          # 1–3 sentences: problem → what was built → what reality showed
+language: zh-CN
+example: false                       # true only for synthetic teaching examples
+submitted_at: 2026-01-01
+authors:
+  - handle: "@your-github-handle"
+    role: builder                    # builder | domain_expert | maintainer | reviewer
+
+review:                              # maintainers edit this block; contributors leave as is
+  status: submitted                  # submitted | in_review | needs_changes | accepted | verified | featured | withdrawn
+  reviewers: []
+  evidence_level_assessed: null      # E0..E5, set by reviewer
+
+context:
+  domain: ""                         # e.g. research, education, finance, software, operations, personal
+  archetype: [A]                     # A output | B decision | C process | D growth | E system/product
+  task_scale: TASK-T1                # TASK-T0..TASK-T3
+  risk: low                          # low | medium | high
+  run_level: RUN-L1                  # RUN-L0 observe | L1 advise | L2 prepare-for-approval | L3 bounded execution | L4 continuous agent
+  setting: personal                  # personal | team | organization | customer | open_source
+
+harness:
+  tools: []                          # e.g. Claude Code, Codex, Gemini CLI, Hermes Agent, ChatGPT, n8n, custom
+  models: []                         # as reported by the builder
+  structure: S0                      # S0 single call | S1 workflow | S2 bounded single agent | S3 multi-agent
+  skills_used: []
+
+blueprint:
+  problem: ""
+  beneficiary: ""
+  alternatives_considered: []
+  success_criteria: []
+  critical_errors: []
+  baseline:
+    status: unknown                  # measured | estimated | unknown
+    description: ""
+  three_sentences:
+    goal: ""
+    never: ""
+    wrong_if: ""
+
+build:
+  artifact_state: built              # built | trialed | real_use | reusable
+  run_scope: none                    # none | offline_replay | live_shadow | real_business
+  adoption: none                     # none | pilot | formal
+  checks:
+    - id: minimal-test
+      kind: rule                     # rule | fact | expert | real_effect | security
+      status: not_checked            # pass | fail | not_checked | tool_error | not_applicable
+      evidence: []                   # evidence ids (see `evidence`) — required for pass/fail
+      note: ""
+  cost:
+    human_hours: null
+    money: null
+    notes: ""
+
+evolve:
+  outcome_level: 1                   # 1 output | 2 usage | 3 process effect | 4 target result | 5 long-term value
+  evidence_level_claimed: E0         # E0 plan | E1 self-report | E2 process | E3 real result | E4 causal & sustained | E5 scale & compounding
+  result: ""
+  net_value: ""
+  gates:
+    practice: in_progress            # pass | fail | not_checked | in_progress
+    value: not_checked
+    asset: not_checked
+  decision: pending                  # continue | revise | rollback_or_compensate | freeze | stop | pending
+  lessons: []
+  failures: []
+  human_growth: ""
+
+assets: []
+#  - name: ""
+#    type: skill                     # skill | tool | template | knowledge | eval | workflow | blueprint
+#    path: ""                        # relative to the case folder, or a URL
+#    status: candidate               # candidate | validated | reusable
+#    new_input_test: []
+#    reuse_records: []
+#    approved_by: null
+
+evidence: []
+#  - id: EV1
+#    kind: test_report               # trace | test_report | screenshot | metric | user_feedback | document | other
+#    path_or_url: evidence/test-report.md
+#    description: ""
+
+rights:
+  data_source: [synthetic]           # synthetic | public | own | authorized  (never customer raw data)
+  contains_personal_data: false
+  contains_secrets: false
+  publication_permission: false      # set true only if you have the right to publish everything in this folder
+  content_license: pending           # pending until the repository license is decided
+
+ai_disclosure: ""                    # how AI helped produce this case (e.g. "drafted by Claude Code, reviewed by author")

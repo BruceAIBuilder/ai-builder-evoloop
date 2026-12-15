@@ -1,0 +1,144 @@
+# Dogfooding case: the initialization of this repository, recorded with the protocol it introduces.
+schema_version: "0.1"
+case_id: 2026-evoloop-repo-bootstrap
+title: 用 AI 初始化 EvoLoop 开放仓库（自举案例）
+summary: >-
+  仓库所有者把 EvoLoop 工程母本与研究资料交给 AI Agent，要求检索厂商最佳实践并初始化一个“交给 AI 即可按体系构建、
+  可提交案例”的仓库。AI 在一次会话中产出了工程体系操作版、Agent Skills、模板、案例 Schema 与校验脚本，并以 PR 形式提交审查。
+  目前只有离线自检证据；是否真的让他人能独立构建并提交案例，尚待外部使用验证。
+language: zh-CN
+example: false
+submitted_at: 2026-12-14
+authors:
+  - handle: "@BruceAIBuilder"
+    role: maintainer
+
+review:
+  status: submitted
+  reviewers: []
+  evidence_level_assessed: null
+
+context:
+  domain: open_source
+  archetype: [E]
+  task_scale: TASK-T3
+  risk: medium
+  run_level: RUN-L2
+  setting: open_source
+
+harness:
+  tools: ["Claude (agent session with web search, shell, git)"]
+  models: ["Claude Opus"]
+  structure: S2
+  skills_used: []
+
+blueprint:
+  problem: >-
+    EvoLoop 工程母本内容完整但篇幅大、偏规范，普通 Builder 和 AI Agent 难以直接“照着做”，也没有收集他人实践与证据的机制。
+  beneficiary: 想用 AI 构建能力的个人与团队，以及他们使用的 AI Agent；仓库维护者。
+  alternatives_considered:
+    - 只发布母本 Markdown，不做 Kit 与案例协议
+    - 用 GitHub Discussions 收集自由格式案例，不做 Schema 与校验
+  success_criteria:
+    - 一个未参与本次会话的 Agent 打开仓库即可按 evoloop-builder 完成一次 T1 实践（待验证）
+    - 外部贡献者可用模板提交通过校验的案例（待验证）
+    - 校验脚本能拒绝“无证据却声称价值通过”等不诚实记录（离线已自检）
+  critical_errors:
+    - 把未经验证的方法写成已验证
+    - 提交第三方受版权保护的全文或私有资料
+    - 未经所有者审查直接改动默认分支
+  baseline:
+    status: unknown
+    description: 初始化前无 Kit 与案例；将以“首批外部案例数、首次提交通过校验率、首个外部复用资产”作为后续基线。
+  three_sentences:
+    goal: 让任何人把仓库交给 AI 就能按三飞轮构建，并按模板提交有证据的案例。
+    never: 不伪造验证结果，不提交受版权保护的研究全文或私有资料，不直接推送默认分支。
+    wrong_if: 三个月内外部贡献者无法独立完成并提交通过校验的案例，或 Agent 无法在无人指导下按 Skill 工作。
+
+build:
+  artifact_state: trialed
+  run_scope: offline_replay
+  adoption: none
+  checks:
+    - id: validator-repo-pass
+      kind: rule
+      status: pass
+      evidence: [EV1]
+      note: scripts/validate.py 对全仓库（案例、Skill、模板同步、evals）通过。
+    - id: validator-rejects-dishonest-records
+      kind: rule
+      status: pass
+      evidence: [EV2]
+      note: 构造的不诚实案例（离线试跑却声称价值门通过、无证据声称 E3 等）被拒绝。
+    - id: skills-spec-compliance
+      kind: rule
+      status: pass
+      evidence: [EV1]
+      note: 按 agentskills.io 规范检查 frontmatter 字段、命名与正文长度（本地规则实现，未用官方 skills-ref 工具）。
+    - id: fresh-agent-follows-kit
+      kind: real_effect
+      status: not_checked
+      evidence: []
+      note: 尚未让一个全新 Agent 会话在无指导下使用本仓库（见 evals/）。
+    - id: external-contributor-submits-case
+      kind: real_effect
+      status: not_checked
+      evidence: []
+  cost:
+    human_hours: null
+    money: null
+    notes: 一次 Agent 会话；人工投入为所有者提供需求与后续 PR 审查，未计时。
+
+evolve:
+  outcome_level: 1
+  evidence_level_claimed: E2
+  result: 产出完整的初始化 PR；离线自检通过；尚无外部使用。
+  net_value: ""
+  gates:
+    practice: in_progress
+    value: not_checked
+    asset: not_checked
+  decision: pending
+  lessons:
+    - 把诚实性规则写进 CI，比写在文档里更能防止“成功故事”式案例。
+    - 研究资料包含第三方全文，只能链接与转述，不能放入公开仓库。
+  failures:
+    - 未能在本次会话中用官方 skills-ref 校验器验证 Skill；以本地规则代替。
+  human_growth: ""
+
+assets:
+  - name: evoloop-builder skill
+    type: skill
+    path: https://github.com/BruceAIBuilder/ai-builder-evoloop/tree/main/skills/evoloop-builder
+    status: candidate
+    new_input_test: []
+    reuse_records: []
+    approved_by: null
+  - name: case honesty validator
+    type: eval
+    path: https://github.com/BruceAIBuilder/ai-builder-evoloop/blob/main/scripts/validate.py
+    status: candidate
+    new_input_test: []
+    reuse_records: []
+    approved_by: null
+
+evidence:
+  - id: EV1
+    kind: test_report
+    path_or_url: evidence/validator-output.txt
+    description: 初始化分支上运行 scripts/validate.py 的完整输出。
+  - id: EV2
+    kind: test_report
+    path_or_url: evidence/negative-tests.txt
+    description: 用故意不诚实的案例记录测试校验器的输出。
+
+rights:
+  data_source: [own]
+  contains_personal_data: false
+  contains_secrets: false
+  publication_permission: true
+  content_license: pending
+
+ai_disclosure: >-
+  本案例及其描述的全部仓库文件由 Claude（Anthropic）在 Agent 会话中起草，基于所有者提供的工程母本与研究资料；
+  发布权限与内容需由仓库所有者在 PR 审查中确认。

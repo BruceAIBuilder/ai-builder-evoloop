@@ -1,0 +1,53 @@
+name: 🧩 案例意向 / Case proposal
+description: 想提交一个 EvoLoop 实践案例？先在这里简述，维护者会帮你判断并提供帮助。
+title: "[case] "
+labels: ["case"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        诚实比漂亮重要：未运行、无人使用、“发现不该用 AI”都可以是好案例。请不要在这里粘贴客户数据、个人信息或凭据。
+  - type: input
+    id: problem
+    attributes:
+      label: 真实问题 / Real problem
+      description: 谁在什么情境下遇到了什么问题？
+    validations:
+      required: true
+  - type: dropdown
+    id: scale
+    attributes:
+      label: 任务规模 / Task scale
+      options: [TASK-T1 个人首次构建, TASK-T2 标准构建, TASK-T3 持续系统]
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 目前走到哪一步 / How far did it get
+      options:
+        - 只有蓝图 / Blueprint only
+        - 已构建未运行 / Built, not run
+        - 离线试跑 / Offline trial
+        - 影子运行 / Live shadow
+        - 真实使用 / Real use
+        - 已复用 / Reused
+    validations:
+      required: true
+  - type: input
+    id: harness
+    attributes:
+      label: 使用的工具 / Harness
+      placeholder: Claude Code, Codex, Gemini CLI, Hermes Agent, ChatGPT, n8n…
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 你有什么证据 / What evidence do you have
+      description: 测试报告、运行记录、对照基线的数据、用户反馈……（描述即可，先不要上传敏感内容）
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: 权属 / Rights
+      options:
+        - label: 我有权公开将要提交的内容，或会在提交前去除/替换为合成数据
+          required: true

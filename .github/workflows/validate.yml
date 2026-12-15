@@ -1,0 +1,24 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install pyyaml==6.0.3 jsonschema==4.26.0
+      - name: Validate cases, skills, template sync and evals
+        run: python scripts/validate.py
+      - name: Validator negative tests (must reject dishonest records)
+        run: python scripts/test_validator.py

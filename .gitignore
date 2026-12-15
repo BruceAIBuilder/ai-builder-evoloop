@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+evals/results/*.tmp
