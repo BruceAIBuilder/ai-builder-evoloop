@@ -14,7 +14,7 @@
 ![skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-blue)
 ![license](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-green)
 
-[15 分钟上手](docs/quickstart.md) · [工程体系](ENGINEERING.md) · [提交案例](docs/case-protocol.md) · [社区讨论](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions)
+🌐 [aibuilderx.org](https://aibuilderx.org) · [15 分钟上手](docs/quickstart.md) · [工程体系](ENGINEERING.md) · [提交案例](docs/case-protocol.md) · [社区讨论](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions)
 
 </div>
 
@@ -94,6 +94,7 @@ cases/                案例库
 evals/                方法论评测：AI 是否真的按 EvoLoop 工作？
 scripts/              validate.py · test_validator.py · new_case.py
 docs/                 快速上手 · 案例协议 · 厂商实践 · 治理与安全 · 运营手册
+site/ .vitepress/     网站 aibuilderx.org，由上面的 Markdown 直接生成
 proposals/            框架改进提案
 ```
 
@@ -123,7 +124,7 @@ v0.1 **候选版**。这里的方法是工程设计，**尚未**经过独立验�
 
 | 内容 | 许可 | 路径 |
 |---|---|---|
-| 代码与可直接复用的构件 | [MIT](LICENSE) | `scripts/` `schemas/` `skills/` `templates/` `evals/` `.github/` `.gemini/` `AGENTS.md` `CLAUDE.md` `GEMINI.md` |
+| 代码与可直接复用的构件 | [MIT](LICENSE) | `scripts/` `schemas/` `skills/` `templates/` `evals/` `.github/` `.gemini/` `.vitepress/` `AGENTS.md` `CLAUDE.md` `GEMINI.md` |
 | 文档与案例 | [CC BY 4.0](LICENSE-CC-BY-4.0) | `ENGINEERING.md` `docs/` `cases/` `proposals/` 及其他文字内容 |
 
 Skill 与模板采用 MIT，可自由放进你自己的项目和 Agent；转载或改编文档、案例时，请署名“AI Builder EvoLoop”并附本仓库链接。本仓库链接的第三方资料仍适用其各自许可。

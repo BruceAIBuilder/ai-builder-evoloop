@@ -14,7 +14,7 @@ Hand it to any AI agent and build with it — then share your practice as an evi
 ![skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-blue)
 ![license](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-green)
 
-[Quickstart](docs/quickstart.md) · [Engineering system](ENGINEERING.md) · [Submit a case](docs/case-protocol.md) · [Discussions](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions)
+🌐 [aibuilderx.org](https://aibuilderx.org) · [Quickstart](docs/quickstart.md) · [Engineering system](ENGINEERING.md) · [Submit a case](docs/case-protocol.md) · [Discussions](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions)
 
 </div>
 
@@ -94,6 +94,7 @@ cases/                submitted practice cases
 evals/                does an AI actually follow EvoLoop?
 scripts/              validate.py · test_validator.py · new_case.py
 docs/                 quickstart · case protocol · vendor practices · governance · operations
+site/ .vitepress/     website aibuilderx.org, built from the Markdown above
 proposals/            framework change proposals
 ```
 
@@ -123,7 +124,7 @@ Dual-licensed by content type:
 
 | What | License | Paths |
 |---|---|---|
-| Code and reusable building blocks | [MIT](LICENSE) | `scripts/` `schemas/` `skills/` `templates/` `evals/` `.github/` `.gemini/` `AGENTS.md` `CLAUDE.md` `GEMINI.md` |
+| Code and reusable building blocks | [MIT](LICENSE) | `scripts/` `schemas/` `skills/` `templates/` `evals/` `.github/` `.gemini/` `.vitepress/` `AGENTS.md` `CLAUDE.md` `GEMINI.md` |
 | Documentation and cases | [CC BY 4.0](LICENSE-CC-BY-4.0) | `ENGINEERING.md` `docs/` `cases/` `proposals/` and all other prose |
 
 Skills and templates are MIT so you can drop them into your own projects and agents freely. When you reuse the docs or cases, credit "AI Builder EvoLoop" with a link to this repository. Linked third-party materials keep their own licenses.

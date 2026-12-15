@@ -1,0 +1,59 @@
+/* AI Builder X brand: three flywheel colours */
+:root {
+  --ax-blueprint: #2f5bea;
+  --ax-build: #e8890c;
+  --ax-evolve: #12a150;
+
+  --vp-c-brand-1: #2f5bea;
+  --vp-c-brand-2: #4870f0;
+  --vp-c-brand-3: #2f5bea;
+  --vp-c-brand-soft: rgba(47, 91, 234, 0.12);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(110deg, var(--ax-blueprint) 10%, var(--ax-build) 55%, var(--ax-evolve) 90%);
+  --vp-home-hero-image-background-image: conic-gradient(from 0deg, rgba(47, 91, 234, 0.35), rgba(232, 137, 12, 0.3), rgba(18, 161, 80, 0.35), rgba(47, 91, 234, 0.35));
+  --vp-home-hero-image-filter: blur(56px);
+}
+.dark {
+  --vp-c-brand-1: #7d9bff;
+  --vp-c-brand-2: #6385f7;
+  --vp-c-brand-3: #4870f0;
+  --vp-c-brand-soft: rgba(125, 155, 255, 0.16);
+}
+
+/* Logo "X" follows the theme */
+.dark .VPImage.logo,
+.dark .VPHero .image-src { filter: none; }
+
+.VPHero .text { font-size: clamp(28px, 4.2vw, 52px); line-height: 1.2; }
+.VPHero .tagline { max-width: 640px; }
+
+/* Home page content below the features */
+.home-sections { padding: 8px 0 48px; }
+.home-sections h2 { border-top: none; margin-top: 56px; }
+
+.start-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+  margin-top: 16px;
+}
+@media (min-width: 960px) { .start-grid { grid-template-columns: repeat(3, 1fr); } }
+.start-card {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  padding: 4px 20px 12px;
+  background: var(--vp-c-bg-soft);
+  min-width: 0;
+}
+.start-card h3 { margin-top: 16px; }
+.start-card > p:first-of-type { color: var(--vp-c-text-2); font-size: 14px; margin-top: 4px; }
+.start-card div[class*='language-'] { margin: 12px -8px; }
+
+.mermaid-diagram { display: flex; justify-content: center; margin: 16px 0; overflow-x: auto; }
+.mermaid-diagram svg { max-width: 100%; height: auto; }
+.mermaid-diagram:not(.rendered) .mermaid-fallback { font-size: 13px; color: var(--vp-c-text-2); background: var(--vp-c-bg-soft); padding: 12px 16px; border-radius: 8px; width: 100%; }
+@media (max-width: 640px) {
+  .mermaid-diagram { justify-content: flex-start; }
+  .mermaid-diagram svg { min-width: 600px; }
+}

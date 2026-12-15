@@ -1,0 +1,318 @@
+// Site config for https://aibuilderx.org
+// The repository Markdown is the single source of truth: pages are built from the
+// files where they live. Only the home pages live in site/.
+import fs from 'node:fs'
+import path from 'node:path'
+import { defineConfig, type DefaultTheme } from 'vitepress'
+import { slug as githubSlug } from 'github-slugger'
+import { mermaidFence, repoLinks, unknownHtmlAsText } from './markdown'
+
+const ROOT = path.resolve(__dirname, '..')
+const REPO = 'https://github.com/BruceAIBuilder/ai-builder-evoloop'
+const SITE = 'https://aibuilderx.org'
+
+// ---------------------------------------------------------------------------
+// Which files become pages
+// ---------------------------------------------------------------------------
+const EXCLUDE_DIRS = new Set([
+  'node_modules', '.git', '.vitepress', '.github', '.agents', '.claude', '.gemini', 'public',
+])
+const EXCLUDE_FILES = new Set(['CLAUDE.md', 'GEMINI.md', 'site/README.md'])
+const EXCLUDE_PREFIX = [/^skills\/[^/]+\/assets\//] // copies of templates/ (validator keeps them in sync)
+
+function walk(dir: string, out: string[] = []): string[] {
+  for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+    const rel = dir ? `${dir}/${e.name}` : e.name
+    if (e.isDirectory()) {
+      if (!EXCLUDE_DIRS.has(e.name)) walk(rel, out)
+    } else if (e.isFile() && e.name.endsWith('.md')) {
+      if (!EXCLUDE_FILES.has(rel) && !EXCLUDE_PREFIX.some((re) => re.test(rel))) out.push(rel)
+    }
+  }
+  return out
+}
+const SOURCES = walk('')
+
+// Source path -> output path (lower-case, folder READMEs become folder index pages).
+function outPath(src: string): string {
+  if (src === 'site/index.md') return 'index.md'
+  if (src.startsWith('site/')) return src.slice('site/'.length)
+  if (src === 'README.zh-CN.md') return 'overview.md'
+  if (src === 'README.md') return 'en/overview.md'
+  const dir = path.posix.dirname(src)
+  const base = path.posix.basename(src)
+  if (dir !== '.' && (base === 'README.md' || base === 'SKILL.md')) return `${dir}/index.md`
+  return (dir === '.' ? base : `${dir}/${base}`).toLowerCase()
+}
+const REWRITES: Record<string, string> = {}
+for (const s of SOURCES) {
+  const o = outPath(s)
+  if (o !== s) REWRITES[s] = o
+}
+/** Site URL for a source Markdown file, e.g. docs/README.md -> /docs/ */
+export function pageUrl(src: string): string {
+  const o = REWRITES[src] ?? src
+  return '/' + o.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+}
+const PAGE_SET = new Set(SOURCES)
+
+// ---------------------------------------------------------------------------
+// Sidebar helpers: titles come from each file's first "# " heading
+// ---------------------------------------------------------------------------
+function title(src: string): string {
+  const text = fs.readFileSync(path.join(ROOT, src), 'utf8')
+  const fm = text.match(/^---[\s\S]*?\ntitle:\s*(.+)\n[\s\S]*?---/)
+  if (fm) return fm[1].trim()
+  const h = text.match(/^#\s+(.+)$/m)
+  return (h ? h[1] : path.posix.basename(src, '.md')).replace(/[`*]/g, '').trim()
+}
+const item = (src: string, text?: string): DefaultTheme.SidebarItem => ({
+  text: text ?? title(src),
+  link: pageUrl(src),
+})
+const exists = (src: string) => PAGE_SET.has(src)
+
+function caseItems(): DefaultTheme.SidebarItem[] {
+  return fs
+    .readdirSync(path.join(ROOT, 'cases'), { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort()
+    .reverse()
+    .map((name) => {
+      const base = `cases/${name}`
+      const parts = ['BLUEPRINT.md', 'BUILD.md', 'EVOLVE.md']
+        .map((f) => `${base}/${f}`)
+        .filter(exists)
+        .map((s) => item(s))
+      return {
+        text: exists(`${base}/README.md`) ? title(`${base}/README.md`) : name,
+        link: exists(`${base}/README.md`) ? pageUrl(`${base}/README.md`) : undefined,
+        collapsed: true,
+        items: parts,
+      }
+    })
+}
+
+function skillItems(): DefaultTheme.SidebarItem[] {
+  return fs
+    .readdirSync(path.join(ROOT, 'skills'), { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort()
+    .map((name) => {
+      const refs = fs.existsSync(path.join(ROOT, 'skills', name, 'references'))
+        ? fs
+            .readdirSync(path.join(ROOT, 'skills', name, 'references'))
+            .filter((f) => f.endsWith('.md'))
+            .sort()
+            .map((f) => item(`skills/${name}/references/${f}`, `references/${f}`))
+        : []
+      return {
+        text: name,
+        link: pageUrl(`skills/${name}/SKILL.md`),
+        collapsed: refs.length ? true : undefined,
+        items: refs.length ? refs : undefined,
+      }
+    })
+}
+
+function templateItems(): DefaultTheme.SidebarItem[] {
+  return SOURCES.filter((s) => /^templates\/[^/]+\.md$/.test(s))
+    .sort()
+    .map((s) => item(s))
+}
+
+const zhSidebar: DefaultTheme.Sidebar = [
+  {
+    text: '开始',
+    items: [
+      item('README.zh-CN.md', '概览'),
+      item('docs/quickstart.md', '15 分钟跑通第一轮'),
+      item('templates/launch-prompt.md', '启动指令（复制给任意 AI）'),
+      item('AGENTS.md', 'AGENTS.md（AI Agent 入口）'),
+    ],
+  },
+  {
+    text: '工程体系',
+    items: [
+      item('ENGINEERING.md', '三飞轮工程体系'),
+      item('docs/governance-and-safety.md'),
+      item('docs/vendor-best-practices.md'),
+      item('docs/framework/README.md', '工程母本说明'),
+      item('docs/README.md', '文档索引'),
+    ],
+  },
+  {
+    text: '案例',
+    items: [item('cases/README.md', '案例库'), item('docs/case-protocol.md'), ...caseItems()],
+  },
+  {
+    text: '工具包 Kit',
+    items: [
+      { text: 'Agent Skills', collapsed: false, items: skillItems() },
+      { text: '模板', collapsed: true, items: templateItems() },
+      item('evals/README.md', '方法论评测'),
+    ],
+  },
+  {
+    text: '社区',
+    items: [
+      item('CONTRIBUTING.md', '贡献指南'),
+      item('proposals/README.md', '提案'),
+      item('ROADMAP.md', '路线图'),
+      item('GOVERNANCE.md', '治理'),
+      item('docs/operations-playbook.md', '运营手册'),
+      item('CODE_OF_CONDUCT.md', '行为准则'),
+      item('SECURITY.md', '安全'),
+      item('CHANGELOG.md', '更新日志'),
+    ],
+  },
+]
+
+const enSidebar: DefaultTheme.Sidebar = [
+  {
+    text: 'Start',
+    items: [
+      item('README.md', 'Overview'),
+      item('AGENTS.md', 'AGENTS.md (entry for AI agents)'),
+    ],
+  },
+  { text: 'Agent Skills (English)', items: skillItems() },
+  {
+    text: 'Chinese documentation',
+    items: [
+      item('docs/quickstart.md', '15-minute quickstart (zh)'),
+      item('ENGINEERING.md', 'Engineering system (zh)'),
+      item('docs/case-protocol.md', 'Case protocol (zh)'),
+      item('templates/launch-prompt.md', 'Launch prompt (zh)'),
+    ],
+  },
+]
+
+// ---------------------------------------------------------------------------
+// Search: index Chinese as overlapping two-character tokens so CJK queries match.
+// VitePress serialises this function into the browser, so it must be self-contained.
+// ---------------------------------------------------------------------------
+function tokenize(text: string): string[] {
+  const out: string[] = []
+  const parts = text.toLowerCase().match(/[\u3400-\u9fff\uf900-\ufaff]+|[\p{L}\p{N}_]+/gu) || []
+  for (const w of parts) {
+    if (/^[\u3400-\u9fff\uf900-\ufaff]+$/.test(w)) {
+      if (w.length === 1) out.push(w)
+      for (let i = 0; i < w.length - 1; i++) out.push(w.slice(i, i + 2))
+    } else out.push(w)
+  }
+  return out
+}
+
+const SHARED_FOOTER = 'AI Builder X · 公益开放项目，不以商业为目的 · 文档与案例 CC BY 4.0 · 代码与构件 MIT'
+
+export default defineConfig({
+    title: 'AI Builder X',
+    titleTemplate: ':title · AI Builder X',
+    description: '构建智能 · 创造价值 · 进化自己 —— AI Builder EvoLoop 三飞轮：开放、公益的人机共进化工程体系。',
+    cleanUrls: true,
+    lastUpdated: false,
+    srcExclude: [
+      '**/node_modules/**',
+      '.agents/**',
+      '.claude/**',
+      'CLAUDE.md',
+      'GEMINI.md',
+      'site/README.md',
+      'skills/*/assets/**',
+      '.github/**',
+    ],
+    rewrites: REWRITES,
+    sitemap: { hostname: SITE },
+    vite: { publicDir: path.join(ROOT, 'site/public') },
+    head: [
+      ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+      ['meta', { name: 'theme-color', content: '#2f5bea' }],
+      ['meta', { property: 'og:type', content: 'website' }],
+      ['meta', { property: 'og:site_name', content: 'AI Builder X' }],
+      ['meta', { property: 'og:image', content: `${SITE}/og.png` }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ],
+    markdown: {
+      anchor: { slugify: (s: string) => githubSlug(s) },
+      config(md) {
+        md.use(unknownHtmlAsText)
+        md.use(mermaidFence)
+        md.use(repoLinks, { root: ROOT, repo: REPO, pages: PAGE_SET, pageUrl })
+      },
+    },
+    locales: {
+      root: {
+        label: '简体中文',
+        lang: 'zh-CN',
+        themeConfig: {
+          nav: [
+            { text: '开始构建', link: '/docs/quickstart' },
+            { text: '工程体系', link: '/engineering' },
+            { text: '案例', link: '/cases/' },
+            { text: '工具包', link: '/skills/evoloop-builder/' },
+            { text: '参与贡献', link: '/contributing' },
+          ],
+          sidebar: zhSidebar,
+          editLink: { pattern: `${REPO}/edit/main/:path`, text: '在 GitHub 上改进此页' },
+          docFooter: { prev: '上一页', next: '下一页' },
+          outline: { label: '本页目录', level: [2, 3] },
+          returnToTopLabel: '回到顶部',
+          sidebarMenuLabel: '目录',
+          darkModeSwitchLabel: '外观',
+          langMenuLabel: '语言',
+          footer: { message: SHARED_FOOTER, copyright: 'AI Builder EvoLoop contributors' },
+        },
+      },
+      en: {
+        label: 'English',
+        lang: 'en',
+        link: '/en/',
+        description: 'Build Intelligence. Create Value. Evolve Yourself. — AI Builder EvoLoop, an open, non-profit engineering system for human–AI co-evolution.',
+        themeConfig: {
+          nav: [
+            { text: 'Overview', link: '/en/overview' },
+            { text: 'For AI agents', link: '/agents' },
+            { text: 'Skills', link: '/skills/evoloop-builder/' },
+          ],
+          sidebar: { '/en/': enSidebar },
+          editLink: { pattern: `${REPO}/edit/main/:path`, text: 'Improve this page on GitHub' },
+          footer: {
+            message: 'AI Builder X · a non-profit open project · Docs & cases CC BY 4.0 · Code & building blocks MIT',
+            copyright: 'AI Builder EvoLoop contributors',
+          },
+        },
+      },
+    },
+    themeConfig: {
+      logo: '/logo.svg',
+      siteTitle: 'AI Builder X',
+      i18nRouting: false,
+      socialLinks: [{ icon: 'github', link: REPO }],
+      externalLinkIcon: true,
+      search: {
+        provider: 'local',
+        options: {
+          miniSearch: {
+            options: { tokenize },
+            searchOptions: { prefix: true, fuzzy: 0.1, combineWith: 'AND', tokenize },
+          },
+          locales: {
+            root: {
+              translations: {
+                button: { buttonText: '搜索', buttonAriaLabel: '搜索' },
+                modal: {
+                  noResultsText: '没有找到结果',
+                  resetButtonTitle: '清除',
+                  displayDetails: '显示详情',
+                  footer: { selectText: '打开', navigateText: '切换', closeText: '关闭' },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+})

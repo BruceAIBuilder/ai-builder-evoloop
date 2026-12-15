@@ -24,6 +24,7 @@ Skills live in `skills/` (also exposed at `.agents/skills/` and `.claude/skills/
 - `cases/<YYYY>-<slug>/` — submitted practice cases (`case.yaml`, `BLUEPRINT.md`, `BUILD.md`, `EVOLVE.md`).
 - `evals/` — behavior tests for "does an AI actually follow EvoLoop", and skill trigger tests.
 - `scripts/validate.py` — validates cases, skills and template sync; CI runs it on every PR.
+- `site/` + `.vitepress/` — the website https://aibuilderx.org, built from the Markdown files where they live (see `site/README.md`).
 
 ## Commands
 
@@ -32,6 +33,7 @@ pip install pyyaml jsonschema          # once
 python scripts/validate.py             # validate everything (must pass before PR)
 python scripts/validate.py cases/2026-my-case   # validate one case
 python scripts/new_case.py 2026-my-case         # scaffold a new case from templates/case
+npm ci && npm run docs:build                    # build the website (CI does this on every PR)
 ```
 
 ## Hard rules (non-negotiable)
@@ -55,4 +57,5 @@ python scripts/new_case.py 2026-my-case         # scaffold a new case from templ
 - Keep `AGENTS.md` and each `SKILL.md` short; put detail in `references/`.
 - The homepage is bilingual: `README.md` (English, default) and `README.zh-CN.md` (Chinese). Change both in the same PR.
 - Templates under `skills/*/assets/` must stay identical to `templates/` (the validator checks).
+- Website: write normal GitHub Markdown with relative links; the site resolves them. Don't copy docs into `site/`; only the home pages live there.
 - Commit messages: `type(scope): summary` (e.g. `case(weekly-report): add evolve evidence`).
