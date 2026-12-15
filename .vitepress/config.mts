@@ -216,33 +216,7 @@ function tokenize(text: string): string[] {
 
 const SHARED_FOOTER = 'AI Builder X · 公益开放项目，不以商业为目的 · 文档与案例 CC BY 4.0 · 代码与构件 MIT'
 
-// Plain Markdown mirror at https://aibuilderx.org/raw/<repo path>, for AI assistants that
-// cannot reach raw.githubusercontent.com. Copied at build time; nothing is duplicated in git.
-const RAW_PREFIXES = ['AGENTS.md', 'ENGINEERING.md', 'docs/', 'skills/', 'templates/', 'cases/', 'schemas/']
-function copyRawMirror(outDir: string) {
-  const files: string[] = []
-  const add = (dir: string) => {
-    for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
-      const rel = dir ? `${dir}/${e.name}` : e.name
-      if (e.isDirectory()) add(rel)
-      else if (/\.(md|ya?ml|json)$/.test(e.name)) files.push(rel)
-    }
-  }
-  for (const p of RAW_PREFIXES) {
-    if (p.endsWith('/')) add(p.slice(0, -1))
-    else files.push(p)
-  }
-  for (const rel of files) {
-    const dest = path.join(outDir, 'raw', rel)
-    fs.mkdirSync(path.dirname(dest), { recursive: true })
-    fs.copyFileSync(path.join(ROOT, rel), dest)
-  }
-}
-
 export default defineConfig({
-  buildEnd(siteConfig) {
-    copyRawMirror(siteConfig.outDir)
-  },
     title: 'AI Builder X',
     titleTemplate: ':title · AI Builder X',
     description: '构建智能 · 创造价值 · 进化自己 —— AI Builder EvoLoop 三飞轮：开放、公益的人机共进化工程体系。',
