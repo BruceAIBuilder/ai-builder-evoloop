@@ -7,7 +7,8 @@
   // Not a secret: identifies the Cloudflare account that owns the aibuilderx.org zone.
   "account_id": "6f6592f76217b20198046b59dabc5492",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true,
+  // Served only on the custom domains below (no workers.dev subdomain on this account).
+  "workers_dev": false,
   // Custom Domains: Cloudflare creates the DNS records and certificates on deploy.
   "routes": [
     { "pattern": "aibuilderx.org", "custom_domain": true },
