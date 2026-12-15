@@ -100,8 +100,8 @@ templates/            蓝图、运行记录、反馈与决定、资产卡、案�
 schemas/              case.schema.json
 cases/                案例库
 evals/                方法论评测：AI 是否真的按 EvoLoop 工作？
-scripts/              validate.py · test_validator.py · new_case.py
-docs/                 快速上手 · 案例协议 · 厂商实践 · 治理与安全 · 运营手册
+scripts/              validate.py · new_case.py · new_project.py · triage.py · 测试
+docs/                 快速上手 · 项目运营手册 · 术语表 · 案例协议 · 厂商实践 · 治理与安全 · 仓库运营手册
 site/ .vitepress/     网站 aibuilderx.org，由上面的 Markdown 直接生成；构建时另出 llms.txt、llms-full.txt、页面 .md 和工具包
 proposals/            框架改进提案
 ```

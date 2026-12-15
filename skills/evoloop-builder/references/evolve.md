@@ -35,6 +35,14 @@ Correct output nobody wants → B1/B2 · symptom fixed, root cause not → B3 ·
 
 continue · revise · rollback-or-compensate · freeze · stop. Not sunk cost. Changing goal, data use, permissions or evaluation rules is a major change → re-confirm.
 
+**Default decision table (overridable; suggests, a person decides).** Check in order, first match wins: (1) a critical error confirmed → rollback-or-compensate, stop the loss first · (2) authorization, red lines or data use tightened → freeze the affected part · (3) observation window over and a disconfirming condition holds → freeze or stop · (4) a blueprint or build-mechanism gap affects the next round → revise (change request + new run package) · (5) only implementation defects → continue with fixes · (6) metrics and guardrails on track → continue · (7) not enough data yet → continue without expanding. Stop-loss: two rounds without an improvement the user actually uses → back to B1; a feature that never changed a decision and is reported as a burden → make optional or remove. Template: [assets/decision-rules.md](../assets/decision-rules.md).
+
+**Triage categories.** implementation defect → fix + add a test that catches it · blueprint gap → change request on a B element · new need → CP1 first · content → new content version · build-mechanism gap (agent keeps asking the same thing, drifts, oversteps; evals missed it) → change request on AGENTS.md / skill / run package / evals / scripts · measurement → fix the metric, mark affected judgments `not_checked`.
+
+**Meta loop.** Decisions become change requests on either the blueprint or the build mechanism, through the same path: change → rerun self-checks → bump the version only if all pass → new run package and continuation package. Template: [assets/change-request.md](../assets/change-request.md).
+
+**Feedback and small samples.** Export only what the user wrote plus aggregate counts (no task content, raw AI output or customer data); a script can then compute metrics and draft the triage (`scripts/triage.py` in the EvoLoop repository, schema `schemas/feedback-export.schema.json`). No baseline? Back-fill the last 5 similar tasks in week one and label them E1. Denominator under 10 → report raw counts, no percentages. Weekly 15-minute review: [assets/weekly-review.md](../assets/weekly-review.md).
+
 ## Gated learning loop for assets
 
 After a complex task, a tricky fix, or a non-trivial workflow → propose a **candidate** asset (skill, template, knowledge unit, eval, counter-example) → human approves the write → new-input test → **validated** → real/representative reuse + owner approval → **reusable** (scoped). Prefer targeted patches over rewrites; keep versions. Treat third-party skills as supply chain (review, pin, isolate, scan). Rerun regression evals on every model upgrade. Never let an agent widen permissions or change evaluation rules on its own.

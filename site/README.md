@@ -31,7 +31,7 @@ At build time `.vitepress/agent-files.ts` also writes, into the build output onl
 | URL | Content |
 |---|---|
 | `/llms.txt` | index for AI agents ([llmstxt.org](https://llmstxt.org)) |
-| `/llms-full.txt` | the working method in one file: start page, `evoloop-builder` skill and references, templates, quickstart, governance, `ENGINEERING.md` (operational first, concepts last) |
+| `/llms-full.txt` | the working method in one file: start page, `evoloop-builder` skill and references, governance, working templates, quickstart, project operations, glossary. `ENGINEERING.md` is linked, not inlined, to keep it short enough for fetch tools |
 | `/<page>.md` | Markdown source of every page: append `.md` to the page URL, or `index.md` when it ends in `/` (`/engineering.md`, `/cases/index.md`). Relative links are rewritten to absolute `.md` URLs; links to non-page files go to GitHub |
 | `/kit/evoloop-kit.zip` | `git archive` of the repository without the website files, for agents that can download but not clone |
 

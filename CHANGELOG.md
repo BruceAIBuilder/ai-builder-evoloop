@@ -3,6 +3,13 @@
 ## Unreleased
 
 ### Added
+- Evolve you can operate, from the first T2 practice: overridable default decision table (`templates/decision-rules.md`), change requests for the blueprint **or** the build mechanism (`templates/change-request.md`, ENGINEERING §4.9 meta loop), weekly review, privacy-first `schemas/feedback-export.schema.json` with a synthetic example, and `scripts/triage.py` (metrics, count consistency, small-sample rule, routing, suggested decision; a person decides).
+- Build for coding agents: `templates/run-package.md` (writable / read-only / forbidden areas, executable specs, trace table, step order with exit checks, walkthrough), `templates/build-receipt.md`, `templates/build-questions.md` ("write the question, continue on the most conservative reading"); "test the testers" in ENGINEERING §3.7 and the Build reference.
+- `scripts/new_project.py` + `templates/project/`: the triple-flywheel layout (01-blueprint / 02-build / 03-evolve, AGENTS.md, STATUS.md, ledger) in a user's project; never overwrites.
+- `docs/project-operations.md` (three loops, eight steps per round, what feedback changes, no-baseline and small-sample rules), `docs/glossary.md` (numbering, the four status vocabularies, synonyms), checkable rights rules in governance §7.
+- T3 section in the full blueprint; no-baseline back-fill protocol in ENGINEERING §4.4.
+- `scripts/test_tools.py` (27 checks, run in CI) for the project tools.
+- Proposal `proposals/2026-practice-feedback-r1.md`: `EL-` prefixes, two AI subjects in system products, mixed scale notation, domain-method overlay, case series.
 - One URL for AI agents: `START.md` (`/start`) explains website mode (any AI that reads web pages, for most building tasks) and GitHub mode (coding agents, for professional builds), the first turn, the reading order and the hard rules. The launch prompt, quickstart and READMEs now start from it.
 - Website files for AI agents, generated at build time: `/llms.txt`, `/llms-full.txt` (the working method in one file), a `.md` version of every page with absolute links, and `/kit/evoloop-kit.zip`; `<link rel="alternate">` on every page; `robots.txt` with content signals `search=yes, ai-input=yes, ai-train=no`; `_headers` for UTF-8 text and CORS.
 - `evals/methodology/single-url.yaml`: first-turn tests for an agent given only the website URL.

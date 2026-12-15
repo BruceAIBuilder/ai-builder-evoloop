@@ -20,11 +20,11 @@ Skills live in `skills/` (also exposed at `.agents/skills/` and `.claude/skills/
 - `START.md` — the entry page for AI agents given only the website URL (`/start`): website mode vs GitHub mode, first turn, reading order. Keep it short and self-contained.
 - `ENGINEERING.md` — the engineering system (start here for concepts).
 - `docs/` — quickstart, case protocol, vendor best practices, governance & safety, operations playbook, framework source notes.
-- `templates/` — blueprint (lite/full), run record, feedback & decision, asset card, continuation package, value hypothesis, launch prompt, `case/` template.
-- `schemas/case.schema.json` — machine-readable case contract.
+- `templates/` — blueprint (lite/full), value hypothesis, run package, build receipt, build questions, run record, feedback & decision, decision rules, change request, weekly review, asset card, continuation package, launch prompt, `case/` and `project/` templates.
+- `schemas/` — `case.schema.json` (case contract), `feedback-export.schema.json` (privacy-first feedback export for Evolve) + `examples/`.
 - `cases/<YYYY>-<slug>/` — submitted practice cases (`case.yaml`, `BLUEPRINT.md`, `BUILD.md`, `EVOLVE.md`).
 - `evals/` — behavior tests for "does an AI actually follow EvoLoop", and skill trigger tests.
-- `scripts/validate.py` — validates cases, skills and template sync; CI runs it on every PR.
+- `scripts/validate.py` — validates cases, skills and template sync; CI runs it on every PR. `scripts/new_project.py` scaffolds the flywheel layout in a user's project; `scripts/triage.py` drafts an Evolve triage from a feedback export.
 - `site/` + `.vitepress/` — the website https://aibuilderx.org, built from the Markdown files where they live; the build also writes `llms.txt`, `llms-full.txt`, a `.md` version of every page and the kit zip (see `site/README.md`).
 
 ## Commands
@@ -34,6 +34,9 @@ pip install pyyaml jsonschema          # once
 python scripts/validate.py             # validate everything (must pass before PR)
 python scripts/validate.py cases/2026-my-case   # validate one case
 python scripts/new_case.py 2026-my-case         # scaffold a new case from templates/case
+python scripts/new_project.py ../my-project      # flywheel layout in a user's project (never overwrites)
+python scripts/triage.py feedback.json          # draft triage + suggested decision (a person decides)
+python scripts/test_validator.py && python scripts/test_tools.py   # tests (CI runs both)
 npm ci && npm run docs:build                    # build the website (CI does this on every PR)
 ```
 

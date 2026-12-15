@@ -28,6 +28,7 @@ One folder + `SKILL.md` (frontmatter `name`, `description`). Description = trigg
 - Multiple trials per case; report variance, not the best run.
 - Hillclimb: run all → read traces → cluster failures by root cause → fix the most common → rerun for regressions; set a budget and stop rule; version releases.
 - Keep eval sets and graders in portable files in the repo, not locked to one vendor platform.
+- **Test the testers**: if tests and code share a mistake, "all green" means nothing. Copy expected values from an authoritative source and cite it; recompute with an independent reference implementation where you can; mutation-test the checker once (break one expectation or inject one error and confirm it fails).
 
 ## Guardrails & permissions
 
@@ -44,3 +45,7 @@ Runs within sessions; an event inbox (durable table + handler + single worker) f
 ## Minimal trace events
 
 run.start · context.resolved · action.proposed/authorized · action.completed/unknown · eval.completed · run.stopped/completed · feedback.recorded · decision.recorded. Never log secrets or unrelated personal data.
+
+## Run package for coding agents
+
+When a coding agent writes the code, extend the run package (goal, boundary, context refs, tool allowlist, eval plan, budget) with: writable / read-only / forbidden areas · executable specs (schemas, state tables, output schemas, tokens) with one source of truth each · a requirement ↔ test ↔ data ↔ interface trace table · a step order with an exit check per step · a build-questions log with the rule "write the question, continue with the most conservative reading, never edit the blueprint to fit the code" · a receipt at the end of every session · a walkthrough script for the user. Templates: [assets/run-package.md](../assets/run-package.md), [assets/build-receipt.md](../assets/build-receipt.md), [assets/build-questions.md](../assets/build-questions.md). The number of design questions in the log is a measure of blueprint quality.

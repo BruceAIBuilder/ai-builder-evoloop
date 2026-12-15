@@ -149,7 +149,9 @@ const zhSidebar: DefaultTheme.Sidebar = [
     text: '工程体系',
     items: [
       item('ENGINEERING.md', '三飞轮工程体系'),
+      item('docs/project-operations.md', '项目运营手册'),
       item('docs/governance-and-safety.md'),
+      item('docs/glossary.md', '术语、编号与状态词表'),
       item('docs/vendor-best-practices.md'),
       item('docs/framework/README.md', '工程母本说明'),
       item('docs/README.md', '文档索引'),
