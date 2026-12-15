@@ -104,6 +104,17 @@ proposals/            framework change proposals                   改进提案
 
 v0.1 **candidate**. The methods here are engineering designs that have **not** yet been independently validated; see [ROADMAP.md](ROADMAP.md) for how we plan to test them — including with this repo itself.
 
-**License: pending.** The owner has not yet chosen a license; until then, all rights are reserved by the authors and contributions are accepted under the terms that will be stated in [CONTRIBUTING.md](CONTRIBUTING.md).
+## License · 许可
+
+Dual-licensed by content type · 按内容类型双重许可：
+
+| What · 内容 | License · 许可 | Paths · 路径 |
+|---|---|---|
+| Code and reusable building blocks · 代码与可直接复用的构件 | [MIT](LICENSE) | `scripts/` `schemas/` `skills/` `templates/` `evals/` `.github/` `.gemini/` `AGENTS.md` `CLAUDE.md` `GEMINI.md` |
+| Documentation and cases · 文档与案例 | [CC BY 4.0](LICENSE-CC-BY-4.0) | `ENGINEERING.md` `docs/` `cases/` `proposals/` and all other prose · 及其他文字内容 |
+
+Skills and templates are MIT so you can drop them into your own projects and agents freely. When you reuse the docs or cases, credit "AI Builder EvoLoop" with a link to this repository. Third-party materials that are linked keep their own licenses.
+
+Skill 与模板采用 MIT，可自由放进你自己的项目和 Agent；转载或改编文档、案例时，请署名“AI Builder EvoLoop”并附本仓库链接。本仓库链接的第三方资料仍适用其各自许可。
 
 [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md)

@@ -26,7 +26,11 @@
 
 ## 许可
 
-仓库许可证尚待所有者确定。许可证确定前，请不要提交你不愿意以开源许可发布的内容；许可证确定后，本节将写明贡献条款（例如 DCO 签署或贡献者协议）。
+本仓库按内容类型双重许可（见 [README](README.md#license--许可)）：代码与可复用构件（`scripts/`、`schemas/`、`skills/`、`templates/`、`evals/` 等）为 [MIT](LICENSE)；文档与案例（`ENGINEERING.md`、`docs/`、`cases/`、`proposals/` 等）为 [CC BY 4.0](LICENSE-CC-BY-4.0)。
+
+**入站即出站（inbound = outbound）**：提交 PR 即表示你同意，你的贡献按其所在路径对应的许可发布，并且你有权这样授权。案例的 `rights.content_license` 必须填 `CC-BY-4.0`（校验器会检查）。
+
+如果你的贡献中包含第三方材料，请只链接与转述，不要粘贴；确需引用的短引文请注明来源，第三方材料不因进入本仓库而改变其原有许可。
 
 ## 行为准则
 

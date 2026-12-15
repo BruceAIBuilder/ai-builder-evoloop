@@ -7,13 +7,17 @@
 - `AGENTS.md` + `CLAUDE.md`, `GEMINI.md`, `.gemini/settings.json` pointers.
 - Agent Skills: `evoloop-builder`, `evoloop-case-writer`, `evoloop-case-reviewer` (exposed via `.agents/skills`, `.claude/skills`).
 - Templates: blueprint lite/full, value hypothesis, run record, feedback & decision, asset card, continuation package, launch prompt, case template.
-- `schemas/case.schema.json`; `scripts/validate.py` (schema + honesty rules + skill spec + template sync + secret scan); `scripts/test_validator.py` (17 negative tests); `scripts/new_case.py`.
+- `schemas/case.schema.json`; `scripts/validate.py` (schema + honesty rules + skill spec + template sync + secret scan); `scripts/test_validator.py` (18 negative tests); `scripts/new_case.py`.
 - Case protocol, vendor best-practice mapping (Anthropic, OpenAI, Nous Research Hermes, Google), governance & safety, operations playbook, quickstart.
 - Methodology evals (first-turn, multi-turn) and skill trigger tests — all `not_run`.
 - Cases: `2026-evoloop-repo-bootstrap` (dogfooding), `2026-synthetic-weekly-report` (synthetic teaching example).
 - GitHub: CI workflow, PR template, issue forms, label definitions.
 
+### Licensing (owner decision, 2026-12-14)
+- Dual license by content type: `LICENSE` (MIT) for code and reusable building blocks (`scripts/`, `schemas/`, `skills/`, `templates/`, `evals/`, `.github/`, agent entry files); `LICENSE-CC-BY-4.0` for documentation and cases (`ENGINEERING.md`, `docs/`, `cases/`, `proposals/`, other prose).
+- Inbound = outbound contribution terms in `CONTRIBUTING.md`; skills declare `license: MIT`; cases must declare `content_license: CC-BY-4.0` (enforced by the validator, with a negative test).
+- Owner confirmed publication permission for `cases/2026-evoloop-repo-bootstrap`.
+
 ### Not included (owner decisions)
-- License.
 - Full text of the Engineering Framework v1.0 Candidate (pending the publication review in its Appendix E1).
 - Third-party research texts (linked and paraphrased only).

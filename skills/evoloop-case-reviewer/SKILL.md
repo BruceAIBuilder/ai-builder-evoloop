@@ -1,7 +1,7 @@
 ---
 name: evoloop-case-reviewer
 description: Review an EvoLoop case submission or pull request against the case protocol — run the validator, check rights and privacy, assess the evidence level each claim really supports, and write a structured review comment with a recommended status. Use when asked to review, triage, evaluate or 评审 a case in the ai-builder-evoloop repo, or when maintaining the case registry.
-license: Pending — see repository README
+license: MIT
 metadata:
   version: "0.1.0"
   framework: "AI Builder EvoLoop v1.1-candidate"

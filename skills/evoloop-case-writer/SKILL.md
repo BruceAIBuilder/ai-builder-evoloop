@@ -1,7 +1,7 @@
 ---
 name: evoloop-case-writer
 description: Turn a completed or in-progress AI building practice into an EvoLoop case submission (case.yaml + BLUEPRINT.md + BUILD.md + EVOLVE.md) that passes the repository validator, with honest evidence levels and rights checks. Use when the user wants to submit, write up, document or share a best-practice case, 提交案例, 写案例, 最佳实践案例, or open a case PR for the ai-builder-evoloop repo.
-license: Pending — see repository README
+license: MIT
 metadata:
   version: "0.1.0"
   framework: "AI Builder EvoLoop v1.1-candidate"

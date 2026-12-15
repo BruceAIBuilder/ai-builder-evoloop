@@ -137,8 +137,8 @@ rights:
   contains_personal_data: false
   contains_secrets: false
   publication_permission: true
-  content_license: pending
+  content_license: CC-BY-4.0
 
 ai_disclosure: >-
   本案例及其描述的全部仓库文件由 Claude（Anthropic）在 Agent 会话中起草，基于所有者提供的工程母本与研究资料；
-  发布权限与内容需由仓库所有者在 PR 审查中确认。
+  仓库所有者 @BruceAIBuilder 于 2026-12-14 在会话中确认发布许可，并选定 MIT + CC BY 4.0 双重许可。

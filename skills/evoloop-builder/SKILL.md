@@ -1,7 +1,7 @@
 ---
 name: evoloop-builder
 description: Build, plan, run, evaluate or improve an AI capability (prompt, skill, tool, workflow, agent, automation) with the AI Builder EvoLoop triple flywheel — Blueprint → Build → Evolve. Use when the user wants to turn a real problem or expert know-how into a working AI solution with verifiable real-world value, or mentions EvoLoop, 三飞轮, 共绘蓝图, AI Builder, 九要素, 价值验证. Do not use for trivial one-off questions (answer directly) or for writing a case submission (use evoloop-case-writer).
-license: Pending — see repository README
+license: MIT
 metadata:
   version: "0.1.0"
   framework: "AI Builder EvoLoop v1.1-candidate"
