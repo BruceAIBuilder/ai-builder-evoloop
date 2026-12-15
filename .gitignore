@@ -8,3 +8,9 @@ venv/
 *.pem
 .DS_Store
 evals/results/*.tmp
+
+# website (VitePress)
+node_modules/
+.vitepress/dist/
+.vitepress/cache/
+.wrangler/
