@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CASES = ROOT / "cases"
 SKILLS = ROOT / "skills"
 TEMPLATES = ROOT / "templates"
+RECIPES = ROOT / "recipes"
 SCHEMA = ROOT / "schemas" / "case.schema.json"
 
 REQUIRED_CASE_FILES = ["case.yaml", "BLUEPRINT.md", "BUILD.md", "EVOLVE.md"]
@@ -44,6 +45,21 @@ SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 SKILL_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 EV_ORDER = {f"E{i}": i for i in range(6)}
 CASE_LICENSE = "CC-BY-4.0"  # inbound = outbound for cases/ (see CONTRIBUTING.md)
+
+# Recipes (recipes/*.md): ready-to-use prompts for first builds. See recipes/README.md.
+RECIPE_SKIP = {"README.md", "TEMPLATE.md"}
+RECIPE_SECTIONS = [
+    "## 它帮你做什么",
+    "## 什么时候别用",
+    "## 复制这段给你的 AI",
+    "## 示例（合成）",
+    "## 用一周后检查这 3 件事",
+    "## 背后的图纸（给 AI 和进阶者）",
+]
+RECIPE_RISKS = {"低", "中"}  # high-risk tasks are not turned into recipes
+RECIPE_STATUS = {"candidate", "verified"}
+CHECK_STATES = {"pass", "fail", "not_checked", "tool_error", "not_applicable"}
+RECIPE_VERIFIED_MIN_REUSE = 3
 
 # (copy in skill assets) -> (canonical template)
 SYNC_PAIRS = [
@@ -309,6 +325,61 @@ def validate_skills(r: Report) -> None:
                 r.err(where, f"broken relative link '{link}'")
 
 
+def validate_recipe_file(f: Path, r: Report) -> None:
+    where = rel(f)
+    fm, body = parse_frontmatter(f.read_text(encoding="utf-8"))
+    if not isinstance(fm, dict):
+        r.err(where, "recipe must start with valid YAML frontmatter (see recipes/TEMPLATE.md)")
+        return
+    if not isinstance(fm.get("title"), str) or not fm["title"].strip():
+        r.err(where, "title must be a non-empty string")
+    roles = fm.get("roles")
+    if not isinstance(roles, list) or not roles:
+        r.err(where, "roles must be a non-empty list")
+    if not isinstance(fm.get("minutes_to_first_use"), int):
+        r.err(where, "minutes_to_first_use must be an integer")
+    if fm.get("risk") not in RECIPE_RISKS:
+        r.err(where, f"risk must be one of {sorted(RECIPE_RISKS)}; high-risk tasks are not recipes")
+    status = fm.get("status")
+    if status not in RECIPE_STATUS:
+        r.err(where, f"status must be one of {sorted(RECIPE_STATUS)}")
+    tested = fm.get("tested_on")
+    reuse = fm.get("reuse_records")
+    if not isinstance(tested, list):
+        r.err(where, "tested_on must be a list (empty = not tested yet)")
+        tested = []
+    if not isinstance(reuse, list):
+        r.err(where, "reuse_records must be a list (empty = no reuse yet)")
+        reuse = []
+    for i, t in enumerate(tested):
+        if not isinstance(t, dict) or not t.get("tool") or not t.get("date") or t.get("result") not in CHECK_STATES:
+            r.err(where, f"tested_on[{i}] needs tool, date and a result in {sorted(CHECK_STATES)}")
+    for i, u in enumerate(reuse):
+        if not isinstance(u, dict) or not u.get("by") or not u.get("date") or not u.get("result") or not u.get("link"):
+            r.err(where, f"reuse_records[{i}] needs by, date, result and link")
+    # Honesty: "verified" is the asset gate for recipes — real reuse by others, with records.
+    if status == "verified":
+        if len(reuse) < RECIPE_VERIFIED_MIN_REUSE:
+            r.err(where, f"status 'verified' requires at least {RECIPE_VERIFIED_MIN_REUSE} reuse_records by others")
+        if not any(isinstance(t, dict) and t.get("result") == "pass" for t in tested):
+            r.err(where, "status 'verified' requires at least one tested_on record with result 'pass'")
+    for sec in RECIPE_SECTIONS:
+        if not re.search(rf"^{re.escape(sec)}\s*$", body, re.M):
+            r.err(where, f"missing section '{sec}'")
+    m = re.search(r"^## 复制这段给你的 AI\s*$(.*?)(?=^## )", body, re.M | re.S)
+    if m and "```text" not in m.group(1):
+        r.err(where, "section '复制这段给你的 AI' must contain a ```text block to copy")
+
+
+def validate_recipes(r: Report) -> int:
+    if not RECIPES.is_dir():
+        return 0
+    files = sorted(f for f in RECIPES.glob("*.md") if f.name not in RECIPE_SKIP)
+    for f in files:
+        validate_recipe_file(f, r)
+    return len(files)
+
+
 def validate_sync(r: Report) -> None:
     for copy, canon in SYNC_PAIRS:
         a, b = ROOT / copy, ROOT / canon
@@ -363,10 +434,11 @@ def main(argv: list[str]) -> int:
         for d in case_dirs:
             validate_case(d, schema, r)
         validate_skills(r)
+        n_recipes = validate_recipes(r)
         validate_sync(r)
         validate_evals(r)
-        scan_secrets([CASES, SKILLS], r)
-        print(f"Checked {len(case_dirs)} case(s), skills, template sync, evals.")
+        scan_secrets([CASES, SKILLS, RECIPES], r)
+        print(f"Checked {len(case_dirs)} case(s), {n_recipes} recipe(s), skills, template sync, evals.")
 
     for line in r.warnings + r.errors:
         print(line)

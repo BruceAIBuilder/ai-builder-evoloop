@@ -13,14 +13,14 @@ hero:
     alt: AI Builder X logo
   actions:
     - theme: brand
-      text: Give your AI one URL
+      text: Build one now
+      link: /docs/first-build
+    - theme: alt
+      text: Bring it to your team
+      link: /docs/team
+    - theme: alt
+      text: Professional build
       link: /start
-    - theme: alt
-      text: Read the overview
-      link: /en/overview
-    - theme: alt
-      text: Vision and origins (Chinese)
-      link: /docs/why-ai-builder
 ---
 
 <div class="home-sections">
@@ -41,6 +41,44 @@ My task: (describe your real problem or idea)
 </div>
 
 <div class="motto">AI sets the ceiling of what is possible. People set the direction of value. Organizations set the speed of evolution.</div>
+
+## Where do you want to start?
+
+<div class="card-grid three">
+<div class="x-card">
+
+<p class="kicker">You · 15 minutes</p>
+
+### Build one now
+
+Pick a ready-made recipe, copy it into the AI you already use, swap in your own material, adjust until it works. Decide after a week whether to keep it. (Chinese for now.)
+
+[Start →](/docs/first-build) · [All recipes →](/recipes/)
+
+</div>
+<div class="x-card">
+
+<p class="kicker">Your team · two weeks</p>
+
+### Bring it to your team
+
+Two or three people use the same prompt on the same weekly task, review once a week, and decide from records rather than impressions. (Chinese for now.)
+
+[Start →](/docs/team)
+
+</div>
+<div class="x-card">
+
+<p class="kicker">Developers and agents</p>
+
+### Professional build
+
+Use a coding agent such as Claude Code, Codex or Gemini CLI to build, connect tools and run long-lived work in your own project.
+
+[Start →](/start)
+
+</div>
+</div>
 
 ## Everyone can become an AI Builder
 

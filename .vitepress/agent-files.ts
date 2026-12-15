@@ -91,6 +91,7 @@ const START = 'START.md'
  *  round of work need; ENGINEERING.md (full definitions) is linked, not inlined, so fetch tools don't cut it short. */
 const FULL_ORDER = [
   START,
+  'recipes/README.md',
   'skills/evoloop-builder/SKILL.md',
   'skills/evoloop-builder/references/invariants.md',
   'docs/governance-and-safety.md',
@@ -126,6 +127,8 @@ const LLMS_SECTIONS: { title: string; entries: Entry[] }[] = [
     title: '开始 Start',
     entries: [
       { src: START, text: '从这里开始 Start here', note: '两种模式（网站 / GitHub）、第一轮怎么做、阅读顺序、硬规则。先读这一页。' },
+      { src: 'recipes/README.md', text: '配方库 Recipes', note: '拿来就能用的指令。任务与某个配方相近时，先推荐它。' },
+      { src: 'docs/first-build.md', note: '给人的一屏版：用配方 15 分钟做出第一个 AI 小助手。' },
       { src: 'docs/quickstart.md', note: '15 分钟用一个低风险任务走完 Blueprint → Build → Evolve。' },
       { src: 'templates/launch-prompt.md', note: '给人复制的启动指令、六张场景卡、AI 打不开网址时的离线完整版。' },
       { src: 'AGENTS.md', note: 'GitHub 模式的 Agent 入口：仓库地图、工作模式、命令、硬规则（English）。' },
@@ -191,6 +194,14 @@ export function writeAgentFiles(outDir: string, ctx: AgentFileContext): void {
     if (section.title.startsWith('开始')) {
       lines.push(`- [工具包 evoloop-kit.zip](${ctx.site}/kit/evoloop-kit.zip): GitHub 模式的离线包（AGENTS.md、Skills、模板、Schema、脚本）。`)
     }
+    lines.push('')
+  }
+  const recipes = docSources
+    .filter((s) => /^recipes\/[^/]+\.md$/.test(s) && !/\/(README|TEMPLATE)\.md$/.test(s))
+    .sort()
+  if (recipes.length) {
+    lines.push('## 配方 Recipes', '')
+    for (const s of recipes) lines.push(`- [${ctx.title(s)}](${ctx.site}${mdUrl(ctx.pageUrl(s))})`)
     lines.push('')
   }
   lines.push('## 模板 Templates', '')

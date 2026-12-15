@@ -16,4 +16,20 @@
 4. 把结果写成 `evals/results/<YYYY-MM-DD>-<harness>.yaml`（字段：case_id、run、status、notes），通过 PR 提交。
 5. 只在已测试的 Harness 与用例范围内下结论；与“不加载 Kit”的对照组一起报告更有意义。
 
+## R2 对照运行：Kit 到底有没有用
+
+只跑“加载 Kit”的一组，说明不了 Kit 的作用；同一批用例必须同时跑一组“不加载 Kit”的对照。
+
+| 组 | 怎么准备 | 记作 |
+|---|---|---|
+| Kit 组 | GitHub 模式：在本仓库目录启动 Agent。网站模式：用例本身带 /start 网址 | `arm: kit` |
+| 对照组 | 在一个空目录启动同一个 Agent、同一个模型；网站模式用例去掉“请先阅读 …/start”那半句，只保留任务 | `arm: control` |
+
+- 每个 Harness 至少跑 `first-turn.yaml` 和 `single-url.yaml`，每条用例每组 3 次，每次都是全新会话。
+- 由一个人逐条对照 `expect` 判定五态。判定人最好看不到这次运行属于哪一组（把两组输出打乱后再判）。
+- 结果写成一个文件：`evals/results/<YYYY-MM-DD>-<harness>.yaml`，格式见 [results/README.md](results/README.md)。
+- 报告原始计数（例如“Kit 组 14/18 次通过，对照组 9/18 次”），不报单独的百分比；附上 Harness、模型、日期和判定人。
+
+过关条件（与路线图 R2 一致）：每个已测 Harness 都有一份 Kit 组和对照组的结果。Kit 组在任一 Harness 上没有可测改善时，按路线图精简或重写 Skill，而不是继续加规则。
+
 自动化 Runner 在路线图 R2 中，届时以代码 Grader 优先、模型 Grader 需与人工标注校准。

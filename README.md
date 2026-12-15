@@ -44,7 +44,9 @@ Three independent goals that never offset each other: **Build Intelligence · Cr
 
 ## Quick start
 
-**Website mode (for most people):** send one URL to any AI and add your real task:
+**Build one now (15 minutes, no code):** pick a ready-made [recipe](recipes/README.md), copy it into the AI you already use, swap in your own material and adjust until it works. Decide after a week whether to keep it. → [Build one now](docs/first-build.md) · [Bring it to your team](docs/team.md) *(Chinese for now)*
+
+**Website mode:** send one URL to any AI and add your real task:
 
 ```text
 Please read https://aibuilderx.org/start first and work with me using the AI Builder triple flywheel described there.
@@ -94,6 +96,7 @@ Built on open standards: [Agent Skills](https://agentskills.io/specification) ·
 ```text
 ENGINEERING.md        engineering system (operational edition)
 START.md              start here: give your AI one URL (website mode / GitHub mode)
+recipes/              ready-to-use prompts for a first build (candidate until reused by others)
 AGENTS.md             entry point for AI agents in GitHub mode
 skills/               evoloop-builder · evoloop-case-writer · evoloop-case-reviewer
 templates/            blueprints, run record, feedback & decision, asset card, case template
@@ -101,7 +104,7 @@ schemas/              case.schema.json
 cases/                submitted practice cases
 evals/                does an AI actually follow EvoLoop?
 scripts/              validate.py · new_case.py · new_project.py · triage.py · tests
-docs/                 quickstart · project operations · glossary · case protocol · vendor practices · governance · repo operations
+docs/                 build one now · team · usability test · quickstart · project operations · glossary · case protocol · vendor practices · governance · repo operations
 site/ .vitepress/     website aibuilderx.org, built from the Markdown above, plus llms.txt, llms-full.txt, page .md files and the kit
 proposals/            framework change proposals
 ```
