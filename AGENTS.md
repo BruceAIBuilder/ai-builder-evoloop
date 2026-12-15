@@ -53,5 +53,6 @@ python scripts/new_case.py 2026-my-case         # scaffold a new case from templ
 
 - Case directories: `cases/<YYYY>-<kebab-slug>/`. Skill names: lowercase-hyphen, must equal folder name.
 - Keep `AGENTS.md` and each `SKILL.md` short; put detail in `references/`.
+- The homepage is bilingual: `README.md` (English, default) and `README.zh-CN.md` (Chinese). Change both in the same PR.
 - Templates under `skills/*/assets/` must stay identical to `templates/` (the validator checks).
 - Commit messages: `type(scope): summary` (e.g. `case(weekly-report): add evolve evidence`).

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Homepage is now bilingual: `README.md` (English, default) and `README.zh-CN.md` (Chinese), with a language switcher; adds a Community section (Discussions, Issues, private vulnerability reporting).
+- `AGENTS.md`: both READMEs must be changed together.
+
 ## v0.1.0-candidate — 2026-12-14 (initialization, pending owner review)
 
 ### Added
