@@ -1,29 +1,30 @@
-/* AI Builder X brand: three flywheel colours */
+/* AI Builder X brand: warm orange + charcoal, from the logo */
 :root {
-  --ax-blueprint: #2f5bea;
-  --ax-build: #e8890c;
-  --ax-evolve: #12a150;
+  --ax-orange: #f28a12;
+  --ax-amber: #f5b335;
+  --ax-ink: #2f3138;
 
-  --vp-c-brand-1: #2f5bea;
-  --vp-c-brand-2: #4870f0;
-  --vp-c-brand-3: #2f5bea;
-  --vp-c-brand-soft: rgba(47, 91, 234, 0.12);
+  --vp-c-brand-1: #b9530a;
+  --vp-c-brand-2: #c95f0c;
+  --vp-c-brand-3: #c75a0a;
+  --vp-c-brand-soft: rgba(242, 138, 18, 0.14);
 
   --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(110deg, var(--ax-blueprint) 10%, var(--ax-build) 55%, var(--ax-evolve) 90%);
-  --vp-home-hero-image-background-image: conic-gradient(from 0deg, rgba(47, 91, 234, 0.35), rgba(232, 137, 12, 0.3), rgba(18, 161, 80, 0.35), rgba(47, 91, 234, 0.35));
-  --vp-home-hero-image-filter: blur(56px);
+  --vp-home-hero-name-background: linear-gradient(110deg, #f7a21b 5%, #ea6a0c 50%, var(--ax-ink) 95%);
+  --vp-home-hero-image-background-image: radial-gradient(circle, rgba(255, 179, 71, 0.55) 0%, rgba(242, 138, 18, 0.25) 45%, rgba(242, 138, 18, 0) 70%);
+  --vp-home-hero-image-filter: blur(48px);
 }
 .dark {
-  --vp-c-brand-1: #7d9bff;
-  --vp-c-brand-2: #6385f7;
-  --vp-c-brand-3: #4870f0;
-  --vp-c-brand-soft: rgba(125, 155, 255, 0.16);
+  --ax-ink: #e7e7ea;
+  --vp-c-brand-1: #ffad5c;
+  --vp-c-brand-2: #f59a3c;
+  --vp-c-brand-3: #d9650b;
+  --vp-c-brand-soft: rgba(255, 173, 92, 0.16);
+  --vp-home-hero-image-background-image: radial-gradient(circle, rgba(255, 179, 71, 0.35) 0%, rgba(242, 138, 18, 0.12) 50%, rgba(242, 138, 18, 0) 70%);
 }
 
-/* Logo "X" follows the theme */
-.dark .VPImage.logo,
-.dark .VPHero .image-src { filter: none; }
+.VPHero .image-src { max-width: 320px; max-height: 320px; }
+@media (min-width: 960px) { .VPHero .image-src { max-width: 400px; max-height: 400px; } }
 
 .VPHero .text { font-size: clamp(28px, 4.2vw, 52px); line-height: 1.2; }
 .VPHero .tagline { max-width: 640px; }
@@ -57,3 +58,31 @@
   .mermaid-diagram { justify-content: flex-start; }
   .mermaid-diagram svg { min-width: 600px; }
 }
+
+/* ---------- home narrative ---------- */
+.motto {
+  margin: 8px 0 0; padding: 28px 24px; border-radius: 16px; text-align: center;
+  font-size: clamp(18px, 2.4vw, 24px); font-weight: 700; line-height: 1.6;
+  background: linear-gradient(120deg, rgba(247, 162, 27, 0.12), rgba(234, 106, 12, 0.08) 50%, rgba(47, 49, 56, 0.06));
+  border: 1px solid rgba(242, 138, 18, 0.28);
+}
+.motto small { display: block; margin-top: 6px; font-size: 14px; font-weight: 500; color: var(--vp-c-text-2); }
+.section-lead { font-size: 17px; color: var(--vp-c-text-2); }
+.card-grid { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 16px; }
+@media (min-width: 760px) { .card-grid.two { grid-template-columns: repeat(2, 1fr); } .card-grid.three { grid-template-columns: repeat(3, 1fr); } }
+.x-card {
+  border: 1px solid var(--vp-c-divider); border-radius: 14px; padding: 4px 20px 14px;
+  background: var(--vp-c-bg-soft); min-width: 0; position: relative; overflow: hidden;
+}
+.x-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #f7a21b, #ea6a0c); }
+.x-card h3 { margin-top: 18px; font-size: 18px; }
+.x-card .kicker { margin: 14px 0 -8px; font-size: 13px; font-weight: 700; color: var(--vp-c-brand-1); letter-spacing: 0.04em; }
+
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0 8px; }
+.chain span.node { padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 15px;
+  background: var(--vp-c-bg-soft); border: 1px solid rgba(242, 138, 18, 0.45); }
+.chain span.node.first { background: linear-gradient(120deg, #f7a21b, #ea6a0c); color: #fff; border-color: transparent; }
+.chain span.arrow { color: var(--vp-c-brand-1); font-weight: 700; }
+.quote-strong { margin: 20px 0; padding: 14px 20px; border-left: 4px solid #ea6a0c; background: var(--vp-c-brand-soft);
+  border-radius: 0 10px 10px 0; font-weight: 700; font-size: 17px; }
+.vp-doc sup a { text-decoration: none; font-weight: 600; }

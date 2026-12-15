@@ -127,6 +127,7 @@ const zhSidebar: DefaultTheme.Sidebar = [
   {
     text: '开始',
     items: [
+      item('docs/why-ai-builder.md', '为什么是 AI Builder'),
       item('README.zh-CN.md', '概览'),
       item('docs/quickstart.md', '15 分钟跑通第一轮'),
       item('templates/launch-prompt.md', '启动指令（复制给任意 AI）'),
@@ -182,6 +183,7 @@ const enSidebar: DefaultTheme.Sidebar = [
   {
     text: 'Chinese documentation',
     items: [
+      item('docs/why-ai-builder.md', 'Why AI Builder (zh)'),
       item('docs/quickstart.md', '15-minute quickstart (zh)'),
       item('ENGINEERING.md', 'Engineering system (zh)'),
       item('docs/case-protocol.md', 'Case protocol (zh)'),
@@ -228,8 +230,9 @@ export default defineConfig({
     sitemap: { hostname: SITE },
     vite: { publicDir: path.join(ROOT, 'site/public') },
     head: [
-      ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
-      ['meta', { name: 'theme-color', content: '#2f5bea' }],
+      ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+      ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
+      ['meta', { name: 'theme-color', content: '#f28a12' }],
       ['meta', { property: 'og:type', content: 'website' }],
       ['meta', { property: 'og:site_name', content: 'AI Builder X' }],
       ['meta', { property: 'og:image', content: `${SITE}/og.png` }],
@@ -250,6 +253,7 @@ export default defineConfig({
         themeConfig: {
           nav: [
             { text: '开始构建', link: '/docs/quickstart' },
+            { text: '理念', link: '/docs/why-ai-builder' },
             { text: '工程体系', link: '/engineering' },
             { text: '案例', link: '/cases/' },
             { text: '工具包', link: '/skills/evoloop-builder/' },
@@ -274,6 +278,7 @@ export default defineConfig({
         themeConfig: {
           nav: [
             { text: 'Overview', link: '/en/overview' },
+            { text: 'Why AI Builder (zh)', link: '/docs/why-ai-builder' },
             { text: 'For AI agents', link: '/agents' },
             { text: 'Skills', link: '/skills/evoloop-builder/' },
           ],
@@ -287,7 +292,7 @@ export default defineConfig({
       },
     },
     themeConfig: {
-      logo: '/logo.svg',
+      logo: { light: '/logo-nav.png', dark: '/logo-nav-dark.png', alt: 'AI Builder X' },
       siteTitle: 'AI Builder X',
       i18nRouting: false,
       socialLinks: [{ icon: 'github', link: REPO }],
