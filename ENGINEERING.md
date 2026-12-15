@@ -338,6 +338,7 @@ flowchart TD
 | 按错误代价加权 | 关键错误权重远高于格式问题 |
 | 多次试验 | 非确定性系统每个用例多次运行，报告波动，不挑最好一次 |
 | 爬坡（Hillclimbing） | 全量运行 → 读 Trace → 按根因聚类失败 → 先修最常见的失败模式 → 重跑检查回归；**设定预算与停止规则**；版本化发布 |
+| 检验检验者 | 测试和实现可能犯同一个错，“全部通过”就毫无意义。三层做法：① 预期值由人从权威来源抄录并注明出处；② 能复算的用独立参考实现复算；③ 对检查器做变异测试——故意改坏一个预期或注入一个错误，确认它会报错 |
 | 评测资产可移植 | 评测集与 Grader 以开放格式存放在仓库中，不锁定在任何单一厂商的评测平台 |
 
 检查状态一律用五态记录；**未执行的检查不能算通过；检查器故障不能由模型自信代替**。
@@ -371,7 +372,7 @@ flowchart TD
 
 ### 3.12 产物、模板与反模式
 
-[`templates/run-record.md`](templates/run-record.md) · [`templates/continuation-package.md`](templates/continuation-package.md)
+[`templates/run-record.md`](templates/run-record.md) · [`templates/continuation-package.md`](templates/continuation-package.md) · [`templates/run-package.md`](templates/run-package.md)（含代码代理扩展项）· [`templates/build-receipt.md`](templates/build-receipt.md) · [`templates/build-questions.md`](templates/build-questions.md)
 
 反模式：Agent 数量增长而返工与成本上升 · 只写“禁止”而工具可任意执行 · 执行者自评代替结果验证 · 部署命令成功就宣布业务成功 · 为让测试通过而修改评分规则。
 
@@ -423,6 +424,7 @@ flowchart TD
 - 能做时用随机分配、配对任务、分批试点；不能做时保留竞争解释（季节性、熟练度、同期变更、选择偏差）。
 - 生产力测量本身很难：愿意参与“不用 AI”对照的人可能系统性地不同。小样本优先展示原始计数与失败，不追求伪精确百分比。
 - 只有前后对比、无法排除重要竞争解释时，只能说“观察到变化”。
+- **没有基线时的回溯协议**（个人与小团队常见）：首周回填最近 5 件同类事务的耗时与结果，标为 E1，作为临时基线；分母小于 10 时只报原始计数，不算百分比。
 
 ### 4.5 偏差回溯与五种决定
 
@@ -439,6 +441,8 @@ flowchart TD
 | 同一修补反复失败 | 共同前提 / 环境变化 / 测量方式 |
 
 **五种决定**：继续 · 修正 · 回滚或补偿 · 冻结 · 停止。不因沉没成本继续；更改目标、数据用途、权限、评价规则属于重大变更，需重新确认。
+
+**默认判定表（可覆盖）**：按顺序检查，命中即给出建议：① 关键错误属实 → 回滚或补偿；② 授权或红线收紧 → 冻结；③ 观察窗末反证条件成立 → 冻结或停止；④ 有蓝图或构建机制缺陷 → 修正；⑤ 只有实现缺陷 → 继续（附修复）；⑥ 指标在轨 → 继续；⑦ 数据不足 → 继续但不扩建。规则只产生建议，决定由有权的人作出；项目可以修改这张表，修改要写进变更单。模板：[`templates/decision-rules.md`](templates/decision-rules.md)；分诊草稿脚本：[`scripts/triage.py`](scripts/triage.py)。
 
 ### 4.6 资产化与知识复利（带闸门的学习闭环）
 
@@ -478,9 +482,30 @@ flowchart TD
 
 ### 4.8 产物、模板与反模式
 
-[`templates/feedback-decision.md`](templates/feedback-decision.md) · [`templates/asset-card.md`](templates/asset-card.md)
+[`templates/feedback-decision.md`](templates/feedback-decision.md) · [`templates/asset-card.md`](templates/asset-card.md) · [`templates/decision-rules.md`](templates/decision-rules.md) · [`templates/change-request.md`](templates/change-request.md) · [`templates/weekly-review.md`](templates/weekly-review.md)
 
 反模式：满意度当业务价值 · 一次成功就固化为永久 Skill · Agent 自动改写评价规则 · 删除失败样本 · 编造“顿悟”。
+
+### 4.9 元环：既改图纸，也改构建机制
+
+决定要落成具体修改，修改对象有两类，走同一条流程：
+
+| 修改对象 | 例 | 典型信号 |
+|---|---|---|
+| 蓝图要素（B1–B9、验收契约） | 补 B4 规则、改 B2 指标口径 | 产物对但没人用；判断不一致；口径争议 |
+| 构建机制（`AGENTS.md`、Skill、运行包、评测集、脚本、模板） | 补运行包的上下文引用、把走查失败写成新用例 | 构建 Agent 反复问同类问题；跑偏或越界；测试全过但走查失败 |
+
+每次修改写一张[变更单](templates/change-request.md)，重跑自检，全部通过才升版本，再出新运行包和接续包。重大变更（目标、数据用途、权限、评价规则、反证条件、新依赖或网络能力）须重新三句确认。按周运营一个项目的完整做法见[项目运营手册](docs/project-operations.md)。
+
+```mermaid
+flowchart LR
+    R[真实使用与回执] --> T[分诊] --> D{决定}
+    D -->|改蓝图| BP[蓝图 B1–B9]
+    D -->|改构建机制| HN[AGENTS.md · Skill · 运行包 · 评测 · 脚本]
+    BP --> RP[新运行包]
+    HN --> RP
+    RP --> R
+```
 
 ---
 
@@ -540,6 +565,7 @@ C_total = C_intent + C_context + C_execution + C_verification
 | 按需 Skill | [`skills/`](skills/)（`.agents/skills`、`.claude/skills` 为指向它的链接） | `evoloop-builder`、`evoloop-case-writer`、`evoloop-case-reviewer` |
 | 模板 | [`templates/`](templates/) | 蓝图、运行记录、反馈决定、资产卡、接续包、价值假设、案例模板 |
 | 契约 | [`schemas/case.schema.json`](schemas/case.schema.json) | 案例的机器可读契约 |
+| 项目工具 | [`scripts/new_project.py`](scripts/new_project.py)、[`scripts/triage.py`](scripts/triage.py)、[`schemas/feedback-export.schema.json`](schemas/feedback-export.schema.json) | 在用户项目里建三飞轮骨架；把反馈导出变成分诊草稿和建议决定 |
 | 校验 | [`scripts/validate.py`](scripts/validate.py) | Schema + 诚实性规则 + Skill 规范 + 敏感信息扫描；CI 自动运行 |
 | 方法论测试 | [`evals/`](evals/) | 首答、多轮、Skill 触发测试，用来检验“某个 AI 是否真的按体系工作” |
 

@@ -1,0 +1,35 @@
+{
+  "export_version": "0.1",
+  "exported_at": "2026-12-14T09:00:00Z",
+  "project": "synthetic-weekly-brief",
+  "blueprint_version": "v0.2",
+  "example": true,
+  "window": {"from": "2026-11-16", "to": "2026-12-14", "planned_days": 28},
+  "feedback": [
+    {"id": "FB-1", "created_at": "2026-11-20", "source": "user", "category": "burden", "severity": "medium", "description": "每期核对来源链接太慢，比自己整理还费时间。"},
+    {"id": "FB-2", "created_at": "2026-11-27", "source": "builder", "category": "harness", "severity": "low", "element": "harness", "description": "构建 Agent 两次问同一个问题：简报里的日期用发布日期还是事件日期。"},
+    {"id": "FB-3", "created_at": "2026-12-03", "source": "user", "category": "defect", "severity": "medium", "description": "有一条新闻的链接和摘要对不上。"},
+    {"id": "FB-4", "created_at": "2026-12-10", "source": "user", "category": "value_signal", "severity": "low", "description": "团队周会上有两个人引用了简报里的条目。"}
+  ],
+  "usage": {
+    "real_uses": 4,
+    "opportunities": 4,
+    "synthetic_uses": 3,
+    "minutes_per_use": {"n": 4, "median": 38, "p90": 55},
+    "ai": {"initiated": 9, "valid": 7, "invalid": 1, "abandoned": 1},
+    "decision_delta": {"n": 4, "yes": 1, "no": 2, "unsure": 1, "outcome_after_yes": {"better": 1, "same": 0, "worse": 0, "unknown": 0}}
+  },
+  "weekly_reviews": [
+    {"week_start": "2026-11-16", "opportunities": 1, "used": 1, "burden_vs_help": "burden_more"},
+    {"week_start": "2026-11-23", "opportunities": 1, "used": 1, "burden_vs_help": "even"},
+    {"week_start": "2026-11-30", "opportunities": 1, "used": 1, "burden_vs_help": "help_more"},
+    {"week_start": "2026-12-07", "opportunities": 1, "used": 1, "burden_vs_help": "help_more"}
+  ],
+  "metrics": [
+    {"id": "M1", "name": "每期总耗时（分钟，中位数）", "kind": "main", "value": 38, "denominator": 4, "target": 45, "direction": "<=", "at_window_end": true},
+    {"id": "G1", "name": "链接与内容不符的条数", "kind": "guardrail", "value": 1, "target": 0, "direction": "<="}
+  ],
+  "disconfirming": [
+    {"id": "D1", "condition": "连续 4 期核对加修改的时间不少于手工整理（基线 45 分钟）", "triggered": false}
+  ]
+}

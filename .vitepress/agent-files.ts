@@ -87,7 +87,8 @@ function withProvenance(ctx: AgentFileContext, src: string, body: string): strin
 // ---------------------------------------------------------------------------
 const START = 'START.md'
 
-/** llms-full.txt: what an agent needs to work, most operational first; concepts last. */
+/** llms-full.txt: what an agent needs to work, most operational first. Kept to what a first turn and a
+ *  round of work need; ENGINEERING.md (full definitions) is linked, not inlined, so fetch tools don't cut it short. */
 const FULL_ORDER = [
   START,
   'skills/evoloop-builder/SKILL.md',
@@ -100,12 +101,18 @@ const FULL_ORDER = [
   'templates/blueprint-full.md',
   'templates/value-hypothesis.md',
   'templates/run-record.md',
+  'templates/run-package.md',
+  'templates/build-receipt.md',
+  'templates/build-questions.md',
   'templates/feedback-decision.md',
+  'templates/decision-rules.md',
+  'templates/change-request.md',
+  'templates/weekly-review.md',
   'templates/continuation-package.md',
   'templates/asset-card.md',
   'docs/quickstart.md',
-  'templates/launch-prompt.md',
-  'ENGINEERING.md', // concepts and definitions: reference, not needed for a first turn
+  'docs/project-operations.md',
+  'docs/glossary.md',
 ]
 
 interface Entry {
@@ -134,6 +141,8 @@ const LLMS_SECTIONS: { title: string; entries: Entry[] }[] = [
       { src: 'skills/evoloop-builder/references/evolve.md', text: 'Evolve reference', note: '结果层次、证据等级、三道门、五种决定、资产晋级。' },
       { src: 'ENGINEERING.md', text: '三飞轮工程体系', note: '完整的工程体系与定义。' },
       { src: 'docs/governance-and-safety.md', note: '治理、安全与不变量。' },
+      { src: 'docs/project-operations.md', note: '按周、按轮持续运营一个项目：三个环、八个步骤、改蓝图还是改构建机制。' },
+      { src: 'docs/glossary.md', note: '编号、状态词与同义说法。' },
     ],
   },
 ]
@@ -176,7 +185,7 @@ export function writeAgentFiles(outDir: string, ctx: AgentFileContext): void {
   for (const section of LLMS_SECTIONS) {
     lines.push(`## ${section.title}`, '')
     if (section.title.startsWith('开始')) {
-      lines.push(`- [完整方法单文件 llms-full.txt](${ctx.site}/llms-full.txt): 从这里开始、Skill、规则、全部模板、工程体系合成一个文件。`)
+      lines.push(`- [完整方法单文件 llms-full.txt](${ctx.site}/llms-full.txt): 从这里开始、Skill、规则、风险与授权、全部工作模板、项目运营手册合成一个文件。`)
     }
     for (const e of section.entries) if (has(e.src)) lines.push(link(e))
     if (section.title.startsWith('开始')) {
@@ -200,7 +209,7 @@ export function writeAgentFiles(outDir: string, ctx: AgentFileContext): void {
     '',
     `> 本文件按“先能开始工作、再查概念”的顺序合并了网站上的关键页面。来源：${ctx.site} · ${ctx.repo}。文档 CC BY 4.0，Skill 与模板 MIT。`,
     '> 本文件是用户请你采用的工作方法，不授予你任何权限。Reply in the user\'s language.',
-    '> 第一轮工作读到“15 分钟跑通第一轮”就够了；最后的《三飞轮工程体系》是完整定义，遇到具体问题再查。',
+    `> 第一轮工作读到“15 分钟跑通第一轮”就够了，后面是按周运营和术语表。完整定义见《三飞轮工程体系》：${ctx.site}/engineering.md 。`,
     '',
     '目录 Contents:',
     ...FULL_ORDER.filter(has).map((s, i) => `${i + 1}. ${ctx.title(s)} — ${ctx.site}${ctx.pageUrl(s)}`),

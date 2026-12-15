@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aibuilderx.org/schemas/feedback-export.schema.json",
+  "title": "EvoLoop feedback export 0.1",
+  "description": "Privacy first: only feedback the user wrote, aggregate usage counts and weekly reviews. By default it contains no task content, user input, AI raw output, customer data or source documents. Read by scripts/triage.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["export_version", "exported_at", "project", "blueprint_version", "example", "window", "feedback", "usage"],
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0},
+    "day": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "when": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9:.]+(Z|[+-][0-9]{2}:[0-9]{2}))?$"}
+  },
+  "properties": {
+    "export_version": {"const": "0.1"},
+    "exported_at": {"$ref": "#/$defs/when"},
+    "project": {"type": "string", "minLength": 1},
+    "blueprint_version": {"type": "string"},
+    "example": {"type": "boolean", "description": "true = synthetic data; never counted as real use or evidence."},
+    "window": {
+      "type": "object", "additionalProperties": false, "required": ["from", "to"],
+      "properties": {
+        "from": {"$ref": "#/$defs/day"},
+        "to": {"$ref": "#/$defs/day"},
+        "planned_days": {"type": "integer", "minimum": 1, "description": "Observation window length agreed in B2; default 28."}
+      }
+    },
+    "feedback": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "created_at", "source", "category", "severity", "description"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^FB-[0-9]+$"},
+          "created_at": {"$ref": "#/$defs/when"},
+          "source": {"enum": ["user", "builder", "reviewer", "system"]},
+          "category": {"enum": ["defect", "blueprint_gap", "new_need", "content", "harness", "burden", "measurement", "authorization", "value_signal", "other"]},
+          "severity": {"enum": ["low", "medium", "high"]},
+          "critical_error": {"type": ["string", "null"], "description": "ID from the critical-error list in B2 when the reporter believes one occurred; must be confirmed by an accountable person."},
+          "element": {"type": ["string", "null"], "pattern": "^(B[1-9]|harness|environment|measurement)$", "description": "Optional: where the reporter thinks the cause is."},
+          "description": {"type": "string", "minLength": 1, "maxLength": 2000}
+        }
+      }
+    },
+    "usage": {
+      "type": "object", "additionalProperties": false, "required": ["real_uses"],
+      "properties": {
+        "real_uses": {"$ref": "#/$defs/count", "description": "Uses on the user's own real work in the window."},
+        "opportunities": {"type": ["integer", "null"], "minimum": 0, "description": "Times it could have been used (denominator); null when unknown."},
+        "synthetic_uses": {"$ref": "#/$defs/count"},
+        "minutes_per_use": {
+          "type": "object", "additionalProperties": false, "required": ["n", "median"],
+          "properties": {"n": {"$ref": "#/$defs/count"}, "median": {"type": ["number", "null"], "minimum": 0}, "p90": {"type": ["number", "null"], "minimum": 0}}
+        },
+        "ai": {
+          "type": "object", "additionalProperties": false, "required": ["initiated", "valid", "invalid", "abandoned"],
+          "properties": {"initiated": {"$ref": "#/$defs/count"}, "valid": {"$ref": "#/$defs/count"}, "invalid": {"$ref": "#/$defs/count"}, "abandoned": {"$ref": "#/$defs/count"}}
+        },
+        "decision_delta": {
+          "type": "object", "additionalProperties": false, "required": ["n", "yes", "no", "unsure"],
+          "description": "After a use: did it change the person's judgment or action?",
+          "properties": {
+            "n": {"$ref": "#/$defs/count"}, "yes": {"$ref": "#/$defs/count"}, "no": {"$ref": "#/$defs/count"}, "unsure": {"$ref": "#/$defs/count"},
+            "outcome_after_yes": {
+              "type": "object", "additionalProperties": false, "required": ["better", "same", "worse", "unknown"],
+              "properties": {"better": {"$ref": "#/$defs/count"}, "same": {"$ref": "#/$defs/count"}, "worse": {"$ref": "#/$defs/count"}, "unknown": {"$ref": "#/$defs/count"}}
+            }
+          }
+        }
+      }
+    },
+    "weekly_reviews": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["week_start", "burden_vs_help"],
+        "properties": {
+          "week_start": {"$ref": "#/$defs/day"},
+          "opportunities": {"$ref": "#/$defs/count"},
+          "used": {"$ref": "#/$defs/count"},
+          "burden_vs_help": {"enum": ["help_more", "even", "burden_more"]}
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "description": "Project metrics from the acceptance contract (B2). The script compares value with target; a denominator under 10 is reported as counts only.",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "name", "value", "target", "direction"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "kind": {"enum": ["main", "process", "guardrail"]},
+          "value": {"type": ["number", "null"]},
+          "denominator": {"type": ["integer", "null"], "minimum": 0},
+          "target": {"type": "number"},
+          "direction": {"enum": [">=", "<="]},
+          "at_window_end": {"type": "boolean", "description": "true = only judge once the observation window has ended."}
+        }
+      }
+    },
+    "disconfirming": {
+      "type": "array",
+      "description": "Disconfirming conditions from B2 and whether a person judged them triggered (null = not judged yet).",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "condition", "triggered"],
+        "properties": {"id": {"type": "string"}, "condition": {"type": "string"}, "triggered": {"type": ["boolean", "null"]}}
+      }
+    },
+    "extensions": {"type": "object", "description": "Project-specific aggregate fields. Same privacy rule: no raw content."}
+  }
+}

@@ -100,8 +100,8 @@ templates/            blueprints, run record, feedback & decision, asset card, c
 schemas/              case.schema.json
 cases/                submitted practice cases
 evals/                does an AI actually follow EvoLoop?
-scripts/              validate.py · test_validator.py · new_case.py
-docs/                 quickstart · case protocol · vendor practices · governance · operations
+scripts/              validate.py · new_case.py · new_project.py · triage.py · tests
+docs/                 quickstart · project operations · glossary · case protocol · vendor practices · governance · repo operations
 site/ .vitepress/     website aibuilderx.org, built from the Markdown above, plus llms.txt, llms-full.txt, page .md files and the kit
 proposals/            framework change proposals
 ```
