@@ -6,8 +6,9 @@ The site is built with [VitePress](https://vitepress.dev) from the Markdown file
 |---|---|
 | `site/index.md` | Chinese home page (`/`) |
 | `site/en/index.md` | English home page (`/en/`) |
-| `site/public/` | logo, share image |
+| `site/public/` | logo, share image, `robots.txt`, `_headers` |
 | `.vitepress/config.mts` | which files become pages, URLs, navigation, sidebar, search |
+| `.vitepress/agent-files.ts` | files for AI agents written at build time (see below) |
 | `.vitepress/markdown.ts` | resolves relative links like on GitHub; shows placeholders such as `<version>` as text |
 | `.vitepress/theme/` | brand colours, lazy Mermaid rendering |
 | `wrangler.jsonc` | Cloudflare Workers static-assets deployment |
@@ -20,6 +21,23 @@ The site is built with [VitePress](https://vitepress.dev) from the Markdown file
 - links to files that are not pages (YAML, JSON, scripts, licences, `skills/*/assets/`) open on GitHub
 
 New cases and skills appear in the sidebar automatically.
+
+## Files for AI agents
+
+The site has one entry point for people and AI agents alike: **`/start`** (from `START.md`). It explains the two modes, website mode (any AI that can read web pages, working in the conversation) and GitHub mode (coding agents working in a clone of this repository), and what an agent should do in its first turn.
+
+At build time `.vitepress/agent-files.ts` also writes, into the build output only (nothing is duplicated in git):
+
+| URL | Content |
+|---|---|
+| `/llms.txt` | index for AI agents ([llmstxt.org](https://llmstxt.org)) |
+| `/llms-full.txt` | the working method in one file: start page, `evoloop-builder` skill and references, templates, quickstart, governance, `ENGINEERING.md` (operational first, concepts last) |
+| `/<page>.md` | Markdown source of every page: append `.md` to the page URL, or `index.md` when it ends in `/` (`/engineering.md`, `/cases/index.md`). Relative links are rewritten to absolute `.md` URLs; links to non-page files go to GitHub |
+| `/kit/evoloop-kit.zip` | `git archive` of the repository without the website files, for agents that can download but not clone |
+
+Every page's `<head>` links to its Markdown version and to `/llms.txt`. To add a file to `llms.txt` or `llms-full.txt`, edit the lists at the top of `agent-files.ts`.
+
+`site/public/robots.txt` sets the content signals `search=yes, ai-input=yes, ai-train=no`: assistants and agents may read the site for a user; pages may not be used to train models, and known training-only crawlers are asked not to crawl. `site/public/_headers` serves `.md` and `llms*.txt` as UTF-8 text with CORS. If Cloudflare's *managed robots.txt* or *AI crawl control* is switched on for the zone, check in the dashboard that it does not block assistants and agents reading pages for a user.
 
 ## Local preview
 

@@ -10,11 +10,13 @@
 
 ## 1. 让 AI 按体系工作（1 分钟）
 
-| 你用的工具 | 做法 |
-|---|---|
-| Claude Code / Codex / Gemini CLI | `git clone` 本仓库，在仓库目录启动，说：**“用 evoloop-builder 帮我：<你的任务>”** |
-| Hermes Agent 等支持 Agent Skills 的 Agent | 安装本仓库 `skills/evoloop-builder`，然后同上 |
-| 网页版聊天 AI | 复制[启动指令](../templates/launch-prompt.md)里的「快速启动」，按需加一张场景卡，在末尾填入任务 |
+| 你用的工具 | 模式 | 做法 |
+|---|---|---|
+| 网页版聊天 AI、能联网的助手 | 网站模式 | 发给 AI：**“请先阅读 https://aibuilderx.org/start ，按其中的 AI Builder 三飞轮方法和我一起工作。我的任务是：<你的任务>”**。也可以用[启动指令](../templates/launch-prompt.md)里的「快速启动」加一张场景卡 |
+| Claude Code / Codex / Gemini CLI | GitHub 模式 | `git clone` 本仓库，在仓库目录启动，说：**“用 evoloop-builder 帮我：<你的任务>”** |
+| Hermes Agent 等支持 Agent Skills 的 Agent | GitHub 模式 | 安装本仓库 `skills/evoloop-builder`，然后同上 |
+
+两种模式怎么选，见[从这里开始](../START.md)。
 
 ## 2. Blueprint：共绘图纸（5 分钟）
 

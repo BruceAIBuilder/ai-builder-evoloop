@@ -28,7 +28,10 @@ export function repoLinks(md: MarkdownIt, opts: RepoLinkOptions) {
     if (!rawPath) return null
     const target = path.posix.normalize(path.posix.join(path.posix.dirname(fromSrc), decodeURI(rawPath)))
     if (target.startsWith('..')) return null
-    const clean = target.replace(/\/$/, '')
+    let clean = target.replace(/\/$/, '')
+    // Skill assets are kept identical to templates/ (the validator checks): link the template page.
+    const asset = clean.match(/^skills\/[^/]+\/assets\/(.+\.md)$/)
+    if (asset && pages.has(`templates/${asset[1]}`)) clean = `templates/${asset[1]}`
     const abs = path.join(root, clean)
     let isDir = false
     try {

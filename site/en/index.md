@@ -13,46 +13,34 @@ hero:
     alt: AI Builder X logo
   actions:
     - theme: brand
+      text: Give your AI one URL
+      link: /start
+    - theme: alt
       text: Read the overview
       link: /en/overview
     - theme: alt
-      text: Hand it to your AI agent
-      link: /agents
-    - theme: alt
-      text: Why AI Builder (Chinese)
+      text: Vision and origins (Chinese)
       link: /docs/why-ai-builder
 ---
 
 <div class="home-sections">
 
+<div class="agent-start">
+
+## One URL starts the triple flywheel
+
+Copy this, send it to any AI, and add your real task at the end:
+
+```text
+Please read https://aibuilderx.org/start first and work with me using the AI Builder triple flywheel described there.
+My task: (describe your real problem or idea)
+```
+
+<p class="fine">For AI agents: start at <a href="/start">aibuilderx.org/start</a>; site index <a href="/llms.txt">llms.txt</a>, the whole method in one file <a href="/llms-full.txt">llms-full.txt</a>. Never send customer data, passwords, keys or confidential company material to an AI.</p>
+
+</div>
+
 <div class="motto">AI sets the ceiling of what is possible. People set the direction of value. Organizations set the speed of evolution.</div>
-
-## Why now
-
-<div class="card-grid two">
-<div class="x-card">
-
-<p class="kicker">The evolution gap</p>
-
-### AI evolves by the month, organizations by the year
-
-Nearly every company is investing in AI, yet only 1% of leaders call their company mature in deploying it. <sup>[1](/docs/why-ai-builder#来源)</sup> Spending accelerates; value stays put.
-
-</div>
-<div class="x-card">
-
-<p class="kicker">The lesson of electricity</p>
-
-### Don't put a dynamo in a steam factory
-
-When factories first swapped steam engines for dynamos, productivity barely moved. It surged only after factories were redesigned around the new power, roughly four decades later. <sup>[2](/docs/why-ai-builder#来源)</sup>
-
-</div>
-</div>
-
-## Endless renewal
-
-A growing organization needs an unbroken chain: newcomer → core member → expert → manager → leader. Hand every entry-level role to AI and the chain breaks at its first link. Yet research finds AI helps newcomers most: in a study of more than 5,000 support agents, novices gained 34% in productivity. <sup>[4](/docs/why-ai-builder#来源)</sup> An AI transformation has to answer three questions at once: does the business create value, do people grow, and can society keep renewing itself?
 
 ## Everyone can become an AI Builder
 
@@ -62,22 +50,80 @@ People lead; human wisdom and machine intelligence work together. In 2005's free
 
 **Why build it yourself?** AI amplifies your own approval: ask "is this plan good?" and it will usually say yes. Only running it against reality tells you whether you were right. Building grows capability; feedback grows people. You don't need to code, but you do need to define problems, check results and keep evolving.
 
-## Value is the only test
+## Two ways to start
 
-Value doesn't come from more AI; it comes from redefining the problem. Start from one value stream, not one model. Fix the business semantics before tuning the model. One test only: did a business action change, and can the net value be attributed?
+<div class="start-grid two">
+<div class="start-card">
 
-## Start now
+<span class="tag">Website mode · for most people</span>
+
+### Give any AI the URL
+
+Chat assistants and agents that can read web pages
+
+Send the text above. The AI reads [the start page](/start) and the full method, then walks you through Blueprint → Build → Evolve in the conversation. Enough for most AI building tasks: a first personal build, a prompt or skill, a team value stream, reviewing an existing AI solution.
+
+</div>
+<div class="start-card">
+
+<span class="tag">GitHub mode · for professional builds</span>
+
+### Let a coding agent work in your project
+
+Claude Code · Codex · Gemini CLI · Agent Skills–compatible agents
 
 ```bash
-git clone https://github.com/BruceAIBuilder/ai-builder-evoloop && cd ai-builder-evoloop
-# start your coding agent (Claude Code · Codex · Gemini CLI) here, then say:
+git clone https://github.com/BruceAIBuilder/ai-builder-evoloop
+# no git? download aibuilderx.org/kit/evoloop-kit.zip
+# start your agent, then say:
 #   "Use evoloop-builder to help me <your real task>"
 ```
 
-The agent reads [AGENTS.md](/agents) and loads [skills](/skills/evoloop-builder/) on demand. It replies in your language. With Hermes Agent or any Agent Skills–compatible agent, install the skills from the repository's `skills/` folder.
+The agent reads [AGENTS.md](/agents) and loads [skills](/skills/evoloop-builder/) on demand. For code, tools, long-running systems and team work.
+
+</div>
+</div>
+
+## What one turn of the flywheel gives you
+
+<div class="card-grid three">
+<div class="x-card">
+
+<p class="kicker">① Blueprint</p>
+
+### A blueprint someone else can pick up
+
+Scaled to the task, with an acceptance contract locked before building and a three-sentence confirmation: goal · never do · what would prove us wrong.
+
+</div>
+<div class="x-card">
+
+<p class="kicker">② Build</p>
+
+### A capability that actually ran
+
+The simplest sufficient build, tests written first, and a run record in which every check is pass / fail / not checked / tool error / not applicable.
+
+</div>
+<div class="x-card">
+
+<p class="kicker">③ Evolve</p>
+
+### A decision backed by evidence
+
+Usage and effect against a baseline, three independent gates, and one decision: continue, revise, roll back, freeze or stop.
+
+</div>
+</div>
+
+Working is not adopted, and adopted is not net value.
+
+## Vision and origins
+
+AI evolves by the month, organizations by the year; nearly every company invests in AI, yet only 1% of leaders call their company mature. <sup>[1](/docs/why-ai-builder#来源)</sup> Swapping steam engines for dynamos barely moved productivity until factories were redesigned around the new power. <sup>[2](/docs/why-ai-builder#来源)</sup> The first principle of an AI transformation is not speed but endless renewal: the business creates value, people grow, and society keeps renewing itself. Value is the only test: did a business action change, and can the net value be attributed? The full text, with all sources, is on the [vision and origins page](/docs/why-ai-builder) (Chinese).
 
 ::: info Language, status and sources
-Most documentation is in Chinese for now; the [overview](/en/overview), [AGENTS.md](/agents) and the skills are in English, and translations are very welcome. v0.1 **candidate**: the methods are engineering designs not yet independently validated ([roadmap](/roadmap)). All research cited here is publicly published; full references are listed on the [philosophy page](/docs/why-ai-builder#来源).
+Most documentation is in Chinese for now; the [start page](/start) has an English section, and the [overview](/en/overview), [AGENTS.md](/agents) and the skills are in English. Translations are very welcome. v0.1 **candidate**: the methods are engineering designs not yet independently validated ([roadmap](/roadmap)). All research cited here is publicly published; full references are on the [vision page](/docs/why-ai-builder#来源).
 :::
 
 <div class="motto">May every organization keep renewing itself.</div>

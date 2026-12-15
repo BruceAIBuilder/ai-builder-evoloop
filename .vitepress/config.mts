@@ -6,6 +6,7 @@ import path from 'node:path'
 import { defineConfig, type DefaultTheme } from 'vitepress'
 import { slug as githubSlug } from 'github-slugger'
 import { mermaidFence, repoLinks, unknownHtmlAsText } from './markdown'
+import { mdUrl, writeAgentFiles } from './agent-files'
 
 const ROOT = path.resolve(__dirname, '..')
 const REPO = 'https://github.com/BruceAIBuilder/ai-builder-evoloop'
@@ -133,12 +134,16 @@ const zhSidebar: DefaultTheme.Sidebar = [
   {
     text: '开始',
     items: [
-      item('docs/why-ai-builder.md', '为什么是 AI Builder'),
-      item('README.zh-CN.md', '概览'),
+      item('START.md', '从这里开始（把网址交给 AI）'),
       item('docs/quickstart.md', '15 分钟跑通第一轮'),
       item('templates/launch-prompt.md', '启动指令（复制给任意 AI）'),
-      item('AGENTS.md', 'AGENTS.md（AI Agent 入口）'),
+      item('AGENTS.md', 'AGENTS.md（GitHub 模式入口）'),
+      item('README.zh-CN.md', '概览'),
     ],
+  },
+  {
+    text: '愿景与初心',
+    items: [item('docs/why-ai-builder.md', '愿景与初心')],
   },
   {
     text: '工程体系',
@@ -181,6 +186,7 @@ const enSidebar: DefaultTheme.Sidebar = [
   {
     text: 'Start',
     items: [
+      item('START.md', 'Start here (give your AI one URL)'),
       item('README.md', 'Overview'),
       item('AGENTS.md', 'AGENTS.md (entry for AI agents)'),
     ],
@@ -189,7 +195,7 @@ const enSidebar: DefaultTheme.Sidebar = [
   {
     text: 'Chinese documentation',
     items: [
-      item('docs/why-ai-builder.md', 'Why AI Builder (zh)'),
+      item('docs/why-ai-builder.md', 'Vision and origins (zh)'),
       item('docs/quickstart.md', '15-minute quickstart (zh)'),
       item('ENGINEERING.md', 'Engineering system (zh)'),
       item('docs/case-protocol.md', 'Case protocol (zh)'),
@@ -216,7 +222,27 @@ function tokenize(text: string): string[] {
 
 const SHARED_FOOTER = 'AI Builder X · 公益开放项目，不以商业为目的 · 文档与案例 CC BY 4.0 · 代码与构件 MIT'
 
+const plainTitle = (src: string) =>
+  title(src).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+
 export default defineConfig({
+    // Files for AI agents: llms.txt, llms-full.txt, a .md version of every page, the kit zip.
+    buildEnd(siteConfig) {
+      writeAgentFiles(siteConfig.outDir, {
+        root: ROOT, site: SITE, repo: REPO, sources: SOURCES, pageUrl, title: plainTitle,
+      })
+    },
+    // Point every page at its Markdown version and the site index for AI agents.
+    transformHead({ pageData }) {
+      const head: [string, Record<string, string>][] = [
+        ['link', { rel: 'alternate', type: 'text/plain', title: 'llms.txt', href: '/llms.txt' }],
+      ]
+      const src = pageData.filePath
+      if (PAGE_SET.has(src) && !src.startsWith('site/')) {
+        head.push(['link', { rel: 'alternate', type: 'text/markdown', href: mdUrl(pageUrl(src)) }])
+      }
+      return head
+    },
     title: 'AI Builder X',
     titleTemplate: ':title · AI Builder X',
     description: '构建智能 · 创造价值 · 进化自己 —— AI Builder EvoLoop 三飞轮：开放、公益的人机共进化工程体系。',
@@ -258,11 +284,11 @@ export default defineConfig({
         lang: 'zh-CN',
         themeConfig: {
           nav: [
-            { text: '开始构建', link: '/docs/quickstart' },
-            { text: '理念', link: '/docs/why-ai-builder' },
+            { text: '开始', link: '/start' },
             { text: '工程体系', link: '/engineering' },
-            { text: '案例', link: '/cases/' },
             { text: '工具包', link: '/skills/evoloop-builder/' },
+            { text: '案例', link: '/cases/' },
+            { text: '愿景与初心', link: '/docs/why-ai-builder' },
             { text: '参与贡献', link: '/contributing' },
           ],
           sidebar: zhSidebar,
@@ -283,9 +309,10 @@ export default defineConfig({
         description: 'Build Intelligence. Create Value. Evolve Yourself. — AI Builder EvoLoop, an open, non-profit engineering system for human–AI co-evolution.',
         themeConfig: {
           nav: [
+            { text: 'Start', link: '/start' },
             { text: 'Overview', link: '/en/overview' },
-            { text: 'Why AI Builder (zh)', link: '/docs/why-ai-builder' },
-            { text: 'For AI agents', link: '/agents' },
+            { text: 'For coding agents', link: '/agents' },
+            { text: 'Vision (zh)', link: '/docs/why-ai-builder' },
             { text: 'Skills', link: '/skills/evoloop-builder/' },
           ],
           sidebar: { '/en/': enSidebar },
