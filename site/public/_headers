@@ -1,0 +1,4 @@
+# Plain Markdown mirror for AI assistants (see .vitepress/config.mts)
+/raw/*
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex

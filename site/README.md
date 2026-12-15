@@ -21,6 +21,8 @@ The site is built with [VitePress](https://vitepress.dev) from the Markdown file
 
 New cases and skills appear in the sidebar automatically.
 
+At build time the Markdown, YAML and JSON under `AGENTS.md`, `ENGINEERING.md`, `docs/`, `skills/`, `templates/`, `cases/` and `schemas/` are also copied to `/raw/<repo path>` (e.g. `https://aibuilderx.org/raw/skills/evoloop-builder/SKILL.md`), a plain-text mirror for AI assistants that cannot reach GitHub. The launch prompt links to it.
+
 ## Local preview
 
 ```bash

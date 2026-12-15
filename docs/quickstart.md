@@ -14,7 +14,7 @@
 |---|---|
 | Claude Code / Codex / Gemini CLI | `git clone` 本仓库，在仓库目录启动，说：**“用 evoloop-builder 帮我：<你的任务>”** |
 | Hermes Agent 等支持 Agent Skills 的 Agent | 安装本仓库 `skills/evoloop-builder`，然后同上 |
-| 网页版聊天 AI | 复制 [templates/launch-prompt.md](../templates/launch-prompt.md) 中的启动指令，在末尾填入任务 |
+| 网页版聊天 AI | 复制[启动指令](../templates/launch-prompt.md)里的「快速启动」，按需加一张场景卡，在末尾填入任务 |
 
 ## 2. Blueprint：共绘图纸（5 分钟）
 
