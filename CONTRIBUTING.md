@@ -26,7 +26,7 @@
 
 ## 许可
 
-本仓库按内容类型双重许可（见 [README](README.md#license--许可)）：代码与可复用构件（`scripts/`、`schemas/`、`skills/`、`templates/`、`evals/` 等）为 [MIT](LICENSE)；文档与案例（`ENGINEERING.md`、`docs/`、`cases/`、`proposals/` 等）为 [CC BY 4.0](LICENSE-CC-BY-4.0)。
+本仓库按内容类型双重许可（见 [README](README.zh-CN.md#许可)）：代码与可复用构件（`scripts/`、`schemas/`、`skills/`、`templates/`、`evals/` 等）为 [MIT](LICENSE)；文档与案例（`ENGINEERING.md`、`docs/`、`cases/`、`proposals/` 等）为 [CC BY 4.0](LICENSE-CC-BY-4.0)。
 
 **入站即出站（inbound = outbound）**：提交 PR 即表示你同意，你的贡献按其所在路径对应的许可发布，并且你有权这样授权。案例的 `rights.content_license` 必须填 `CC-BY-4.0`（校验器会检查）。
 
