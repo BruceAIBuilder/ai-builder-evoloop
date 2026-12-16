@@ -6,122 +6,87 @@ titleTemplate: 构建智能 · 创造价值 · 进化自己
 hero:
   name: AI Builder X
   text: 构建智能 · 创造价值 · 进化自己
-  tagline: 15 分钟，用你已经在用的 AI，做出一个下周还能接着用的小助手。不用写代码，不用先学方法。
+  tagline: 让 AI 带你构建 AI：从一个想法，到能运行、能验证、会进化的作品。
   image:
     light: /logo.png
     dark: /logo-dark.png
     alt: AI Builder X 标志
-  actions:
-    - theme: brand
-      text: 马上做一个
-      link: /docs/first-build
-    - theme: alt
-      text: 带团队落地
-      link: /docs/team
-    - theme: alt
-      text: 专业构建
-      link: /start
 ---
 
 <div class="home-sections">
 
-## 你想做什么？
+<HeroPaths lang="zh" />
+
+## 从一个起步蓝图开始
+
+起步蓝图是写好的一整段指令，复制给你的 AI，它会按三飞轮带你做出一个能运行的作品。
 
 <div class="card-grid three">
 <div class="x-card">
 
-<p class="kicker">个人 · 15 分钟</p>
+<p class="kicker">AI 作品</p>
 
-### 马上做一个
+### [我的 AI 角色](/starters/ai-character)
 
-挑一个现成配方，复制给你常用的 AI，换成你的材料，改到能用。一周后决定留不留。
-
-[开始 →](/docs/first-build)
+一个有性格、有本事、有边界的 AI 角色，经过 10 个问题的测试，再请朋友来试。
 
 </div>
 <div class="x-card">
 
-<p class="kicker">团队 · 两周</p>
+<p class="kicker">AI 作品</p>
 
-### 带团队落地
+### [一页网页小应用](/starters/web-mini-app)
 
-两三个人在同一件事上用同一份指令，每周回顾一次，用记录而不是感觉做决定。
-
-[开始 →](/docs/team)
+抽签器、番茄钟、单词闯关：一个文件，双击就能打开，还能发给别人。
 
 </div>
 <div class="x-card">
 
-<p class="kicker">开发者与 Agent</p>
+<p class="kicker">AI 作品</p>
 
-### 专业构建
+### [我的资料问答机器人](/starters/doc-qa-bot)
 
-用 Claude Code、Codex、Gemini CLI 等 coding agent，在你的项目里按三飞轮写代码、接工具、长期运行。
-
-[开始 →](/start)
-
-</div>
-</div>
-
-## 从一个配方开始
-
-<div class="card-grid three">
-<div class="x-card">
-
-### [会议纪要 → 待办清单](/recipes/meeting-notes-to-todos)
-
-谁、做什么、什么时候；没写清楚的标“待确认”，不替你猜。
+只按你的资料回答，资料里没有就老实说不知道。
 
 </div>
 <div class="x-card">
 
-### [零散记录 → 周报](/recipes/weekly-report)
+<p class="kicker">工作场景</p>
 
-一周的零碎记录整理成四段周报，不夸大进度。
+### [我的工作驾驶舱](/starters/work-cockpit)
 
-</div>
-<div class="x-card">
-
-### [要点 → 客户邮件初稿](/recipes/customer-email-draft)
-
-写好初稿，并把每个价格、日期和承诺列出来让你核实。
+一个单页网页，一眼看清本周重点、到期事项和在等谁。
 
 </div>
 <div class="x-card">
 
-### [公开资料 → 要点简报](/recipes/research-brief)
+<p class="kicker">工作场景</p>
 
-一页要点，每条有出处，分清事实和观点。
+### [表格数据 → 数据看板](/starters/data-dashboard)
 
-</div>
-<div class="x-card">
-
-### [学习笔记 → 复习卡片](/recipes/study-cards)
-
-问答卡片，加上“用自己的话解释”的题，检验你是不是真懂了。
+能筛选的看板，每个数字都由原始数据算出、能对账。
 
 </div>
 <div class="x-card">
 
-### [全部配方 →](/recipes/)
+<p class="kicker">工作场景</p>
 
-首批配方都是候选，用过之后告诉我们效果，帮它们升级成“已验证”。
+### [材料 → 演示文稿](/starters/ppt-builder)
+
+先定听众和大纲，再做页面，每个数字都有出处。
 
 </div>
 </div>
+
+[全部起步蓝图 →](/starters/) · [我的第一个 Skill：通往专业构建 →](/starters/first-skill)
 
 <div class="agent-start">
 
-### 没有合适的配方？把这段发给你的 AI
+### 给 AI Agent
 
-```text
-请先阅读 https://aibuilderx.org/start ，按其中的方法帮我做一个 AI 小助手。
-我想让 AI 帮谁做什么：
-怎样算做好了？我现在做一次大概要花多久：
-什么绝对不能发生：
-```
+用户把本站或 [GitHub 仓库](https://github.com/BruceAIBuilder/ai-builder-evoloop)发给你，哪怕只发了链接，都表示请你**带他一步步走一遍 AI Builder 三飞轮**。由你带路，每次一步，在三句确认、亲手试用和做决定三处停下等他。从 [/start](/start) 开始，引导方法见 [evoloop Skill](/skills/evoloop/)。
 
-<p class="fine">给 AI Agent：从 <a href="/start">aibuilderx.org/start</a> 开始；全站索引 <a href="/llms.txt">llms.txt</a>，完整方法单文件 <a href="/llms-full.txt">llms-full.txt</a>。不要把客户数据、密码、密钥或公司保密资料发给 AI。</p>
+<p class="fine">全站索引 <a href="/llms.txt">llms.txt</a>，完整方法单文件 <a href="/llms-full.txt">llms-full.txt</a>。不要把客户数据、真实名单、密码、密钥或公司保密资料发给 AI。</p>
 
 </div>
 
@@ -171,7 +136,7 @@ AI Builder 三飞轮是 AI Builder X 的原创开放方法，完整体系见[三
 
 ## 背后的方法
 
-配方和三个问题背后，是一套完整的开放工程体系：怎样定义问题、怎样验收、怎样根据现实决定下一步，以及怎样把验证过的经验变成团队的资产。新手不用先读它，AI 会替你照着做。想深入时，读[三飞轮工程体系](/engineering)和[愿景与初心](/docs/why-ai-builder)。
+起步蓝图和 AI 的一步步引导背后，是一套完整的开放工程体系：怎样定义问题、怎样验收、怎样根据现实决定下一步，以及怎样把验证过的经验变成团队的资产。新手不用先读它，AI 会替你照着做。想深入时，读[三飞轮工程体系](/engineering)和[愿景与初心](/docs/why-ai-builder)。
 
 ## 一起让它走向世界
 

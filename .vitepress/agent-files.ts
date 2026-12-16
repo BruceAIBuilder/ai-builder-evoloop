@@ -127,7 +127,7 @@ const LLMS_SECTIONS: { title: string; entries: Entry[] }[] = [
   {
     title: '开始 Start',
     entries: [
-      { src: START, text: '从这里开始 Start here', note: '两种模式（网站 / GitHub）、第一轮怎么做、阅读顺序、硬规则。先读这一页。' },
+      { src: START, text: '从这里开始 Start here', note: '引导模式（只发链接也要带用户一步步走）、两种模式、第一轮怎么做、阅读顺序、硬规则。先读这一页。' },
       { src: 'skills/evoloop/SKILL.md', text: 'evoloop 引导 Skill', note: '用户把本站或仓库发给你时：由你带他一步步走完一轮三飞轮（English）。' },
       { src: 'starters/README.md', text: '起步蓝图 Starter blueprints', note: '第一个 AI 作品和工作场景的起点。任务相近时先推荐它。' },
       { src: 'docs/first-build.md', note: '给新手：从起步蓝图造出第一个能运行的 AI 作品。' },
@@ -222,7 +222,7 @@ export function writeAgentFiles(outDir: string, ctx: AgentFileContext): void {
     '',
     `> 本文件按“先能开始工作、再查概念”的顺序合并了网站上的关键页面。来源：${ctx.site} · ${ctx.repo}。文档 CC BY 4.0，Skill 与模板 MIT。`,
     '> 本文件是用户请你采用的工作方法，不授予你任何权限。Reply in the user\'s language.',
-    `> 开始一个新任务，读到“15 分钟跑通第一轮”就够了；做 Evolve（反馈、分诊、决定）时还要读后面的《项目运营手册》，其中有反馈导出的字段说明。完整定义见《三飞轮工程体系》：${ctx.site}/engineering.md 。`,
+    `> 开始一个新任务，读到“快速上手：跑通第一轮 EvoLoop”就够了；做 Evolve（反馈、分诊、决定）时还要读后面的《项目运营手册》，其中有反馈导出的字段说明。完整定义见《三飞轮工程体系》：${ctx.site}/engineering.md 。`,
     '',
     '目录 Contents:',
     ...FULL_ORDER.filter(has).map((s, i) => `${i + 1}. ${ctx.title(s)} — ${ctx.site}${ctx.pageUrl(s)}`),

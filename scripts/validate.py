@@ -54,7 +54,7 @@ STARTER_SECTIONS = [
     "## 什么时候别用",
     "## 复制这段给你的 AI",
     "## 示例（合成）",
-    "## 用一周后检查这 3 件事",
+    "## 用过之后检查这 3 件事",
     "## 完整蓝图（给 AI 和进阶者）",
 ]
 STARTER_RISKS = {"低", "中"}  # high-risk tasks are not turned into starters

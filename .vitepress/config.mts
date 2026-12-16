@@ -195,7 +195,7 @@ const zhSidebar: DefaultTheme.Sidebar = [
       item('proposals/README.md', '提案'),
       item('ROADMAP.md', '路线图'),
       item('GOVERNANCE.md', '治理'),
-      item('docs/usability-test.md', '15 分钟可用性测试'),
+      item('docs/usability-test.md', '新手可用性测试'),
       item('docs/operations-playbook.md', '运营手册'),
       item('CODE_OF_CONDUCT.md', '行为准则'),
       item('SECURITY.md', '安全'),

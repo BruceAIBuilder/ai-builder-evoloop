@@ -75,7 +75,7 @@ Agent 会读取 [`AGENTS.md`](AGENTS.md)，并从 [`skills/`](skills/) 加载 Sk
 
 **AI 打不开网址：** 粘贴[启动指令](templates/launch-prompt.md)里的离线完整版。两种模式怎么选，见[从这里开始](START.md)。
 
-**第一次使用？** → [15 分钟跑通第一轮](docs/quickstart.md)
+**第一次使用？** → [快速上手](docs/quickstart.md)
 
 ## 提交案例
 
@@ -112,7 +112,7 @@ schemas/              case.schema.json
 cases/                案例库
 evals/                方法论评测：AI 是否真的按 EvoLoop 工作？
 scripts/              validate.py · new_case.py · new_project.py · triage.py · 测试
-docs/                 马上做一个 · 带团队落地 · 可用性测试 · 快速上手 · 项目运营手册 · 术语表 · 案例协议 · 厂商实践 · 治理与安全 · 仓库运营手册
+docs/                 造出第一个 AI 作品 · 可用性测试 · 快速上手 · 项目运营手册 · 术语表 · 案例协议 · 厂商实践 · 治理与安全 · 仓库运营手册
 site/ .vitepress/     网站 aibuilderx.org，由上面的 Markdown 直接生成；构建时另出 llms.txt、llms-full.txt、页面 .md 和工具包
 proposals/            框架改进提案
 ```

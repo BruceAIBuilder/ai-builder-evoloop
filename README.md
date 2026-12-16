@@ -75,7 +75,7 @@ The agent reads [`AGENTS.md`](AGENTS.md) and loads skills from [`skills/`](skill
 
 **AI can't open URLs?** Paste the offline version of the [launch prompt](templates/launch-prompt.md). Which mode to use: see [Start here](START.md).
 
-**First time?** → [15-minute quickstart](docs/quickstart.md)
+**First time?** → [Quickstart](docs/quickstart.md)
 
 ## Submit a case
 
@@ -112,7 +112,7 @@ schemas/              case.schema.json
 cases/                submitted practice cases
 evals/                does an AI actually follow EvoLoop?
 scripts/              validate.py · new_case.py · new_project.py · triage.py · tests
-docs/                 build one now · team · usability test · quickstart · project operations · glossary · case protocol · vendor practices · governance · repo operations
+docs/                 first AI piece · usability test · quickstart · project operations · glossary · case protocol · vendor practices · governance · repo operations
 site/ .vitepress/     website aibuilderx.org, built from the Markdown above, plus llms.txt, llms-full.txt, page .md files and the kit
 proposals/            framework change proposals
 ```
