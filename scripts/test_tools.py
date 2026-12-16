@@ -105,7 +105,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check("new_project --agent-kit exits 0", r.returncode == 0, r.stderr)
     for rel in [".claude/skills/evoloop/SKILL.md", ".agents/skills/evoloop/SKILL.md",
                 ".claude/skills/evoloop-builder/SKILL.md", ".agents/skills/evoloop-builder/references/invariants.md",
-                ".agents/skills/evoloop/assets/continuation-package.md", ".gemini/commands/evoloop.toml"]:
+                ".agents/skills/evoloop/assets/continuation-package.md", ".workbuddy/skills/evoloop/SKILL.md",
+                ".gemini/commands/evoloop.toml"]:
         check(f"--agent-kit installs {rel}", (kit / rel).exists())
     check("installed skill is an exact copy",
           (kit / ".claude/skills/evoloop/SKILL.md").read_bytes() == (ROOT / "skills/evoloop/SKILL.md").read_bytes())
@@ -125,6 +126,27 @@ with tempfile.TemporaryDirectory() as tmp:
           (kit / ".claude/skills/evoloop/SKILL.md").read_text(encoding="utf-8") == "mine")
     r = run(str(ROOT / "inside"))
     check("refuses a folder inside the method repository", r.returncode == 2 and not (ROOT / "inside").exists())
+
+# --- install_skills ---------------------------------------------------------------------------
+with tempfile.TemporaryDirectory() as tmp:
+    home = Path(tmp)
+    inst = lambda *a: subprocess.run([sys.executable, str(ROOT / "scripts/install_skills.py"), "--home", str(home), *a],  # noqa: E731
+                                     capture_output=True, text=True)
+    for agent, rel in [("hermes", ".hermes/skills"), ("openclaw", ".openclaw/skills"), ("workbuddy", ".workbuddy/skills"),
+                       ("agents", ".agents/skills"), ("claude", ".claude/skills")]:
+        r = inst("--agent", agent)
+        check(f"install_skills --agent {agent} exits 0", r.returncode == 0, r.stderr)
+        for skill in ["evoloop", "evoloop-builder"]:
+            check(f"install_skills --agent {agent} installs {skill}", (home / rel / skill / "SKILL.md").exists())
+    check("installed guide skill is an exact copy",
+          (home / ".hermes/skills/evoloop/SKILL.md").read_bytes() == (ROOT / "skills/evoloop/SKILL.md").read_bytes())
+    (home / ".openclaw/skills/evoloop/SKILL.md").write_text("mine", encoding="utf-8")
+    r = inst("--agent", "openclaw")
+    check("install_skills never overwrites", (home / ".openclaw/skills/evoloop/SKILL.md").read_text(encoding="utf-8") == "mine"
+          and "unchanged" in r.stdout)
+    custom = home / "custom"
+    inst("--agent", "muse", "--dest", str(custom))
+    check("install_skills --dest is honoured", (custom / "evoloop/SKILL.md").exists())
 
 print()
 print(f"{'✗' if failures else '✓'} {len(failures)} failure(s)")

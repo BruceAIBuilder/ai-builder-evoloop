@@ -8,8 +8,10 @@ Usage:
   python scripts/new_project.py <project-folder> [--name "My project"] [--scale T1|T2|T3] [--agent-kit]
 
 --agent-kit also installs the `evoloop` (guided journey) and `evoloop-builder` skills into the project's
-.claude/skills/ and .agents/skills/, and writes .gemini/commands/evoloop.toml, so `/evoloop`
-(Codex: `$evoloop`) continues the journey in a new session.
+.claude/skills/ (Claude Code, Grok Build, Muse Code), .agents/skills/ (Codex, Gemini CLI, Muse Code,
+OpenClaw) and .workbuddy/skills/ (WorkBuddy), and writes .gemini/commands/evoloop.toml, so `/evoloop`
+(Codex: `$evoloop`) continues the journey in a new session. For agents that keep skills in the home
+folder (Hermes, OpenClaw, WorkBuddy), also see scripts/install_skills.py and docs/agents.md.
 
 T1 gets a lite blueprint and a run record; T2/T3 get a full blueprint, a value hypothesis,
 a run package, build questions and a receipts folder.
@@ -61,7 +63,7 @@ EXTRA = {  # files written directly
 
 
 AGENT_KIT_SKILLS = ["evoloop", "evoloop-builder"]
-SKILL_DIRS = [".claude/skills", ".agents/skills"]
+SKILL_DIRS = [".claude/skills", ".agents/skills", ".workbuddy/skills"]  # see docs/agents.md
 GEMINI_COMMAND = "\n".join([
     'description = "AI Builder EvoLoop: guide me through the triple flywheel, or continue where we stopped"',
     'prompt = """',

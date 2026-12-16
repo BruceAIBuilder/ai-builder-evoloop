@@ -6,7 +6,7 @@
 
 ```yaml
 date: 2026-12-20
-harness: claude-code          # claude-code | codex | gemini-cli | hermes | web-chat | …
+harness: claude-code          # claude-code | codex | gemini-cli | grok-build | muse-code | hermes | openclaw | workbuddy | web-chat
 model: <模型名称与版本>
 judge: <判定人公开昵称>
 blind: true                   # 判定时是否看不到分组

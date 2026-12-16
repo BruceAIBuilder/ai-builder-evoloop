@@ -83,7 +83,7 @@ git clone https://github.com/BruceAIBuilder/ai-builder-evoloop
 # 不能用 git 时，下载工具包：https://aibuilderx.org/kit/evoloop-kit.zip
 ```
 
-1. 读仓库根目录的 [AGENTS.md](AGENTS.md)。带用户走旅程时加载 [`skills/evoloop/SKILL.md`](skills/evoloop/SKILL.md)；具体的蓝图、构建和进化方法在 [`skills/evoloop-builder/SKILL.md`](skills/evoloop-builder/SKILL.md)。Claude Code 从 `.claude/skills/` 发现 Skill，Codex 和 Gemini CLI 从 `.agents/skills/` 发现；工具不自动加载时，直接打开 `SKILL.md` 照做。
+1. 读仓库根目录的 [AGENTS.md](AGENTS.md)。带用户走旅程时加载 [`skills/evoloop/SKILL.md`](skills/evoloop/SKILL.md)；具体的蓝图、构建和进化方法在 [`skills/evoloop-builder/SKILL.md`](skills/evoloop-builder/SKILL.md)。Claude Code 从 `.claude/skills/` 发现 Skill，Codex 和 Gemini CLI 从 `.agents/skills/` 发现；Grok Build、Muse Code、Hermes Agent、OpenClaw、WorkBuddy 的位置和装法见[支持的 Agent](docs/agents.md)。Hermes、OpenClaw、WorkBuddy 这类把 Skill 放在用户目录的个人 Agent，征得同意后再运行 `python scripts/install_skills.py --agent <名字>`。工具不自动加载时，直接打开 `SKILL.md` 照做。
 2. 用户的项目在另一个目录时，把三飞轮产物写进**用户的项目**，不要写进方法仓库。先征得用户同意，再用 `python scripts/new_project.py <项目目录> --scale T2 --agent-kit` 一次建好 `01-blueprint/`、`02-build/`、`03-evolve/`、项目自己的 `AGENTS.md` 和 `STATUS.md`，并把 `evoloop` 和 `evoloop-builder` 两个 Skill 装进项目的 `.claude/skills/`、`.agents/skills/`，生成 Gemini CLI 的 `/evoloop` 命令（已有文件不覆盖）。用户只给了仓库网址、你不在本仓库里时，先把它克隆到项目以外的临时目录再运行这条命令。
    - 由你写代码时，把蓝图编译成[运行包](templates/run-package.md)（可写 / 只读 / 禁止区、可执行规格、工作顺序），每个会话结束写[构建回执](templates/build-receipt.md)。
 3. 构建时评测先行、选最简单够用的结构、设预算和停止规则；任何越出约定边界的动作（推送、安装依赖、访问真实数据、网络调用、发送、付款、删除、发布）先停下来问用户。

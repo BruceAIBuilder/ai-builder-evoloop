@@ -54,6 +54,7 @@ At the end of Step 1, ask once: "我会在这个文件夹里建一个三飞轮�
   2. Run `python <kit>/scripts/new_project.py <project folder> --scale T1|T2|T3 --agent-kit`. It never overwrites existing files and installs this skill and `evoloop-builder` under `.claude/skills/` and `.agents/skills/`, plus `.gemini/commands/evoloop.toml`.
   3. If the project folder *is* the method repository, ask where their project lives instead; method and project stay separate.
   4. No Python or git: create the same files by hand from the templates (online: https://aibuilderx.org/llms.txt lists them).
+- **Personal agents that keep skills in the home folder** (Hermes Agent, OpenClaw, WorkBuddy): after the person agrees, also run `python <kit>/scripts/install_skills.py --agent hermes|openclaw|workbuddy` so `/evoloop` works in every session. Where each agent looks: https://aibuilderx.org/docs/agents.md
 - **No:** keep going in the conversation and use the 进度卡.
 - Installing dependencies, network calls beyond fetching the kit, touching real data, pushing, sending, paying, deleting or publishing each need the person's yes for that exact action.
 

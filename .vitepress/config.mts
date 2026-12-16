@@ -145,6 +145,7 @@ const zhSidebar: DefaultTheme.Sidebar = [
       item('docs/first-build.md', 'AI 新手 · 造出第一个 AI 作品'),
       item('START.md', 'AI Builder · 让 AI 带你跑三飞轮'),
       item('skills/evoloop/SKILL.md', 'evoloop 引导 Skill'),
+      item('docs/agents.md', '支持的 Agent'),
       item('docs/quickstart.md', '快速上手'),
       item('templates/launch-prompt.md', '启动指令（复制给任意 AI）'),
       item('AGENTS.md', 'AGENTS.md（GitHub 模式入口）'),

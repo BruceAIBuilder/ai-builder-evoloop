@@ -7,6 +7,7 @@
 | [why-ai-builder.md](why-ai-builder.md) | 所有人 | 愿景与初心：为什么是 AI Builder——生生不息、人机协同与真实价值（含公开研究来源） |
 | [first-build.md](first-build.md) | AI 新手 | 造出你的第一个 AI 作品：让 AI 带你走，或从起步蓝图开始 |
 | [../starters/](../starters/README.md) | 所有人 | 起步蓝图：AI 作品和工作场景，复制给 AI 就能开始 |
+| [agents.md](agents.md) | 所有人 | 支持的 Agent：Claude Code、Codex、Gemini CLI、Grok Build、Muse Code、Hermes、OpenClaw、WorkBuddy 各自怎么装、怎么接着走 |
 | [quickstart.md](quickstart.md) | 第一次使用 | 快速上手：一轮三飞轮的文字版 |
 | [usability-test.md](usability-test.md) | 维护者、志愿者 | 可用性测试协议：新手与专业两条入口，招募、主持、计时、记录、过关条件 |
 | [case-protocol.md](case-protocol.md) | 案例贡献者、评审 | 开放案例协议：结构、字段、证据等级、校验、评审流程 |

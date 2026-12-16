@@ -46,7 +46,7 @@ Three independent goals that never offset each other: **Build Intelligence · Cr
 
 ## Quick start
 
-**Let the AI lead you.** Send this repository link — or https://aibuilderx.org — to your AI and add "walk me through it". It asks you a few questions, then guides you step by step through Blueprint → Build → Evolve, stopping where your judgment is needed. In a coding agent (Claude Code, Codex, Gemini CLI) it also sets up a flywheel workspace in your project, and `/evoloop` (Codex: `$evoloop`) picks up where you left off.
+**Let the AI lead you.** Send this repository link — or https://aibuilderx.org — to your AI and add "walk me through it". It asks you a few questions, then guides you step by step through Blueprint → Build → Evolve, stopping where your judgment is needed. In a coding agent (Claude Code, Codex, Gemini CLI, Grok Build, Muse Code) it also sets up a flywheel workspace in your project, and `/evoloop` (Codex: `$evoloop`) picks up where you left off. Personal agents (Hermes Agent, OpenClaw, WorkBuddy) work too → [supported agents](docs/agents.md) *(Chinese for now)*.
 
 ```text
 Read https://aibuilderx.org/start and walk me through the AI Builder triple flywheel.

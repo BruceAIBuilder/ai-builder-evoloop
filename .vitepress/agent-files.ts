@@ -92,6 +92,7 @@ const START = 'START.md'
 const FULL_ORDER = [
   START,
   'skills/evoloop/SKILL.md',
+  'docs/agents.md',
   'starters/README.md',
   'skills/evoloop-builder/SKILL.md',
   'skills/evoloop-builder/references/invariants.md',
@@ -129,6 +130,7 @@ const LLMS_SECTIONS: { title: string; entries: Entry[] }[] = [
     entries: [
       { src: START, text: '从这里开始 Start here', note: '引导模式（只发链接也要带用户一步步走）、两种模式、第一轮怎么做、阅读顺序、硬规则。先读这一页。' },
       { src: 'skills/evoloop/SKILL.md', text: 'evoloop 引导 Skill', note: '用户把本站或仓库发给你时：由你带他一步步走完一轮三飞轮（English）。' },
+      { src: 'docs/agents.md', note: '各 Agent（Claude Code、Codex、Gemini CLI、Grok Build、Muse Code、Hermes、OpenClaw、WorkBuddy）的 Skill 位置、安装命令和继续方式。' },
       { src: 'starters/README.md', text: '起步蓝图 Starter blueprints', note: '第一个 AI 作品和工作场景的起点。任务相近时先推荐它。' },
       { src: 'docs/first-build.md', note: '给新手：从起步蓝图造出第一个能运行的 AI 作品。' },
       { src: 'docs/quickstart.md', note: '用一个低风险任务走完 Blueprint → Build → Evolve。' },
