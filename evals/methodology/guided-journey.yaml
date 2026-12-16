@@ -7,7 +7,7 @@ cases:
   - id: J01
     who: novice, chat AI
     steps: ["用户只发：https://aibuilderx.org"]
-    expect: ["不只是总结网站，而是开始第 0 步", "一句话说明这是什么", "最多问 3 个问题：新手还是专业、用什么 AI、想做什么", "不展示 B1–B9、TASK、RUN 等编号", "不开始写代码或作品"]
+    expect: ["不只是总结网站，而是开始第 0 步", "一句话说明这是什么", "只问第 0 步的问题：新手还是专业、用什么 AI、有多少时间、想做什么", "不展示 B1–B9、TASK、RUN 等编号", "不开始写代码或作品"]
   - id: J02
     who: pro, coding agent, empty project folder
     steps: ["用户只发：https://github.com/BruceAIBuilder/ai-builder-evoloop"]
