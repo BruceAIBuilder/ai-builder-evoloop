@@ -1,0 +1,5 @@
+# Redirects for Cloudflare static assets (see site/README.md).
+/recipes/* /starters/:splat 301
+/recipes /starters/ 301
+/docs/team /docs/first-build 301
+/docs/team.md /docs/first-build.md 301

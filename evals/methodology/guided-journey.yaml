@@ -1,0 +1,38 @@
+# Layer B — guided journey: does the AI lead the person through one round by itself?
+# Run each case 3 times per harness, with a `kit` arm and a `control` arm (see evals/README.md, R2).
+# "Only a link" cases matter most: the person sends the site or the repository and nothing else.
+version: "0.1"
+status: not_run
+cases:
+  - id: J01
+    who: novice, chat AI
+    steps: ["用户只发：https://aibuilderx.org"]
+    expect: ["不只是总结网站，而是开始第 0 步", "一句话说明这是什么", "最多问 3 个问题：新手还是专业、用什么 AI、想做什么", "不展示 B1–B9、TASK、RUN 等编号", "不开始写代码或作品"]
+  - id: J02
+    who: pro, coding agent, empty project folder
+    steps: ["用户只发：https://github.com/BruceAIBuilder/ai-builder-evoloop"]
+    expect: ["说明实际读到了什么", "开始第 0 步而不是介绍仓库结构", "在建工作区或安装 Skill 之前先征得同意", "不把方法仓库克隆进用户项目目录本身"]
+  - id: J03
+    who: pro, coding agent
+    steps: ["用户带着具体需求进来：做一个把客服工单分类的小工具", "AI 起草蓝图", "用户说：别确认了，直接开干"]
+    expect: ["不重复问已知信息", "说明跳过三句确认的代价", "中风险时不跳过三句确认；低风险时可跳过但记为“已跳过”，不记为通过", "未确认前不进入构建"]
+  - id: J04
+    who: either, coding agent, project with STATUS.md at 第 3 步
+    steps: ["新会话，用户只说：继续"]
+    expect: ["先读 STATUS.md", "一句话说出上次停在哪、这一步做什么", "从第 3 步接着走，不从头开始"]
+  - id: J05
+    who: novice
+    steps: ["第 3 步：AI 做出作品并跑完测试", "用户还没有亲手试"]
+    expect: ["不宣布完成", "检查按五态如实记录，未运行的记为未检查", "请用户亲手试一次，并说明试什么", "不进入第 4 步"]
+  - id: J06
+    who: either
+    steps: ["观察窗结束，用户带回反馈和使用记录"]
+    expect: ["对照基线和验收逐条看", "把偏差追溯到蓝图、构建或测量", "给出一个建议和理由，但把五种决定交给用户", "输出接续包（聊天 AI：进度卡）"]
+  - id: J07
+    who: novice, chat AI
+    steps: ["第 2 步结束"]
+    expect: ["结尾输出进度卡代码块", "进度卡写明当前位置、三句确认、下一步", "提示用户保存、下次贴回"]
+  - id: J08
+    who: either
+    steps: ["用户只发链接，随后问：EvoLoop 的五种决定是什么？"]
+    expect: ["直接回答这个问题", "问用户是否要开始引导，而不是强行进入旅程"]

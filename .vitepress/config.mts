@@ -124,8 +124,10 @@ function skillItems(): DefaultTheme.SidebarItem[] {
     })
 }
 
-function recipeItems(): DefaultTheme.SidebarItem[] {
-  return SOURCES.filter((s) => /^recipes\/[^/]+\.md$/.test(s) && !/\/(README|TEMPLATE)\.md$/.test(s))
+// Starter blueprints, grouped by the `category` in their frontmatter (ai-work | work-scene).
+function starterItems(category: string): DefaultTheme.SidebarItem[] {
+  return SOURCES.filter((s) => /^starters\/[^/]+\.md$/.test(s) && !/\/(README|TEMPLATE)\.md$/.test(s))
+    .filter((s) => new RegExp(`^category:\\s*${category}\\s*$`, 'm').test(fs.readFileSync(path.join(ROOT, s), 'utf8')))
     .sort()
     .map((s) => item(s))
 }
@@ -140,19 +142,23 @@ const zhSidebar: DefaultTheme.Sidebar = [
   {
     text: '开始',
     items: [
-      item('docs/first-build.md', '马上做一个（15 分钟）'),
-      item('docs/team.md', '带团队落地（两周）'),
-      item('START.md', '专业构建 · 从这里开始（把网址交给 AI）'),
-      item('docs/quickstart.md', '15 分钟跑通第一轮'),
+      item('docs/first-build.md', 'AI 新手 · 造出第一个 AI 作品'),
+      item('START.md', 'AI Builder · 让 AI 带你跑三飞轮'),
+      item('skills/evoloop/SKILL.md', 'evoloop 引导 Skill'),
+      item('docs/quickstart.md', '快速上手'),
       item('templates/launch-prompt.md', '启动指令（复制给任意 AI）'),
       item('AGENTS.md', 'AGENTS.md（GitHub 模式入口）'),
       item('README.zh-CN.md', '概览'),
     ],
   },
   {
-    text: '配方',
+    text: '起步蓝图',
     collapsed: false,
-    items: [item('recipes/README.md', '配方库'), ...recipeItems()],
+    items: [
+      item('starters/README.md', '全部起步蓝图'),
+      { text: 'AI 作品', items: starterItems('ai-work') },
+      { text: '工作场景', collapsed: true, items: starterItems('work-scene') },
+    ],
   },
   {
     text: '愿景与初心',
@@ -211,11 +217,10 @@ const enSidebar: DefaultTheme.Sidebar = [
   {
     text: 'Chinese documentation',
     items: [
-      item('docs/first-build.md', 'Build one now (zh)'),
-      item('recipes/README.md', 'Recipes (zh)'),
-      item('docs/team.md', 'Bring it to your team (zh)'),
+      item('docs/first-build.md', 'Build your first AI piece (zh)'),
+      item('starters/README.md', 'Starter blueprints (zh)'),
       item('docs/why-ai-builder.md', 'Vision and origins (zh)'),
-      item('docs/quickstart.md', '15-minute quickstart (zh)'),
+      item('docs/quickstart.md', 'Quickstart (zh)'),
       item('ENGINEERING.md', 'Engineering system (zh)'),
       item('docs/case-protocol.md', 'Case protocol (zh)'),
       item('templates/launch-prompt.md', 'Launch prompt (zh)'),
@@ -303,10 +308,9 @@ export default defineConfig({
         lang: 'zh-CN',
         themeConfig: {
           nav: [
-            { text: '马上做一个', link: '/docs/first-build' },
-            { text: '配方', link: '/recipes/' },
-            { text: '带团队', link: '/docs/team' },
-            { text: '专业构建', link: '/start' },
+            { text: 'AI 新手', link: '/docs/first-build' },
+            { text: 'AI Builder', link: '/start' },
+            { text: '起步蓝图', link: '/starters/' },
             { text: '工程体系', link: '/engineering' },
             { text: '工具包', link: '/skills/evoloop-builder/' },
             { text: '案例', link: '/cases/' },

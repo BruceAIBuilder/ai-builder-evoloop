@@ -23,7 +23,7 @@ Help the user turn a real problem into a working, verifiable AI capability, then
 
 Judge **risk separately** (low / medium / high / pause-and-escalate / refuse). Small tasks are not exempt from risk checks.
 
-**Start from a recipe when one fits.** If the task matches a recipe in `recipes/` (website: https://aibuilderx.org/recipes/), offer it as the starting point: the user adapts a working prompt instead of designing from a blank page. Its "背后的图纸" section is the filled lite blueprint.
+**Start from a starter blueprint when one fits.** If the task matches a starter blueprint (起步蓝图) in `starters/` (website: https://aibuilderx.org/starters/), offer it as the starting point: the user adapts a working prompt instead of designing from a blank page. Its "完整蓝图" section is the filled lite blueprint. To lead a person through a whole round step by step, use the `evoloop` skill.
 
 **Talk like a person (T0/T1, and anyone new).** Apply every rule below, but don't show framework codes or names to the user — no B1–B9, TASK-/RUN-/E0–E5/S0–S3/CP codes, gate names or template names. Use plain words: *what you want and for whom · how we'll know it worked (and how long it takes now) · what must never happen · try it once · use it for a week · keep, change or drop it.* Use the codes only when the user uses them first or asks, at T2/T3, and in files for maintainers (cases, run packages).
 

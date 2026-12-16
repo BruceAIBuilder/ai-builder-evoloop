@@ -99,6 +99,30 @@ with tempfile.TemporaryDirectory() as tmp:
     run(str(lite), "--scale", "T1")
     check("T1 gets the lite blueprint and no run package",
           "轻量蓝图" in (lite / "01-blueprint/BLUEPRINT.md").read_text(encoding="utf-8") and not (lite / "02-build/RUN-PACKAGE.md").exists())
+    check("no agent kit without --agent-kit", not (proj / ".claude/skills").exists())
+    kit = Path(tmp) / "kit"
+    r = run(str(kit), "--scale", "T1", "--agent-kit")
+    check("new_project --agent-kit exits 0", r.returncode == 0, r.stderr)
+    for rel in [".claude/skills/evoloop/SKILL.md", ".agents/skills/evoloop/SKILL.md",
+                ".claude/skills/evoloop-builder/SKILL.md", ".agents/skills/evoloop-builder/references/invariants.md",
+                ".agents/skills/evoloop/assets/continuation-package.md", ".gemini/commands/evoloop.toml"]:
+        check(f"--agent-kit installs {rel}", (kit / rel).exists())
+    check("installed skill is an exact copy",
+          (kit / ".claude/skills/evoloop/SKILL.md").read_bytes() == (ROOT / "skills/evoloop/SKILL.md").read_bytes())
+    toml_text = (kit / ".gemini/commands/evoloop.toml").read_text(encoding="utf-8")
+    check("gemini command points at the evoloop skill and STATUS.md", "evoloop/SKILL.md" in toml_text and "STATUS.md" in toml_text)
+    try:
+        import tomllib
+        tomllib.loads(toml_text)
+        check("gemini command is valid TOML", True)
+    except ModuleNotFoundError:  # Python < 3.11
+        pass
+    except Exception as exc:  # noqa: BLE001
+        check("gemini command is valid TOML", False, str(exc))
+    (kit / ".claude/skills/evoloop/SKILL.md").write_text("mine", encoding="utf-8")
+    run(str(kit), "--agent-kit")
+    check("--agent-kit never overwrites an installed skill",
+          (kit / ".claude/skills/evoloop/SKILL.md").read_text(encoding="utf-8") == "mine")
     r = run(str(ROOT / "inside"))
     check("refuses a folder inside the method repository", r.returncode == 2 and not (ROOT / "inside").exists())
 

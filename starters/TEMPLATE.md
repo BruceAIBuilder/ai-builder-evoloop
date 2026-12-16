@@ -1,18 +1,19 @@
 ---
-title: <配方名称：输入 → 输出>
+title: <起步蓝图名称：输入 → 输出>
 roles: [<适合的岗位，如 通用、运营、销售>]
 minutes_to_first_use: 10
-risk: 低            # 只收 低 / 中；高风险任务不做成配方
+category: ai-work   # ai-work（能运行、能分享的 AI 作品）| work-scene（工作场景）
+risk: 低            # 只收 低 / 中；高风险任务不做成起步蓝图
 status: candidate   # candidate | verified（verified 需要至少 3 条他人的使用记录）
 tested_on: []       # 实测记录：- {tool: <AI 工具>, date: YYYY-MM-DD, result: pass|fail|not_checked|tool_error|not_applicable, note: <一句话>}
 reuse_records: []   # 他人使用记录：- {by: <公开昵称或匿名编号>, date: YYYY-MM-DD, result: <留着用 / 改了 / 不用了>, link: <讨论或案例链接>}
 ---
 
-# <配方名称>
+# <起步蓝图名称>
 
 > 一句话：它把什么变成什么。
 
-**状态：候选配方。** 写好了，但还没有使用记录。用过之后请[告诉我们效果](README.md#用过之后)。
+**状态：候选。** 写好了，但还没有使用记录。用过之后请[告诉我们效果](README.md#用过之后)。
 
 ## 它帮你做什么
 
@@ -50,11 +51,11 @@ reuse_records: []   # 他人使用记录：- {by: <公开昵称或匿名编号>,
 
 1. 用了几次？每次比原来省了多少分钟（大概）？
 2. 有没有漏掉、写错或编造的地方？（抽查一次）
-3. 一个与本配方有关的质量问题。
+3. 一个与本起步蓝图有关的质量问题。
 
 根据结果做决定：**留着用 / 改一改指令 / 不用了**。不用了也是好结论。
 
-## 背后的图纸（给 AI 和进阶者）
+## 完整蓝图（给 AI 和进阶者）
 
 - 规模与风险：TASK-T1 / 低；运行级别：RUN-L1（只整理、不执行）。
 - B1 意图：

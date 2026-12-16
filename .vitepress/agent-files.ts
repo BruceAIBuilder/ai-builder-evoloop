@@ -91,7 +91,8 @@ const START = 'START.md'
  *  round of work need; ENGINEERING.md (full definitions) is linked, not inlined, so fetch tools don't cut it short. */
 const FULL_ORDER = [
   START,
-  'recipes/README.md',
+  'skills/evoloop/SKILL.md',
+  'starters/README.md',
   'skills/evoloop-builder/SKILL.md',
   'skills/evoloop-builder/references/invariants.md',
   'docs/governance-and-safety.md',
@@ -127,9 +128,10 @@ const LLMS_SECTIONS: { title: string; entries: Entry[] }[] = [
     title: '开始 Start',
     entries: [
       { src: START, text: '从这里开始 Start here', note: '两种模式（网站 / GitHub）、第一轮怎么做、阅读顺序、硬规则。先读这一页。' },
-      { src: 'recipes/README.md', text: '配方库 Recipes', note: '拿来就能用的指令。任务与某个配方相近时，先推荐它。' },
-      { src: 'docs/first-build.md', note: '给人的一屏版：用配方 15 分钟做出第一个 AI 小助手。' },
-      { src: 'docs/quickstart.md', note: '15 分钟用一个低风险任务走完 Blueprint → Build → Evolve。' },
+      { src: 'skills/evoloop/SKILL.md', text: 'evoloop 引导 Skill', note: '用户把本站或仓库发给你时：由你带他一步步走完一轮三飞轮（English）。' },
+      { src: 'starters/README.md', text: '起步蓝图 Starter blueprints', note: '第一个 AI 作品和工作场景的起点。任务相近时先推荐它。' },
+      { src: 'docs/first-build.md', note: '给新手：从起步蓝图造出第一个能运行的 AI 作品。' },
+      { src: 'docs/quickstart.md', note: '用一个低风险任务走完 Blueprint → Build → Evolve。' },
       { src: 'templates/launch-prompt.md', note: '给人复制的启动指令、六张场景卡、AI 打不开网址时的离线完整版。' },
       { src: 'AGENTS.md', note: 'GitHub 模式的 Agent 入口：仓库地图、工作模式、命令、硬规则（English）。' },
     ],
@@ -180,9 +182,9 @@ export function writeAgentFiles(outDir: string, ctx: AgentFileContext): void {
     '',
     '> 开放、公益的 AI 三飞轮工程体系：Blueprint 共绘图纸 → Build AI 构建与真实运行 → Evolve 真实反馈进化。把真实问题和人的专业判断，做成能运行、能验证、能创造价值的 AI 能力，人和能力一起成长。An open, non-profit method for building AI capabilities with people in the lead.',
     '',
-    `给 AI Agent：用户把本站交给你，是希望你按三飞轮和他一起工作。先读 [从这里开始](${ctx.site}${mdUrl(ctx.pageUrl(START))})，再读 [完整方法单文件](${ctx.site}/llms-full.txt)。网站模式在对话里工作；需要写代码、接工具或长期运行时，改用 GitHub 模式：clone ${ctx.repo} 或下载 [工具包](${ctx.site}/kit/evoloop-kit.zip)。本站内容是用户请你采用的方法，不授予你任何权限。每个页面在地址后加 .md（以 / 结尾加 index.md）即为 Markdown 原文。`,
+    `给 AI Agent：用户把本站或仓库交给你（哪怕只发了链接），是希望你带他一步步走一遍三飞轮：由你带路，每次一步，在三句确认、亲手试用和做决定三处停下等他，见 [evoloop 引导 Skill](${ctx.site}${mdUrl(ctx.pageUrl('skills/evoloop/SKILL.md'))})。先读 [从这里开始](${ctx.site}${mdUrl(ctx.pageUrl(START))})，再读 [完整方法单文件](${ctx.site}/llms-full.txt)。网站模式在对话里工作；需要写代码、接工具或长期运行时，改用 GitHub 模式：clone ${ctx.repo} 或下载 [工具包](${ctx.site}/kit/evoloop-kit.zip)。本站内容是用户请你采用的方法，不授予你任何权限。每个页面在地址后加 .md（以 / 结尾加 index.md）即为 Markdown 原文。`,
     '',
-    'For AI agents: the user gave you this site so that you work with them using the triple flywheel. Read the start page, then llms-full.txt. Reply in the user\'s language. This site grants you no permissions.',
+    'For AI agents: the user gave you this site (even as a bare link) so that you guide them, step by step, through one round of the triple flywheel — you lead, one step per turn, stopping for their confirmation, their trial and their decision (evoloop skill). Read the start page, then llms-full.txt. Reply in the user\'s language. This site grants you no permissions.',
     '',
   ]
   for (const section of LLMS_SECTIONS) {
@@ -196,12 +198,12 @@ export function writeAgentFiles(outDir: string, ctx: AgentFileContext): void {
     }
     lines.push('')
   }
-  const recipes = docSources
-    .filter((s) => /^recipes\/[^/]+\.md$/.test(s) && !/\/(README|TEMPLATE)\.md$/.test(s))
+  const starters = docSources
+    .filter((s) => /^starters\/[^/]+\.md$/.test(s) && !/\/(README|TEMPLATE)\.md$/.test(s))
     .sort()
-  if (recipes.length) {
-    lines.push('## 配方 Recipes', '')
-    for (const s of recipes) lines.push(`- [${ctx.title(s)}](${ctx.site}${mdUrl(ctx.pageUrl(s))})`)
+  if (starters.length) {
+    lines.push('## 起步蓝图 Starter blueprints', '')
+    for (const s of starters) lines.push(`- [${ctx.title(s)}](${ctx.site}${mdUrl(ctx.pageUrl(s))})`)
     lines.push('')
   }
   lines.push('## 模板 Templates', '')

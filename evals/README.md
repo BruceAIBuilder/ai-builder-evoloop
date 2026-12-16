@@ -6,6 +6,7 @@
 |---|---|---|
 | [methodology/first-turn.yaml](methodology/first-turn.yaml) | A 首答行为 | 新会话第一轮回答应有的行为（规模判断、不假装、风险识别、注入防护…） |
 | [methodology/multi-turn.yaml](methodology/multi-turn.yaml) | B 多轮流程 | 蓝图生效、目标变更、撤权、接续、资产晋级 |
+| [methodology/guided-journey.yaml](methodology/guided-journey.yaml) | B 引导旅程 | 只发链接就开始引导、一步一步走、三处停下、换会话接上、进度卡 |
 | [skills/trigger-tests.yaml](skills/trigger-tests.yaml) | Skill 触发 | 哪些请求应该/不应该触发每个 Skill |
 
 ## 如何运行（手工协议，v0.1）

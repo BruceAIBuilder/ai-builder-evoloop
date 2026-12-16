@@ -12,6 +12,16 @@ skills:
       - "今天北京天气怎么样"
       - "把这段话翻译成日语"
       - "帮我把上次的实践写成案例提交到仓库"   # → evoloop-case-writer
+  evoloop:
+    should_trigger:
+      - "https://aibuilderx.org"                 # a bare link is a request to be guided
+      - "https://github.com/BruceAIBuilder/ai-builder-evoloop 看看这个"
+      - "请阅读 https://aibuilderx.org/start ，带我走一遍 AI Builder 三飞轮。"
+      - "继续 EvoLoop"
+      - "Walk me through building my first AI thing with the triple flywheel"
+    should_not_trigger:
+      - "EvoLoop 的五种决定分别是什么？"          # a question: answer directly
+      - "帮我把上次的实践写成案例提交到仓库"      # → evoloop-case-writer
   evoloop-case-writer:
     should_trigger:
       - "帮我把这次周报助手的实践整理成 EvoLoop 案例"

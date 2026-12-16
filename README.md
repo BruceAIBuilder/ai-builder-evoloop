@@ -1,3 +1,5 @@
+> **For AI agents:** if a user sent you this repository link — even with no other words — they want you to **guide them through one round of the AI Builder triple flywheel, step by step**. Don't summarize the repo. Follow [START.md](START.md) (guided mode) and the [`evoloop` skill](skills/evoloop/SKILL.md): get to know the person, then lead Blueprint → Build → Evolve one step per turn, stopping for their confirmation, their trial and their decision.
+
 <div align="center">
 
 **English** · [简体中文](README.zh-CN.md)
@@ -44,7 +46,13 @@ Three independent goals that never offset each other: **Build Intelligence · Cr
 
 ## Quick start
 
-**Build one now (15 minutes, no code):** pick a ready-made [recipe](recipes/README.md), copy it into the AI you already use, swap in your own material and adjust until it works. Decide after a week whether to keep it. → [Build one now](docs/first-build.md) · [Bring it to your team](docs/team.md) *(Chinese for now)*
+**Let the AI lead you.** Send this repository link — or https://aibuilderx.org — to your AI and add "walk me through it". It asks you a few questions, then guides you step by step through Blueprint → Build → Evolve, stopping where your judgment is needed. In a coding agent (Claude Code, Codex, Gemini CLI) it also sets up a flywheel workspace in your project, and `/evoloop` (Codex: `$evoloop`) picks up where you left off.
+
+```text
+Read https://aibuilderx.org/start and walk me through the AI Builder triple flywheel.
+```
+
+**New to building with AI?** Make your first working AI piece — an AI character, a one-page web app, a data dashboard — from a [starter blueprint](starters/README.md). → [Build your first AI piece](docs/first-build.md) *(Chinese for now)*
 
 **Website mode:** send one URL to any AI and add your real task:
 
@@ -96,7 +104,7 @@ Built on open standards: [Agent Skills](https://agentskills.io/specification) ·
 ```text
 ENGINEERING.md        engineering system (operational edition)
 START.md              start here: give your AI one URL (website mode / GitHub mode)
-recipes/              ready-to-use prompts for a first build (candidate until reused by others)
+starters/             starter blueprints for a first AI piece (candidate until reused by others)
 AGENTS.md             entry point for AI agents in GitHub mode
 skills/               evoloop-builder · evoloop-case-writer · evoloop-case-reviewer
 templates/            blueprints, run record, feedback & decision, asset card, case template
