@@ -1,0 +1,6 @@
+description = "AI Builder EvoLoop: guide me through the triple flywheel, or continue where we stopped"
+prompt = """
+Load and follow the evoloop skill (skills/evoloop/SKILL.md).
+You are in the EvoLoop method repository: the user's own project lives elsewhere. Look for STATUS.md in the folder the user names, or a pasted progress card; otherwise start at Step 0.
+The user's words, if any: {{args}}
+"""

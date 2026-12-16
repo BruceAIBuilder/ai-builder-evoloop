@@ -86,24 +86,25 @@ def secret_scan_test() -> bool:
         return hit
 
 
-RECIPE_BASE = validate.ROOT / "recipes" / "meeting-notes-to-todos.md"
+STARTER_BASE = validate.ROOT / "starters" / "meeting-notes-to-todos.md"
 
-RECIPE_CASES = [
-    ("recipe 'verified' without reuse records", ("status: candidate", "status: verified"), "requires at least 3 reuse_records"),
-    ("high-risk recipe", ("risk: 低", "risk: 高"), "high-risk tasks are not recipes"),
-    ("recipe without the copy-paste section", ("## 复制这段给你的 AI", "## 指令"), "missing section '## 复制这段给你的 AI'"),
-    ("recipe test record without a five-state result", ("tested_on: []", "tested_on:\n  - {tool: some-ai, date: 2026-12-15, result: great}"), "tested_on[0] needs"),
+STARTER_CASES = [
+    ("starter 'verified' without reuse records", ("status: candidate", "status: verified"), "requires at least 3 reuse_records"),
+    ("high-risk starter", ("risk: 低", "risk: 高"), "high-risk tasks are not starters"),
+    ("starter without the copy-paste section", ("## 复制这段给你的 AI", "## 指令"), "missing section '## 复制这段给你的 AI'"),
+    ("starter test record without a five-state result", ("tested_on: []", "tested_on:\n  - {tool: some-ai, date: 2026-12-15, result: great}"), "tested_on[0] needs"),
+    ("starter with an unknown category", ("category: work-scene", "category: misc"), "category must be one of"),
 ]
 
 
-def run_recipe(name, change, expect) -> bool:
+def run_starter(name, change, expect) -> bool:
     with tempfile.TemporaryDirectory() as tmp:
-        f = Path(tmp) / RECIPE_BASE.name
-        text = RECIPE_BASE.read_text(encoding="utf-8")
+        f = Path(tmp) / STARTER_BASE.name
+        text = STARTER_BASE.read_text(encoding="utf-8")
         assert change[0] in text, f"mutation anchor not found: {change[0]!r}"
         f.write_text(text.replace(change[0], change[1], 1), encoding="utf-8")
         r = validate.Report()
-        validate.validate_recipe_file(f, r)
+        validate.validate_starter_file(f, r)
         hit = any(expect in e for e in r.errors)
         print(f"{'PASS' if hit else 'FAIL'}  rejects: {name}")
         if not hit:
@@ -120,11 +121,11 @@ def main() -> int:
         print("Base case is not valid; fix it first:", *r.errors, sep="\n  ")
         return 1
     r = validate.Report()
-    validate.validate_recipe_file(RECIPE_BASE, r)
+    validate.validate_starter_file(STARTER_BASE, r)
     if r.errors:
-        print("Base recipe is not valid; fix it first:", *r.errors, sep="\n  ")
+        print("Base starter is not valid; fix it first:", *r.errors, sep="\n  ")
         return 1
-    results = [run_one(*c) for c in CASES] + [secret_scan_test()] + [run_recipe(*c) for c in RECIPE_CASES]
+    results = [run_one(*c) for c in CASES] + [secret_scan_test()] + [run_starter(*c) for c in STARTER_CASES]
     ok = sum(results)
     print(f"\n{ok}/{len(results)} negative tests passed")
     return 0 if ok == len(results) else 1

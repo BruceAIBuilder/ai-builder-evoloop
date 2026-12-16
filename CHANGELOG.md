@@ -3,6 +3,24 @@
 ## Unreleased
 
 ### Added
+- **Guided journey — a bare link starts it** (owner decisions of 2026-12-16, recorded in `proposals/2026-first-success.md`):
+  - `skills/evoloop`: the AI leads one round step by step (0 know the person → 1 real problem → 2 blueprint → 3 build → 4 real use → 5 evolve → 6 keep and next round), one step per turn, stopping for the three-sentence confirmation, the person's own trial and their decision. `STATUS.md` (coding agents) or a progress card (chat AIs) is the bookmark.
+  - `START.md`, both READMEs, `AGENTS.md`, the home pages and `llms.txt`: a link to the site or the repository, even with no other words, means "guide me".
+  - `scripts/new_project.py --agent-kit`: installs `evoloop` and `evoloop-builder` into the project's `.claude/skills/` and `.agents/skills/` and writes `.gemini/commands/evoloop.toml`, so `/evoloop` (Codex: `$evoloop`) resumes; never overwrites. Tests added.
+  - `templates/continuation-package.md`: a chat progress card; `templates/project/STATUS.md`: current step and open question.
+  - `evals/methodology/guided-journey.yaml` (J01–J08) and trigger tests for `evoloop`.
+  - Starter blueprints for a first AI piece (`ai-character`, `web-mini-app`, `doc-qa-bot`, `first-skill`) and runnable work scenes (`work-cockpit`, `data-dashboard`, `ppt-builder`). All `candidate`, examples synthetic.
+  - Home page: two large entry cards (AI novice → AI Builder) joined by an animated "level up" arrow (`HeroPaths.vue`; respects reduced motion).
+
+### Changed
+- `recipes/` renamed `starters/` (起步蓝图) with `category: ai-work | work-scene`; validator checks the category; `/recipes/*` redirects to `/starters/*` (`site/public/_redirects`).
+- `docs/first-build.md` rewritten for AI novices; `docs/quickstart.md` and `docs/usability-test.md` drop the 15-minute promise; the usability test now covers both entries.
+- ROADMAP 90-day plan updated.
+
+### Removed
+- `docs/team.md` and every team entry; `/docs/team` redirects to the novice page.
+
+### Earlier in this release
 - First success before everything else (proposal `proposals/2026-first-success.md`, approved by the owner on 2026-12-15 except the localized tool chain):
   - `recipes/`: five ready-to-use recipes (meeting notes → to-dos, notes → weekly report, points → customer email draft, public sources → brief, notes → study cards), a template and an index. All `candidate`; examples are synthetic. `scripts/validate.py` checks recipes and refuses `verified` without ≥3 reuse records and a passing test, and refuses high-risk recipes; 4 new negative tests.
   - `docs/first-build.md` (build one now, one screen) and `docs/team.md` (bring it to your team in two weeks).

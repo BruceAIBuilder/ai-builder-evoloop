@@ -2,6 +2,10 @@
 
 This project is built with the **AI Builder EvoLoop** triple flywheel: **Blueprint → Build → Evolve** ([method](https://aibuilderx.org/start)). Reply in the user's language.
 
+## Guided journey
+
+If the user says 继续 / continue, runs `/evoloop` (Codex: `$evoloop`), or opens this folder without a task: load the `evoloop` skill (`.claude/skills/evoloop/` or `.agents/skills/evoloop/`; online https://aibuilderx.org/skills/evoloop/index.md), read `STATUS.md` and continue from its **当前步骤**. One step per turn; stop for the three-sentence confirmation, the user's own trial and the user's decision.
+
 ## Read first
 
 1. `STATUS.md` — where the project stands, what the last decision was, what comes next.

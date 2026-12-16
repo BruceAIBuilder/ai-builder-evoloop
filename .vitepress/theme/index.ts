@@ -3,6 +3,7 @@ import { useData, useRoute } from 'vitepress'
 import { nextTick, onMounted, watch } from 'vue'
 import './custom.css'
 import TriFlywheel from './components/TriFlywheel.vue'
+import HeroPaths from './components/HeroPaths.vue'
 
 let counter = 0
 
@@ -28,6 +29,7 @@ export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
     app.component('TriFlywheel', TriFlywheel)
+    app.component('HeroPaths', HeroPaths)
   },
   setup() {
     const route = useRoute()

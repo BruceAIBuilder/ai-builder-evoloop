@@ -1,3 +1,5 @@
+> **给 AI Agent**：用户把这个仓库链接发给你，哪怕没有别的话，也表示他想让你**带他一步步走一遍 AI Builder 三飞轮**。不要只总结仓库。按 [START.md](START.md) 的引导模式和 [`evoloop` Skill](skills/evoloop/SKILL.md) 走：先认识用户，再一步一步带他走 Blueprint → Build → Evolve，在三句确认、亲手试用和做决定这三处停下等他。
+
 <div align="center">
 
 [English](README.md) · **简体中文**
@@ -14,7 +16,7 @@
 ![skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-blue)
 ![license](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-green)
 
-🌐 [aibuilderx.org](https://aibuilderx.org) · [从这里开始](START.md) · [愿景与初心](docs/why-ai-builder.md) · [15 分钟上手](docs/quickstart.md) · [工程体系](ENGINEERING.md) · [提交案例](docs/case-protocol.md) · [社区讨论](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions)
+🌐 [aibuilderx.org](https://aibuilderx.org) · [从这里开始](START.md) · [愿景与初心](docs/why-ai-builder.md) · [快速上手](docs/quickstart.md) · [工程体系](ENGINEERING.md) · [提交案例](docs/case-protocol.md) · [社区讨论](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions)
 
 </div>
 
@@ -44,7 +46,13 @@ flowchart LR
 
 ## 快速开始
 
-**马上做一个（15 分钟，不写代码）：** 挑一个现成[配方](recipes/README.md)，复制给你常用的 AI，换成你的材料，改到能用；用一周再决定留不留。→ [马上做一个](docs/first-build.md) · [带团队落地](docs/team.md)
+**让 AI 带你走。** 把这个仓库链接或 https://aibuilderx.org 发给你的 AI，加一句“带我走一遍”。它会先问你几个问题，再一步步带你走完 Blueprint → Build → Evolve，只在需要你判断的地方停下来。在 Coding Agent（Claude Code、Codex、Gemini CLI）里，它还会在你的项目里建好三飞轮工作区；下次输入 `/evoloop`（Codex 用 `$evoloop`）就能接着走。
+
+```text
+请阅读 https://aibuilderx.org/start ，带我走一遍 AI Builder 三飞轮。
+```
+
+**第一次用 AI 做东西？** 从一个[起步蓝图](starters/README.md)开始，造出你的第一个能运行的 AI 作品：AI 角色、网页小应用、数据看板…… → [造出你的第一个 AI 作品](docs/first-build.md)
 
 **网站模式：** 把一个网址发给任何 AI，在末尾写上真实任务：
 
@@ -67,7 +75,7 @@ Agent 会读取 [`AGENTS.md`](AGENTS.md)，并从 [`skills/`](skills/) 加载 Sk
 
 **AI 打不开网址：** 粘贴[启动指令](templates/launch-prompt.md)里的离线完整版。两种模式怎么选，见[从这里开始](START.md)。
 
-**第一次使用？** → [15 分钟跑通第一轮](docs/quickstart.md)
+**第一次使用？** → [快速上手](docs/quickstart.md)
 
 ## 提交案例
 
@@ -96,7 +104,7 @@ EvoLoop 把 **Anthropic**（Agent 设计、工具、上下文、评测、FDE 交
 ```text
 ENGINEERING.md        工程体系（操作版）
 START.md              从这里开始：把网址交给 AI（网站模式 / GitHub 模式）
-recipes/              配方库：拿来就能用的 AI 小助手（被他人复用前均为候选）
+starters/             起步蓝图：造出第一个 AI 作品的起点（被他人复用前均为候选）
 AGENTS.md             GitHub 模式下 AI Agent 的统一入口
 skills/               evoloop-builder · evoloop-case-writer · evoloop-case-reviewer
 templates/            蓝图、运行记录、反馈与决定、资产卡、案例模板
@@ -104,7 +112,7 @@ schemas/              case.schema.json
 cases/                案例库
 evals/                方法论评测：AI 是否真的按 EvoLoop 工作？
 scripts/              validate.py · new_case.py · new_project.py · triage.py · 测试
-docs/                 马上做一个 · 带团队落地 · 可用性测试 · 快速上手 · 项目运营手册 · 术语表 · 案例协议 · 厂商实践 · 治理与安全 · 仓库运营手册
+docs/                 造出第一个 AI 作品 · 可用性测试 · 快速上手 · 项目运营手册 · 术语表 · 案例协议 · 厂商实践 · 治理与安全 · 仓库运营手册
 site/ .vitepress/     网站 aibuilderx.org，由上面的 Markdown 直接生成；构建时另出 llms.txt、llms-full.txt、页面 .md 和工具包
 proposals/            框架改进提案
 ```

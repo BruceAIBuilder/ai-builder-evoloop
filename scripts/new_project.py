@@ -5,7 +5,11 @@ Creates 01-blueprint/ 02-build/ 03-evolve/ plus AGENTS.md, CLAUDE.md, GEMINI.md,
 copying the templates from this repository. Existing files are never overwritten.
 
 Usage:
-  python scripts/new_project.py <project-folder> [--name "My project"] [--scale T1|T2|T3]
+  python scripts/new_project.py <project-folder> [--name "My project"] [--scale T1|T2|T3] [--agent-kit]
+
+--agent-kit also installs the `evoloop` (guided journey) and `evoloop-builder` skills into the project's
+.claude/skills/ and .agents/skills/, and writes .gemini/commands/evoloop.toml, so `/evoloop`
+(Codex: `$evoloop`) continues the journey in a new session.
 
 T1 gets a lite blueprint and a run record; T2/T3 get a full blueprint, a value hypothesis,
 a run package, build questions and a receipts folder.
@@ -56,11 +60,26 @@ EXTRA = {  # files written directly
 }
 
 
+AGENT_KIT_SKILLS = ["evoloop", "evoloop-builder"]
+SKILL_DIRS = [".claude/skills", ".agents/skills"]
+GEMINI_COMMAND = "\n".join([
+    'description = "AI Builder EvoLoop: guide me through the triple flywheel, or continue where we stopped"',
+    'prompt = """',
+    "Load and follow the evoloop skill (.agents/skills/evoloop/SKILL.md).",
+    "Read STATUS.md first and continue from its current step; if there is no STATUS.md, start at Step 0.",
+    "The user's words, if any: {{args}}",
+    '"""',
+    "",
+])
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description="Scaffold the EvoLoop triple-flywheel layout in a project folder.")
     ap.add_argument("folder")
     ap.add_argument("--name", help="project name (default: folder name)")
     ap.add_argument("--scale", choices=["T1", "T2", "T3"], default="T2")
+    ap.add_argument("--agent-kit", action="store_true",
+                    help="also install the evoloop skills and the /evoloop command into the project")
     a = ap.parse_args(argv)
 
     dest = Path(a.folder).expanduser().resolve()
@@ -99,14 +118,24 @@ def main(argv: list[str]) -> int:
         write(rel, relink(rel, text.replace("<project>", name).replace("<scale>", a.scale)))
     for rel, text in EXTRA.items():
         write(rel, text)
+    if a.agent_kit:
+        for skill in AGENT_KIT_SKILLS:
+            src = ROOT / "skills" / skill
+            for f in sorted(p for p in src.rglob("*") if p.is_file()):
+                for base in SKILL_DIRS:
+                    write(f"{base}/{skill}/{f.relative_to(src).as_posix()}", f.read_text(encoding="utf-8"))
+        write(".gemini/commands/evoloop.toml", GEMINI_COMMAND)
 
     print(f"{dest}: created {len(created)} file(s), skipped {len(skipped)} existing.")
     for rel in sorted(created):
         print(f"  + {rel}")
     for rel in sorted(skipped):
         print(f"  = {rel} (exists, left unchanged)")
-    print("Next: fill 01-blueprint/BLUEPRINT.md and the three-sentence confirmation, then start your agent in this folder: "
-          "\"Read AGENTS.md and STATUS.md, then help me with the blueprint.\"")
+    if a.agent_kit:
+        print("Next: in this folder, run /evoloop (Codex: $evoloop) or say \"继续 EvoLoop\"; the agent reads STATUS.md and guides you.")
+    else:
+        print("Next: fill 01-blueprint/BLUEPRINT.md and the three-sentence confirmation, then start your agent in this folder: "
+              "\"Read AGENTS.md and STATUS.md, then help me with the blueprint.\"")
     return 0
 
 

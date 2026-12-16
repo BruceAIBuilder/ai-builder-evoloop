@@ -6,79 +6,28 @@ titleTemplate: Build Intelligence. Create Value. Evolve Yourself.
 hero:
   name: AI Builder X
   text: Build Intelligence. Create Value. Evolve Yourself.
-  tagline: AI gives everyone the chance to become a creator. Turn your real business problems, with your own hands, into AI capabilities that run, can be verified and create value, and grow together with them.
+  tagline: Let AI lead you in building AI — from an idea to a piece that runs, is verified, and keeps evolving.
   image:
     light: /logo.png
     dark: /logo-dark.png
     alt: AI Builder X logo
-  actions:
-    - theme: brand
-      text: Build one now
-      link: /docs/first-build
-    - theme: alt
-      text: Bring it to your team
-      link: /docs/team
-    - theme: alt
-      text: Professional build
-      link: /start
 ---
 
 <div class="home-sections">
 
+<HeroPaths lang="en" />
+
 <div class="agent-start">
 
-## One URL starts the triple flywheel
+### For AI agents
 
-Copy this, send it to any AI, and add your real task at the end:
+If a user sends you this site or the [GitHub repository](https://github.com/BruceAIBuilder/ai-builder-evoloop) — even as a bare link — they want you to **guide them, step by step, through one round of the AI Builder triple flywheel**. You lead, one step per turn, stopping for their three-sentence confirmation, their own trial and their decision. Start at [/start](/start); the guide is the [evoloop skill](/skills/evoloop/).
 
-```text
-Please read https://aibuilderx.org/start first and work with me using the AI Builder triple flywheel described there.
-My task: (describe your real problem or idea)
-```
-
-<p class="fine">For AI agents: start at <a href="/start">aibuilderx.org/start</a>; site index <a href="/llms.txt">llms.txt</a>, the whole method in one file <a href="/llms-full.txt">llms-full.txt</a>. Never send customer data, passwords, keys or confidential company material to an AI.</p>
+<p class="fine">Index: <a href="/llms.txt">llms.txt</a> · the whole method in one file: <a href="/llms-full.txt">llms-full.txt</a>. Don't send customer data, real name lists, passwords, keys or confidential material to an AI.</p>
 
 </div>
 
 <div class="motto">AI sets the ceiling of what is possible. People set the direction of value. Organizations set the speed of evolution.</div>
-
-## Where do you want to start?
-
-<div class="card-grid three">
-<div class="x-card">
-
-<p class="kicker">You · 15 minutes</p>
-
-### Build one now
-
-Pick a ready-made recipe, copy it into the AI you already use, swap in your own material, adjust until it works. Decide after a week whether to keep it. (Chinese for now.)
-
-[Start →](/docs/first-build) · [All recipes →](/recipes/)
-
-</div>
-<div class="x-card">
-
-<p class="kicker">Your team · two weeks</p>
-
-### Bring it to your team
-
-Two or three people use the same prompt on the same weekly task, review once a week, and decide from records rather than impressions. (Chinese for now.)
-
-[Start →](/docs/team)
-
-</div>
-<div class="x-card">
-
-<p class="kicker">Developers and agents</p>
-
-### Professional build
-
-Use a coding agent such as Claude Code, Codex or Gemini CLI to build, connect tools and run long-lived work in your own project.
-
-[Start →](/start)
-
-</div>
-</div>
 
 ## Everyone can become an AI Builder
 
