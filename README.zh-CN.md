@@ -46,7 +46,7 @@ flowchart LR
 
 ## 快速开始
 
-**让 AI 带你走。** 把这个仓库链接或 https://aibuilderx.org 发给你的 AI，加一句“带我走一遍”。它会先问你几个问题，再一步步带你走完 Blueprint → Build → Evolve，只在需要你判断的地方停下来。在 Coding Agent（Claude Code、Codex、Gemini CLI）里，它还会在你的项目里建好三飞轮工作区；下次输入 `/evoloop`（Codex 用 `$evoloop`）就能接着走。
+**让 AI 带你走。** 把这个仓库链接或 https://aibuilderx.org 发给你的 AI，加一句“带我走一遍”。它会先问你几个问题，再一步步带你走完 Blueprint → Build → Evolve，只在需要你判断的地方停下来。在 Coding Agent（Claude Code、Codex、Gemini CLI、Grok Build、Muse Code）里，它还会在你的项目里建好三飞轮工作区；下次输入 `/evoloop`（Codex 用 `$evoloop`）就能接着走。Hermes Agent、OpenClaw、WorkBuddy 等个人 Agent 也支持 → [支持的 Agent](docs/agents.md)。
 
 ```text
 请阅读 https://aibuilderx.org/start ，带我走一遍 AI Builder 三飞轮。

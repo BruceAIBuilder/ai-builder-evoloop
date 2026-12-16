@@ -26,7 +26,7 @@ Skills live in `skills/` (also exposed at `.agents/skills/` and `.claude/skills/
 - `schemas/` — `case.schema.json` (case contract), `feedback-export.schema.json` (privacy-first feedback export for Evolve) + `examples/`.
 - `cases/<YYYY>-<slug>/` — submitted practice cases (`case.yaml`, `BLUEPRINT.md`, `BUILD.md`, `EVOLVE.md`).
 - `evals/` — behavior tests for "does an AI actually follow EvoLoop", and skill trigger tests.
-- `scripts/validate.py` — validates cases, skills and template sync; CI runs it on every PR. `scripts/new_project.py` scaffolds the flywheel layout in a user's project (`--agent-kit` also installs the `evoloop` skills and the `/evoloop` command there); `scripts/triage.py` drafts an Evolve triage from a feedback export.
+- `scripts/validate.py` — validates cases, skills and template sync; CI runs it on every PR. `scripts/new_project.py` scaffolds the flywheel layout in a user's project (`--agent-kit` also installs the `evoloop` skills and the `/evoloop` command there); `scripts/install_skills.py --agent <name>` installs the two guide skills user-wide for agents that keep skills in the home folder (Hermes, OpenClaw, WorkBuddy; see `docs/agents.md`); `scripts/triage.py` drafts an Evolve triage from a feedback export.
 - `site/` + `.vitepress/` — the website https://aibuilderx.org, built from the Markdown files where they live; the build also writes `llms.txt`, `llms-full.txt`, a `.md` version of every page and the kit zip (see `site/README.md`).
 
 ## Commands
@@ -37,6 +37,7 @@ python scripts/validate.py             # validate everything (must pass before P
 python scripts/validate.py cases/2026-my-case   # validate one case
 python scripts/new_case.py 2026-my-case         # scaffold a new case from templates/case
 python scripts/new_project.py ../my-project --agent-kit   # flywheel layout + /evoloop in a user's project (never overwrites)
+python scripts/install_skills.py --agent hermes  # user-wide skills for Hermes / OpenClaw / WorkBuddy (never overwrites)
 python scripts/triage.py feedback.json          # draft triage + suggested decision (a person decides)
 python scripts/test_validator.py && python scripts/test_tools.py   # tests (CI runs both)
 npm ci && npm run docs:build                    # build the website (CI does this on every PR)

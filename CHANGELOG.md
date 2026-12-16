@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- **More agents** (owner request of 2026-12-16): `docs/agents.md` maps where Grok Build, Muse Code, Hermes Agent, OpenClaw and WorkBuddy (plus Claude Code, Codex, Gemini CLI) look for skills and project instructions, how each installs, and how to resume. `scripts/install_skills.py --agent hermes|openclaw|workbuddy|agents|claude|muse|grok` installs the two guide skills user-wide (never overwrites; tests added). `new_project.py --agent-kit` also writes `.workbuddy/skills/`. Real-agent discovery is not yet checked.
 - **Guided journey — a bare link starts it** (owner decisions of 2026-12-16, recorded in `proposals/2026-first-success.md`):
   - `skills/evoloop`: the AI leads one round step by step (0 know the person → 1 real problem → 2 blueprint → 3 build → 4 real use → 5 evolve → 6 keep and next round), one step per turn, stopping for the three-sentence confirmation, the person's own trial and their decision. `STATUS.md` (coding agents) or a progress card (chat AIs) is the bookmark.
   - `START.md`, both READMEs, `AGENTS.md`, the home pages and `llms.txt`: a link to the site or the repository, even with no other words, means "guide me".

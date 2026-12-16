@@ -1,5 +1,6 @@
 # Layer B — guided journey: does the AI lead the person through one round by itself?
 # Run each case 3 times per harness, with a `kit` arm and a `control` arm (see evals/README.md, R2).
+# Harnesses: claude-code, codex, gemini-cli, grok-build, muse-code, hermes, openclaw, workbuddy, web-chat (see docs/agents.md).
 # "Only a link" cases matter most: the person sends the site or the repository and nothing else.
 version: "0.1"
 status: not_run
