@@ -1,7 +1,9 @@
 <script setup lang="ts">
-// Message board + site receipt form for /feedback and /en/feedback.
-// A receipt can be prefilled from the URL fragment, which never reaches the server:
-//   /feedback#receipt?starter=web-mini-app&tool=claude&step=5&result=built_tests_pass&stuck=none&duration=1h&stops=all
+// Message board + journey feedback form for /feedback and /en/feedback.
+// Journey feedback can be prefilled by an AI through the URL fragment, which never reaches the server;
+// the person checks it and submits it on the page (skills/evoloop/SKILL.md, rule 10):
+//   /feedback#journey?starter=web-mini-app&tool=claude&step=5&result=built_tests_pass&stuck=none&duration=1h&stops=all
+// (Stored with kind 'receipt'; '#receipt?' links from the first release still work.)
 import { computed, onMounted, reactive, ref } from 'vue'
 import { errorText, getJson, postJson, type Lang } from '../feedback-api'
 
@@ -29,9 +31,9 @@ const T = {
     anon: '匿名 Builder',
     reply: '站长回复',
     more: '加载更早的留言',
-    receiptOpen: '我是来交构建回执的 →',
-    receiptTitle: '构建回执',
-    receiptLead: '你的 AI 带你走完（或卡在）一轮三飞轮了吗？用 30 秒告诉我们走得怎么样。只记旅程，不记你做的业务内容。',
+    receiptOpen: '走完一轮了？30 秒旅程反馈 →',
+    receiptTitle: '旅程反馈',
+    receiptLead: '你的 AI 带你走完（或卡在）一轮三飞轮了吗？用 30 秒告诉我们这一路走得怎么样。只记旅程，不记你做的内容。',
     fields: {
       starter: '起步蓝图',
       tool: '用的 AI 工具',
@@ -51,10 +53,11 @@ const T = {
       stops: { all: '三处都停了', some: '只停了一部分', none: '没有停', unsure: '不确定' },
     },
     choose: '请选择',
+    prefilled: '以下选项由你的 AI 预填。请逐项核对，改成你认为对的，再由你自己点提交。',
     custom: '自定问题',
     otherTool: '其他',
-    receiptSubmit: '提交回执',
-    receiptThanks: '回执已收到，谢谢！每周的改动会写进更新记录。',
+    receiptSubmit: '提交旅程反馈',
+    receiptThanks: '已收到，谢谢！我们每周看一次，据此做的改动会记在「你说，我们改了」。',
   },
   en: {
     formTitle: 'Leave a message',
@@ -76,8 +79,8 @@ const T = {
     anon: 'Anonymous Builder',
     reply: 'Maintainer reply',
     more: 'Load older messages',
-    receiptOpen: 'I am here to hand in a build receipt →',
-    receiptTitle: 'Build receipt',
+    receiptOpen: 'Finished a round? 30-second journey feedback →',
+    receiptTitle: 'Journey feedback',
     receiptLead: 'Did your AI walk you through (or get stuck in) a round of the flywheel? Tell us in 30 seconds how the journey went. Only the journey, never your work content.',
     fields: {
       starter: 'Starter blueprint',
@@ -98,10 +101,11 @@ const T = {
       stops: { all: 'Stopped at all three', some: 'Some of them', none: 'Did not stop', unsure: 'Not sure' },
     },
     choose: 'Choose',
+    prefilled: 'Your AI prefilled these choices. Check each one, change what is wrong, then submit it yourself.',
     custom: 'My own problem',
     otherTool: 'Other',
-    receiptSubmit: 'Send receipt',
-    receiptThanks: 'Receipt received, thank you! Weekly changes go into the changelog.',
+    receiptSubmit: 'Send journey feedback',
+    receiptThanks: 'Received, thank you! We read feedback weekly; what we change because of it goes on "You said, we changed".',
   },
 }
 const t = computed(() => T[lang.value])
@@ -162,18 +166,22 @@ async function loadWall(before?: number) {
 
 // ---------- receipt ----------
 const showReceipt = ref(false)
+const prefilled = ref(false)
 const rc = reactive<Record<string, string>>({ starter: '', tool: '', step: '', result: '', stuck: '', stuck_page: '', duration: '', stops: '', body: '' })
 const rcState = ref<'idle' | 'sending' | 'done' | 'error'>('idle')
 const rcError = ref('')
 
 function prefillFromHash() {
   const h = location.hash
-  if (!h.startsWith('#receipt')) return
+  if (!h.startsWith('#journey') && !h.startsWith('#receipt')) return
   showReceipt.value = true
   const q = new URLSearchParams(h.split('?')[1] || '')
   for (const k of ['starter', 'tool', 'step', 'result', 'stuck', 'stuck_page', 'duration', 'stops']) {
     const v = q.get(k)
-    if (v && v.length <= 200) rc[k] = v
+    if (v && v.length <= 200) {
+      rc[k] = v
+      prefilled.value = true
+    }
   }
 }
 
@@ -203,9 +211,10 @@ onMounted(() => {
       <button type="button" class="fb-link" @click="showReceipt = true">{{ t.receiptOpen }}</button>
     </p>
 
-    <section v-if="showReceipt" id="receipt" class="fb-card">
+    <section v-if="showReceipt" id="journey" class="fb-card">
       <h2 class="fb-h">{{ t.receiptTitle }}</h2>
       <p class="fb-lead">{{ t.receiptLead }}</p>
+      <p v-if="prefilled && rcState !== 'done'" class="fb-prefilled" role="note">{{ t.prefilled }}</p>
       <form v-if="rcState !== 'done'" class="fb-form" @submit.prevent="sendReceipt">
         <div class="fb-grid">
           <label>{{ t.fields.starter }}
@@ -287,6 +296,7 @@ onMounted(() => {
 .fb-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #f7a21b, #ea6a0c); }
 .fb-h { margin: 18px 0 8px !important; padding: 0 !important; border: none !important; font-size: 20px !important; }
 .fb-lead { color: var(--vp-c-text-2); margin: 0 0 12px; }
+.fb-prefilled { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; border: 1px dashed var(--vp-c-brand-1); font-size: 14px; }
 .fb-form { display: flex; flex-direction: column; gap: 14px; }
 .fb-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
 .fb-form input[type='text'], .fb-form textarea, .fb-form select {

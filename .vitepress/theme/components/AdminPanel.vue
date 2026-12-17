@@ -12,7 +12,7 @@ const authError = ref('')
 type Tab = 'pending' | 'messages' | 'page' | 'receipt' | 'summary'
 const tab = ref<Tab>('pending')
 const TABS: [Tab, string][] = [
-  ['pending', '待审留言'], ['messages', '全部留言'], ['page', '页面反馈'], ['receipt', '构建回执'], ['summary', '概览与导出'],
+  ['pending', '待审留言'], ['messages', '全部留言'], ['page', '页面反馈'], ['receipt', '旅程反馈'], ['summary', '概览与导出'],
 ]
 const STATUS_LABEL: Record<string, string> = { new: '新', pending: '待审', approved: '已通过', hidden: '已隐藏', spam: '垃圾', done: '已处理' }
 const TYPE_LABEL: Record<string, string> = { suggestion: '建议', question: '问题', share: '分享成果', other: '其他' }
@@ -172,6 +172,7 @@ onMounted(() => {
         </table>
         <p class="ad-fine">copy_prompt = 首页「复制」启动指令；read:文件:来源 = AI 工具读取 llms.txt、llms-full.txt、start.md 或工具包，按工具类别计数，不含 IP。</p>
         <h3>导出给每周分诊</h3>
+        <p class="ad-fine">下载后运行 <code>python scripts/export_feedback.py 下载的文件.json -o feedback.json</code>，再用 <code>python scripts/triage.py feedback.json</code> 出分诊草稿。</p>
         <label class="ad-inline">从 <input v-model="since" type="date" /> 起 <button type="button" class="ad-btn" @click="exportSince">下载 JSON</button></label>
       </div>
 

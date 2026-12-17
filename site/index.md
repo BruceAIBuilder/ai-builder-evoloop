@@ -153,7 +153,7 @@ AI Builder X 是公益、开放的项目，不以商业为目的。文档与案�
 
 起步蓝图和方法是图纸，你和你的 AI 在构建，你的反馈让它进化。做出来了、卡住了，或者觉得哪里不对，都告诉我们：每一条反馈，都是它转的下一圈。
 
-<p class="site-loop-actions"><a class="site-loop-btn" href="/feedback">30 秒留下反馈</a><a class="site-loop-link" href="/feedback#wall">看看大家的留言 →</a></p>
+<p class="site-loop-actions"><a class="site-loop-btn" href="/feedback">30 秒留下反馈</a><a class="site-loop-link" href="/evolve">看看我们根据反馈改了什么 →</a></p>
 
 </div>
 
