@@ -14,3 +14,4 @@ node_modules/
 .vitepress/dist/
 .vitepress/cache/
 .wrangler/
+.dev.vars

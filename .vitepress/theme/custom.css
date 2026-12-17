@@ -103,3 +103,17 @@
   display: inline-block; margin-top: 14px; padding: 1px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
   color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft);
 }
+
+/* Home: the agent note moves to the end as fine print; the closing "site flywheel" block invites feedback. */
+.agent-start-end { margin-top: 40px; padding: 0 4px !important; background: none !important; border: none !important; box-shadow: none !important;
+  font-size: 13px; color: var(--vp-c-text-2); }
+.agent-start-end h3 { font-size: 14px !important; margin: 0 0 4px !important; color: var(--vp-c-text-2); }
+.agent-start-end p { margin: 4px 0; line-height: 1.7; }
+.site-loop { position: relative; margin-top: 56px; padding: 4px 28px 26px; border-radius: 20px; border: 1px solid var(--vp-c-divider);
+  background: radial-gradient(120% 90% at 0% 0%, var(--vp-c-brand-soft), transparent 60%), var(--vp-c-bg-soft); }
+.home-sections .site-loop h2 { margin-top: 22px; }
+.site-loop-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 18px 0 0; }
+.vp-doc a.site-loop-btn, a.site-loop-btn { display: inline-block; padding: 10px 22px; border-radius: 999px; font-weight: 700; color: #fff;
+  text-decoration: none; background: linear-gradient(120deg, #f08a12, #d9650b); }
+.vp-doc a.site-loop-btn:hover { color: #fff; opacity: 0.92; }
+.vp-doc a.site-loop-link { font-weight: 600; text-decoration: none; }

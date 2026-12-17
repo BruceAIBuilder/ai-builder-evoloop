@@ -3,6 +3,16 @@
 ## Unreleased
 
 ### Added
+- **The site's own Evolve flywheel** (owner decisions of 2026-12-16): the website now collects feedback so it can evolve like any EvoLoop project.
+  - `worker/` + `wrangler.jsonc`: a small Worker behind `/api/*` with a D1 database (`aibuilderx-feedback`, created on first deploy) and a rate-limit binding; `deploy.yml` applies `worker/migrations/` after each deploy. Static pages are still served directly as assets.
+  - `/feedback` and `/en/feedback`: a message board (reviewed before it is shown; public only with the writer's consent and the maintainer's approval; maintainer replies) and a 30-second build receipt that an AI can prefill through the URL fragment.
+  - "Did this page help?" under every doc page; `/admin` review page (noindex, behind the `ADMIN_TOKEN` secret) with moderation, replies, a 30-day summary and a JSON export for weekly triage.
+  - Aggregate counters only: home-page prompt copies and reads of `llms.txt`, `llms-full.txt`, `start.md` and the kit by tool family. No cookies, no IP addresses, dates to the day, free text masked on arrival. Cookie-less Cloudflare Web Analytics is switched on in the dashboard (see `site/README.md`).
+
+### Changed
+- Home pages: the closing line becomes the site's flywheel ("构建、反馈、进化，一圈一圈，生生不息。" / "Build, feed back, evolve, round after round.") above a feedback block; the "For AI agents" note moves to the end as fine print; the status note names both versions (site and kit v0.1, engineering system v1.1); YonWork and WorkBuddy are no longer listed on the home page (WorkBuddy support in `docs/agents.md` and the scripts is unchanged).
+
+### Added (earlier, same release)
 - **More agents** (owner request of 2026-12-16): `docs/agents.md` maps where Grok Build, Muse Code, Hermes Agent, OpenClaw and WorkBuddy (plus Claude Code, Codex, Gemini CLI) look for skills and project instructions, how each installs, and how to resume. `scripts/install_skills.py --agent hermes|openclaw|workbuddy|agents|claude|muse|grok` installs the two guide skills user-wide (never overwrites; tests added). `new_project.py --agent-kit` also writes `.workbuddy/skills/`. Real-agent discovery is not yet checked.
 - **Guided journey — a bare link starts it** (owner decisions of 2026-12-16, recorded in `proposals/2026-first-success.md`):
   - `skills/evoloop`: the AI leads one round step by step (0 know the person → 1 real problem → 2 blueprint → 3 build → 4 real use → 5 evolve → 6 keep and next round), one step per turn, stopping for the three-sentence confirmation, the person's own trial and their decision. `STATUS.md` (coding agents) or a progress card (chat AIs) is the bookmark.

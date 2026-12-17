@@ -1,12 +1,14 @@
-// Cloudflare Workers (static assets only) for https://aibuilderx.org
-// Build: npm ci && npm run docs:build   Deploy: npx wrangler deploy
-// Deployed by .github/workflows/deploy.yml on every push to main.
+// Cloudflare Worker for https://aibuilderx.org: static pages + a small feedback API.
+// Build: npm ci && npm run docs:build   Deploy: npx wrangler deploy, then apply D1 migrations
+// Deployed by .github/workflows/deploy.yml on every push to main (see site/README.md).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "aibuilderx",
   // Not a secret: identifies the Cloudflare account that owns the aibuilderx.org zone.
   "account_id": "6f6592f76217b20198046b59dabc5492",
   "compatibility_date": "2026-12-01",
+  // Only runs for the paths in assets.run_worker_first; every other request is a static asset.
+  "main": "worker/index.js",
   // Served only on the custom domains below (no workers.dev subdomain on this account).
   "workers_dev": false,
   // Custom Domains: Cloudflare creates the DNS records and certificates on deploy.
@@ -16,7 +18,20 @@
   ],
   "assets": {
     "directory": "./.vitepress/dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+    "html_handling": "auto-trailing-slash",
+    // The feedback API, and the agent-facing files whose reads are counted (by tool family, no IP).
+    "run_worker_first": ["/api/*", "/llms.txt", "/llms-full.txt", "/start.md", "/kit/*"]
+  },
+  // Feedback, messages and counters. No database_id: Wrangler creates the database on the
+  // first deploy (automatic provisioning) and keeps it linked by name afterwards.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "aibuilderx-feedback", "migrations_dir": "worker/migrations" }
+  ],
+  // At most 5 submissions per minute from one address; nothing is stored by us.
+  "ratelimits": [
+    { "name": "FEEDBACK_LIMITER", "namespace_id": "2101", "simple": { "limit": 5, "period": 60 } }
+  ]
+  // Secret, set once in the Cloudflare dashboard (never in this file): ADMIN_TOKEN for /admin.
 }

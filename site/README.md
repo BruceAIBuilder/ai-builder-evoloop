@@ -11,7 +11,9 @@ The site is built with [VitePress](https://vitepress.dev) from the Markdown file
 | `.vitepress/agent-files.ts` | files for AI agents written at build time (see below) |
 | `.vitepress/markdown.ts` | resolves relative links like on GitHub; shows placeholders such as `<version>` as text |
 | `.vitepress/theme/` | brand colours, lazy Mermaid rendering |
-| `wrangler.jsonc` | Cloudflare Workers static-assets deployment |
+| `site/feedback.md`, `site/en/feedback.md`, `site/admin.md` | message board and build receipts (`/feedback`), maintainer review page (`/admin`) |
+| `worker/` | the small Worker behind `/api/*`: feedback, messages, counters (`worker/migrations/` = D1 schema) |
+| `wrangler.jsonc` | Cloudflare deployment: static assets, the Worker, the D1 database and the rate limiter |
 
 ## URL rules
 
@@ -53,8 +55,40 @@ npm run docs:build      # output: .vitepress/dist
 
 One-time setup by the owner:
 
-1. Cloudflare → **My Profile → API Tokens → Create Token** → template **Edit Cloudflare Workers**. Account resources: only this account. Zone resources: `aibuilderx.org`.
+1. Cloudflare → **My Profile → API Tokens → Create Token** → template **Edit Cloudflare Workers**, then **add Account → D1 → Edit** (the feedback database). Account resources: only this account. Zone resources: `aibuilderx.org`. An existing token can be edited to add D1 instead.
 2. GitHub → repository **Settings → Secrets and variables → Actions → New repository secret**: name `CLOUDFLARE_API_TOKEN`, value = the token.
 3. GitHub → **Actions → deploy → Run workflow**.
 
 A custom domain cannot be created on a hostname that already has a CNAME record; delete such a record for `aibuilderx.org` or `www` first.
+
+## Feedback (the site's own Evolve flywheel)
+
+The site collects feedback so that it can evolve like any EvoLoop project. Everything goes through `worker/index.js`; static pages never touch it.
+
+| Channel | Where | What is stored |
+|---|---|---|
+| Page feedback | foot of every doc page (`PageFeedback.vue`; hide with `pageFeedback: false`) | page, up/down, one of four reasons, optional line ≤ 200 |
+| Message board | `/feedback`, `/en/feedback` (`FeedbackBoard.vue`) | type, message 10–1000, optional nickname, consent to public display |
+| Build receipt | `/feedback#receipt?…` (prefilled from the URL fragment, which never reaches the server) | choices only: starter, tool, step, result, sticking point, time, whether the AI stopped; optional line ≤ 200 |
+| Counters | `copy_prompt` (home page copy button); reads of `/llms.txt`, `/llms-full.txt`, `/start.md`, `/kit/*` by tool family | day, name, count |
+
+Privacy rules, enforced in the Worker: no cookies, no IP addresses, no full user agents, dates to the day (UTC); free text is masked on arrival (emails, phone and ID numbers, likely keys); at most 5 submissions per minute per address via the rate-limit binding (nothing stored); a hidden honeypot field and a 3-second minimum for messages. Raw feedback is never committed to this public repository; only weekly decisions and aggregate counts are.
+
+A message appears on the wall only when its writer ticked "show publicly" **and** the maintainer approved it at `/admin`. The maintainer reply is shown under it. Messages are rendered as plain text.
+
+**One-time setup by the owner**
+
+1. Give the deploy token **Account → D1 → Edit** (step 1 above). The next deploy creates the database `aibuilderx-feedback` (Wrangler automatic provisioning) and the workflow then applies `worker/migrations/`.
+2. Cloudflare → **Workers & Pages → aibuilderx → Settings → Variables and Secrets → Add → Secret**: name `ADMIN_TOKEN`, value = a long random password only you know. Open `/admin` and type it there; it is kept for that browser tab only. To rotate it, change the secret.
+3. Cloudflare → **Web Analytics → Add a site → aibuilderx.org** with automatic setup: cookie-less, aggregate page-view statistics, injected by Cloudflare (no code in this repository).
+
+**Local test**
+
+```bash
+npm run docs:build
+printf 'ADMIN_TOKEN=local-test-token\n' > .dev.vars        # git-ignored
+npx wrangler d1 migrations apply DB --local
+npx wrangler dev                                         # http://localhost:8787, site + API
+```
+
+**Weekly triage**: on `/admin → 概览与导出`, download the week as JSON and triage it as in [project operations](../docs/project-operations.md) (`scripts/triage.py`). Decisions go into a PR that names the feedback IDs it answers.

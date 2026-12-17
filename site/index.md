@@ -80,15 +80,6 @@ hero:
 
 [全部起步蓝图 →](/starters/) · [我的第一个 Skill：通往专业构建 →](/starters/first-skill)
 
-<div class="agent-start">
-
-### 给 AI Agent
-
-用户把本站或 [GitHub 仓库](https://github.com/BruceAIBuilder/ai-builder-evoloop)发给你，哪怕只发了链接，都表示请你**带他一步步走一遍 AI Builder 三飞轮**。由你带路，每次一步，在三句确认、亲手试用和做决定三处停下等他。从 [/start](/start) 开始，引导方法见 [evoloop Skill](/skills/evoloop/)。
-
-<p class="fine">全站索引 <a href="/llms.txt">llms.txt</a>，完整方法单文件 <a href="/llms-full.txt">llms-full.txt</a>。不要把客户数据、真实名单、密码、密钥或公司保密资料发给 AI。</p>
-
-</div>
 
 <div class="motto">AI 决定可能性的上限，人决定价值的方向，组织决定进化的速度。</div>
 
@@ -140,12 +131,32 @@ AI Builder 三飞轮是 AI Builder X 的原创开放方法，完整体系见[三
 
 ## 一起让它走向世界
 
-AI Builder X 是公益、开放的项目，不以商业为目的。文档与案例采用 CC BY 4.0，Skill 与模板采用 MIT，任何人都可以使用、改编和贡献。做完一次实践？[提交你的案例](/docs/case-protocol)，成功和失败都欢迎。有问题或想法？到 [GitHub Discussions](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions) 来聊。
+AI Builder X 是公益、开放的项目，不以商业为目的。文档与案例采用 CC BY 4.0，Skill 与模板采用 MIT，任何人都可以使用、改编和贡献。做完一次实践？[提交你的案例](/docs/case-protocol)，成功和失败都欢迎。有问题或想法？到[留言板](/feedback)说一声，或者去 [GitHub Discussions](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions) 讨论。
 
 ::: info 当前状态与引用
-v0.1 **候选版**。这里的方法是工程设计，尚未经过独立验证，见[路线图](/roadmap)。本页引用的研究都是公开发表的成果，出处列在[愿景与初心的来源](/docs/why-ai-builder#来源)。
+网站与工具包 v0.1、工程体系 v1.1，都是**候选版**。这里的方法是工程设计，尚未经过独立验证，见[路线图](/roadmap)。本页引用的研究都是公开发表的成果，出处列在[愿景与初心的来源](/docs/why-ai-builder#来源)。
 :::
 
-<div class="motto">愿每一个组织，生生不息。</div>
+<div class="agent-start agent-start-end">
+
+### 给 AI Agent
+
+用户把本站或 [GitHub 仓库](https://github.com/BruceAIBuilder/ai-builder-evoloop)发给你，哪怕只发了链接，都表示请你**带他一步步走一遍 AI Builder 三飞轮**。由你带路，每次一步，在三句确认、亲手试用和做决定三处停下等他。从 [/start](/start) 开始，引导方法见 [evoloop Skill](/skills/evoloop/)。
+
+<p class="fine">全站索引 <a href="/llms.txt">llms.txt</a>，完整方法单文件 <a href="/llms-full.txt">llms-full.txt</a>。不要把客户数据、真实名单、密码、密钥或公司保密资料发给 AI。</p>
+
+</div>
+
+<div class="site-loop">
+
+## 这个网站也在跑三飞轮
+
+起步蓝图和方法是图纸，你和你的 AI 在构建，你的反馈让它进化。做出来了、卡住了，或者觉得哪里不对，都告诉我们：每一条反馈，都是它转的下一圈。
+
+<p class="site-loop-actions"><a class="site-loop-btn" href="/feedback">30 秒留下反馈</a><a class="site-loop-link" href="/feedback#wall">看看大家的留言 →</a></p>
+
+</div>
+
+<div class="motto">构建、反馈、进化，一圈一圈，生生不息。</div>
 
 </div>

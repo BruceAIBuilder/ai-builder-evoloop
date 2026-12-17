@@ -37,9 +37,17 @@ jobs:
       - name: Build
         if: env.HAS_TOKEN == 'true'
         run: npm ci && npm run docs:build
+      # The first deploy also creates the D1 database (automatic provisioning); the token needs
+      # Account > D1 > Edit for that and for the migrations below (see site/README.md).
       - name: Deploy to Cloudflare
         if: env.HAS_TOKEN == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           command: deploy
+      - name: Apply database migrations
+        if: env.HAS_TOKEN == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          command: d1 migrations apply aibuilderx-feedback --remote
