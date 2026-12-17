@@ -284,7 +284,8 @@ export default defineConfig({
       '.github/**',
     ],
     rewrites: REWRITES,
-    sitemap: { hostname: SITE },
+    // The maintainer page stays out of the sitemap (it is also marked noindex).
+    sitemap: { hostname: SITE, transformItems: (items) => items.filter((i) => !/^admin(\.html)?$/.test(i.url)) },
     vite: { publicDir: path.join(ROOT, 'site/public') },
     head: [
       ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
@@ -317,6 +318,7 @@ export default defineConfig({
             { text: '案例', link: '/cases/' },
             { text: '愿景与初心', link: '/docs/why-ai-builder' },
             { text: '参与贡献', link: '/contributing' },
+            { text: '留言', link: '/feedback' },
           ],
           sidebar: zhSidebar,
           editLink: { pattern: `${REPO}/edit/main/:path`, text: '在 GitHub 上改进此页' },
@@ -341,6 +343,7 @@ export default defineConfig({
             { text: 'For coding agents', link: '/agents' },
             { text: 'Vision (zh)', link: '/docs/why-ai-builder' },
             { text: 'Skills', link: '/skills/evoloop-builder/' },
+            { text: 'Feedback', link: '/en/feedback' },
           ],
           sidebar: { '/en/': enSidebar },
           editLink: { pattern: `${REPO}/edit/main/:path`, text: 'Improve this page on GitHub' },

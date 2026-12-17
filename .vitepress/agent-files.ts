@@ -245,7 +245,7 @@ export function writeAgentFiles(outDir: string, ctx: AgentFileContext): void {
         'archive', '--format=zip', '--prefix=ai-builder-evoloop/',
         '-o', path.join(kitDir, 'evoloop-kit.zip'), 'HEAD', '--', '.',
         ':(exclude)site', ':(exclude).vitepress', ':(exclude).github',
-        ':(exclude)package.json', ':(exclude)package-lock.json', ':(exclude)wrangler.jsonc',
+        ':(exclude)package.json', ':(exclude)package-lock.json', ':(exclude)wrangler.jsonc', ':(exclude)worker',
       ],
       { cwd: ctx.root, stdio: 'pipe' },
     )

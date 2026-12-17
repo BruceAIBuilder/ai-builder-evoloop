@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // The two ways in on the home page: AI novice -> AI Builder, joined by a rising "level up" arrow.
 import { computed, ref } from 'vue'
+import { countEvent } from '../feedback-api'
 
 const props = defineProps<{ lang?: 'zh' | 'en' }>()
 
@@ -17,7 +18,7 @@ const T = {
     pro: {
       kicker: 'AI Builder',
       title: '让你的 AI Agent 带你跑三飞轮',
-      desc: '把这句话发给你的 Agent：YonWork、Claude Code、Codex、Gemini CLI、Grok Build、Muse Code、Hermes、OpenClaw、WorkBuddy等AI智能体都可以。它在你的项目里建好工作区，测试先行，只在需要你判断的三处停下。',
+      desc: '把这句话发给你的 Agent：Claude Code、Codex、Gemini CLI、Grok Build、Muse Code、Hermes、OpenClaw 等 AI 智能体都可以。它在你的项目里建好工作区，测试先行，只在需要你判断的三处停下。',
       prompt: '请阅读 https://aibuilderx.org/start ，带我走一遍 AI Builder 三飞轮。',
       copy: '复制',
       copied: '已复制，发给你的 Agent',
@@ -40,7 +41,7 @@ const T = {
     pro: {
       kicker: 'AI Builder',
       title: 'Let your AI agent run the flywheel with you',
-      desc: 'Send this to your agent: YonWork, Claude Code, Codex, Gemini CLI, Grok Build, Muse Code, Hermes, OpenClaw, WorkBuddy, and other AI agents. It sets up a workspace in your project, writes tests first, and stops only where your judgment is needed.',
+      desc: 'Send this to your agent: Claude Code, Codex, Gemini CLI, Grok Build, Muse Code, Hermes, OpenClaw and other AI agents. It sets up a workspace in your project, writes tests first, and stops only where your judgment is needed.',
       prompt: 'Read https://aibuilderx.org/start and walk me through the AI Builder triple flywheel.',
       copy: 'Copy',
       copied: 'Copied: send it to your agent',
@@ -58,6 +59,7 @@ const REPO = 'https://github.com/BruceAIBuilder/ai-builder-evoloop'
 const copied = ref(false)
 async function copyPrompt(ev: Event) {
   const text = t.value.pro.prompt
+  countEvent('copy_prompt')
   try {
     await navigator.clipboard.writeText(text)
   } catch {

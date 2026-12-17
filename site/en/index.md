@@ -17,15 +17,7 @@ hero:
 
 <HeroPaths lang="en" />
 
-<div class="agent-start">
 
-### For AI agents
-
-If a user sends you this site or the [GitHub repository](https://github.com/BruceAIBuilder/ai-builder-evoloop) — even as a bare link — they want you to **guide them, step by step, through one round of the AI Builder triple flywheel**. You lead, one step per turn, stopping for their three-sentence confirmation, their own trial and their decision. Start at [/start](/start); the guide is the [evoloop skill](/skills/evoloop/).
-
-<p class="fine">Index: <a href="/llms.txt">llms.txt</a> · the whole method in one file: <a href="/llms-full.txt">llms-full.txt</a>. Don't send customer data, real name lists, passwords, keys or confidential material to an AI.</p>
-
-</div>
 
 <div class="motto">AI sets the ceiling of what is possible. People set the direction of value. Organizations set the speed of evolution.</div>
 
@@ -110,9 +102,29 @@ Working is not adopted, and adopted is not net value.
 AI evolves by the month, organizations by the year; nearly every company invests in AI, yet only 1% of leaders call their company mature. <sup>[1](/docs/why-ai-builder#来源)</sup> Swapping steam engines for dynamos barely moved productivity until factories were redesigned around the new power. <sup>[2](/docs/why-ai-builder#来源)</sup> The first principle of an AI transformation is not speed but endless renewal: the business creates value, people grow, and society keeps renewing itself. Value is the only test: did a business action change, and can the net value be attributed? The full text, with all sources, is on the [vision and origins page](/docs/why-ai-builder) (Chinese).
 
 ::: info Language, status and sources
-Most documentation is in Chinese for now; the [start page](/start) has an English section, and the [overview](/en/overview), [AGENTS.md](/agents) and the skills are in English. Translations are very welcome. v0.1 **candidate**: the methods are engineering designs not yet independently validated ([roadmap](/roadmap)). All research cited here is publicly published; full references are on the [vision page](/docs/why-ai-builder#来源).
+Most documentation is in Chinese for now; the [start page](/start) has an English section, and the [overview](/en/overview), [AGENTS.md](/agents) and the skills are in English. Translations are very welcome. Site and kit v0.1, engineering system v1.1, all **candidates**: the methods are engineering designs not yet independently validated ([roadmap](/roadmap)). All research cited here is publicly published; full references are on the [vision page](/docs/why-ai-builder#来源).
 :::
 
-<div class="motto">May every organization keep renewing itself.</div>
+<div class="agent-start agent-start-end">
+
+### For AI agents
+
+If a user sends you this site or the [GitHub repository](https://github.com/BruceAIBuilder/ai-builder-evoloop) — even as a bare link — they want you to **guide them, step by step, through one round of the AI Builder triple flywheel**. You lead, one step per turn, stopping for their three-sentence confirmation, their own trial and their decision. Start at [/start](/start); the guide is the [evoloop skill](/skills/evoloop/).
+
+<p class="fine">Index: <a href="/llms.txt">llms.txt</a> · the whole method in one file: <a href="/llms-full.txt">llms-full.txt</a>. Don't send customer data, real name lists, passwords, keys or confidential material to an AI.</p>
+
+</div>
+
+<div class="site-loop">
+
+## This site runs the flywheel too
+
+The starter blueprints and the method are the blueprint, you and your AI do the building, and your feedback makes it evolve. Built something, got stuck, or think something is wrong? Tell us: every piece of feedback is the site's next turn.
+
+<p class="site-loop-actions"><a class="site-loop-btn" href="/en/feedback">Leave feedback in 30 seconds</a><a class="site-loop-link" href="/en/feedback#wall">See what others said →</a></p>
+
+</div>
+
+<div class="motto">Build, feed back, evolve, round after round.</div>
 
 </div>

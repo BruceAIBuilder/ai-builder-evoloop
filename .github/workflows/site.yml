@@ -20,3 +20,5 @@ jobs:
       - run: npm ci
       # Fails on dead internal links and on Markdown that cannot be rendered
       - run: npm run docs:build
+      # Feedback Worker: validation and redaction rules
+      - run: npm run test:worker
