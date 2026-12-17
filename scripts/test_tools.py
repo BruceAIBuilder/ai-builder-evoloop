@@ -148,6 +148,35 @@ with tempfile.TemporaryDirectory() as tmp:
     inst("--agent", "muse", "--dest", str(custom))
     check("install_skills --dest is honoured", (custom / "evoloop/SKILL.md").exists())
 
+# --- export_feedback (website feedback download → feedback export) ----------------------------
+import export_feedback  # noqa: E402
+
+SITE_DOWNLOAD = {  # synthetic, shaped like /api/admin/export
+    "ok": True, "since": "2026-12-10", "exported": "2026-12-17", "example": True,
+    "items": [
+        {"id": 1, "day": "2026-12-11", "kind": "page", "page": "/docs/first-build", "rating": "up", "status": "new"},
+        {"id": 2, "day": "2026-12-11", "kind": "page", "page": "/start", "rating": "down", "reason": "unclear", "body": "第二步看不懂", "status": "new"},
+        {"id": 3, "day": "2026-12-12", "kind": "message", "type": "share", "body": "做出了番茄钟", "status": "approved"},
+        {"id": 4, "day": "2026-12-12", "kind": "message", "type": "other", "body": "广告", "status": "spam"},
+        {"id": 5, "day": "2026-12-13", "kind": "receipt", "status": "new",
+         "data": json.dumps({"starter": "web-mini-app", "tool": "claude", "step": "5", "result": "built_tests_pass", "stuck": "none", "stops": "all"})},
+        {"id": 6, "day": "2026-12-14", "kind": "receipt", "status": "new",
+         "data": json.dumps({"tool": "chatgpt", "step": "3", "result": "gave_up", "stuck": "too_long", "stops": "none"})},
+    ],
+    "counters": [{"day": "2026-12-11", "name": "copy_prompt", "n": 12}, {"day": "2026-12-12", "name": "read:llms_full:claude", "n": 3}],
+}
+site = export_feedback.convert(SITE_DOWNLOAD)
+state, errs = triage.validate(site)
+check("site download → valid feedback export", state == "pass", "; ".join(errs))
+ids = [f["id"] for f in site["feedback"]]
+check("spam left out, helped-votes only counted", "FB-4" not in ids and "FB-1" not in ids and site["extensions"]["page_helped"] == 1, str(ids))
+check("journey feedback = uses, prompt copies = opportunities", site["usage"]["real_uses"] == 2 and site["usage"]["opportunities"] == 12)
+cats = {f["id"]: f["category"] for f in site["feedback"]}
+check("routing: unclear→content, success→value_signal, too long→burden, AI did not stop→harness",
+      cats.get("FB-2") == "content" and cats.get("FB-5") == "value_signal" and cats.get("FB-6") == "burden" and cats.get("FB-1000006") == "harness", str(cats))
+check("site export drafts a triage", "建议" in draft(site))
+check("unique feedback IDs", len(ids) == len(set(ids)))
+
 print()
 print(f"{'✗' if failures else '✓'} {len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

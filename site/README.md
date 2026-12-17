@@ -11,7 +11,7 @@ The site is built with [VitePress](https://vitepress.dev) from the Markdown file
 | `.vitepress/agent-files.ts` | files for AI agents written at build time (see below) |
 | `.vitepress/markdown.ts` | resolves relative links like on GitHub; shows placeholders such as `<version>` as text |
 | `.vitepress/theme/` | brand colours, lazy Mermaid rendering |
-| `site/feedback.md`, `site/en/feedback.md`, `site/admin.md` | message board and build receipts (`/feedback`), maintainer review page (`/admin`) |
+| `site/feedback.md`, `site/en/feedback.md`, `site/admin.md` | message board and journey feedback (`/feedback`), maintainer review page (`/admin`) |
 | `worker/` | the small Worker behind `/api/*`: feedback, messages, counters (`worker/migrations/` = D1 schema) |
 | `wrangler.jsonc` | Cloudflare deployment: static assets, the Worker, the D1 database and the rate limiter |
 
@@ -69,7 +69,7 @@ The site collects feedback so that it can evolve like any EvoLoop project. Every
 |---|---|---|
 | Page feedback | foot of every doc page (`PageFeedback.vue`; hide with `pageFeedback: false`) | page, up/down, one of four reasons, optional line ≤ 200 |
 | Message board | `/feedback`, `/en/feedback` (`FeedbackBoard.vue`) | type, message 10–1000, optional nickname, consent to public display |
-| Build receipt | `/feedback#receipt?…` (prefilled from the URL fragment, which never reaches the server) | choices only: starter, tool, step, result, sticking point, time, whether the AI stopped; optional line ≤ 200 |
+| Journey feedback | `/feedback#journey?…` (an AI prefills it through the URL fragment, which never reaches the server; the person checks and submits it; stored as kind `receipt`) | choices only: starter, tool, step, result, sticking point, time, whether the AI stopped; optional line ≤ 200 |
 | Counters | `copy_prompt` (home page copy button); reads of `/llms.txt`, `/llms-full.txt`, `/start.md`, `/kit/*` by tool family | day, name, count |
 
 Privacy rules, enforced in the Worker: no cookies, no IP addresses, no full user agents, dates to the day (UTC); free text is masked on arrival (emails, phone and ID numbers, likely keys); at most 5 submissions per minute per address via the rate-limit binding (nothing stored); a hidden honeypot field and a 3-second minimum for messages. Raw feedback is never committed to this public repository; only weekly decisions and aggregate counts are.
@@ -91,4 +91,10 @@ npx wrangler d1 migrations apply DB --local
 npx wrangler dev                                         # http://localhost:8787, site + API
 ```
 
-**Weekly triage**: on `/admin → 概览与导出`, download the week as JSON and triage it as in [project operations](../docs/project-operations.md) (`scripts/triage.py`). Decisions go into a PR that names the feedback IDs it answers.
+**Weekly triage** (15 minutes):
+
+1. `/admin → 概览与导出`: download the week as JSON (keep it out of this repository).
+2. `python scripts/export_feedback.py aibuilderx-feedback-<date>.json -o feedback.json`: converts it to the [feedback export](../schemas/feedback-export.schema.json) format. Journey feedback counts as uses; home-page prompt copies are the opportunities.
+3. `python scripts/triage.py feedback.json -o TRIAGE.md`: a draft triage and a suggested decision; a person decides, as in [project operations](../docs/project-operations.md).
+4. Each change is a PR that names the feedback IDs it answers (`FB-<id>`) and adds a row to `site/evolve.md` (and `site/en/evolve.md`): the public "You said, we changed" page.
+5. A sticking point seen 3 times or more becomes a guided-journey eval case in `evals/methodology/guided-journey.yaml`.

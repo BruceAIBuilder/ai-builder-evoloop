@@ -121,7 +121,7 @@ If a user sends you this site or the [GitHub repository](https://github.com/Bruc
 
 The starter blueprints and the method are the blueprint, you and your AI do the building, and your feedback makes it evolve. Built something, got stuck, or think something is wrong? Tell us: every piece of feedback is the site's next turn.
 
-<p class="site-loop-actions"><a class="site-loop-btn" href="/en/feedback">Leave feedback in 30 seconds</a><a class="site-loop-link" href="/en/feedback#wall">See what others said →</a></p>
+<p class="site-loop-actions"><a class="site-loop-btn" href="/en/feedback">Leave feedback in 30 seconds</a><a class="site-loop-link" href="/en/evolve">See what we changed because of feedback →</a></p>
 
 </div>
 

@@ -3,6 +3,15 @@
 ## Unreleased
 
 ### Added
+- **Journey feedback in the guided journey** (phase 2 of the site's Evolve flywheel): `evoloop` skill 0.2.0, rule 9 — after a round, a give-up or being stuck twice on one step, the AI asks once whether the person wants to leave journey feedback, lets them correct the choices, and gives only a prefilled link to `/feedback#journey?…`; the person submits it. Same note in `START.md` and `docs/first-build.md`. Eval cases J09–J11 (show first, link only, never submit; once only; not mid-journey).
+- `scripts/export_feedback.py`: turns the `/admin` download into a [feedback export](schemas/feedback-export.schema.json) for `scripts/triage.py` (journey feedback = uses, prompt copies = opportunities; spam and hidden items left out). Tests in `scripts/test_tools.py`.
+- `/evolve` and `/en/evolve` — "你说，我们改了 / You said, we changed": a dated public log of changes made because of feedback, linked from the home-page closing block; weekly triage steps in `site/README.md`.
+
+### Changed
+- The site's "构建回执 / build receipt" is renamed **旅程反馈 / journey feedback** so it is not confused with the method's [build receipt](templates/build-receipt.md) template (no new framework term). Prefill links use `#journey?`; `#receipt?` still works. A prefilled form now says the AI filled it and the person should check it.
+- Planned `send_receipt.py` dropped: the person always submits on the page, so no agent ever sends feedback.
+
+### Added (feedback system, first release)
 - **The site's own Evolve flywheel** (owner decisions of 2026-12-16): the website now collects feedback so it can evolve like any EvoLoop project.
   - `worker/` + `wrangler.jsonc`: a small Worker behind `/api/*` with a D1 database (`aibuilderx-feedback`, created on first deploy) and a rate-limit binding; `deploy.yml` applies `worker/migrations/` after each deploy. Static pages are still served directly as assets.
   - `/feedback` and `/en/feedback`: a message board (reviewed before it is shown; public only with the writer's consent and the maintainer's approval; maintainer replies) and a 30-second build receipt that an AI can prefill through the URL fragment.
