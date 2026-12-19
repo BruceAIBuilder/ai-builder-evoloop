@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>认知之镜 · 虚构示范</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f5ee;color:#203d36;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main,header{width:min(960px,90%);margin:auto}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:16px}header{padding:24px 0}header b{font: bold 22px serif;letter-spacing:3px}nav{font-size:14px}a{color:inherit;text-underline-offset:5px}nav a{text-decoration:none}nav a:last-child{border:1px solid #346358;border-radius:24px;padding:5px 15px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#123f39;color:#fffaf0;padding:clamp(24px,5vw,56px);border-radius:22px}.hero:before,.hero:after{position:absolute;content:"";z-index:-1;right:4%;bottom:-8%;width:23%;height:86%;border:1px solid #c3c69470;border-radius:180px 180px 0 0;box-shadow:0 0 0 18px #123f39,0 0 0 19px #c3c69445,0 0 0 36px #123f39,0 0 0 37px #c3c69433}.hero:after{width:11%;height:auto;aspect-ratio:1;right:10%;bottom:29%;background:linear-gradient(#ffdc96,#d88d54);border-radius:50%;box-shadow:none}.hero>*{max-width:69%}small,.meta{font-size:13px;color:#536a60}.hero small{color:#efcf99;letter-spacing:1px}h1,h2,h3{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.45;text-wrap:balance}h1{font-size:clamp(28px,4.2vw,43px);margin:18px 0}h2{font-size:29px;margin:0 0 12px}h3{margin:0 0 9px;font-size:20px}p{margin:8px 0}.hero p{color:#d2e4d9}.hero a{display:inline-block;margin-top:18px;color:#ffe1a9}section{padding:38px 0;border-bottom:1px solid #cbd4c9}#bottle{padding-top:0}.path{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0;gap:1px;background:#d4dbd1;border:1px solid #d4dbd1;border-radius:14px;overflow:hidden}.path div{padding:16px;background:#fffdf8}.path div:last-child{background:#fae8d5}.path b{display:block;color:#8e4c28;font-size:14px;margin-bottom:6px}summary{cursor:pointer;font-weight:600;padding:10px 0}details p{margin:10px 0}details[open]{padding-bottom:12px}.roof{text-align:center;padding:32px 0 10px;background:#28594e;color:white;clip-path:polygon(50% 0,100% 42%,100% 100%,0 100%,0 42%);margin-top:24px}.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#aabcae;border:1px solid #aabcae}.rooms article{padding:22px;background:#fffdf9}.rooms article.chosen{background:#f9e1bd}.rooms span{font:13px system-ui;color:#88401d;margin-left:10px}.floor{padding:10px;text-align:center;background:#dfe6db}.focus{background:#fffcf6;border-left:4px solid #c27840;padding:16px 24px;margin:18px 0 0}.focus p{display:grid;grid-template-columns:155px 1fr;padding:10px 0;margin:0}.focus p+p{border-top:1px solid #eae5db}.focus b{color:#95451d}
+#days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}#days details{background:#fffefa;border-radius:10px;border:1px solid #d8ded4;padding:0 12px}#days details[open]{grid-column:1/-1;padding-bottom:10px;border-color:#528678}#days summary{font-size:14px}#days details.written summary:after{content:" ✓";color:#97702a}textarea{display:block;padding:14px;background:#faf9f3;border:1px solid #cedace;color:inherit;border-radius:8px;resize:vertical}button{border:0;background:#155449;color:white;padding:13px 22px;border-radius:28px;font:600 16px system-ui;cursor:pointer}#status{font-size:14px}footer{padding:22px 0 60px}.savebar{position:sticky;bottom:0;background:#f7f5eef7;border-top:1px solid #d4dbd1;padding:12px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#status{flex:1;min-width:160px}#entries{font-size:13px}noscript{color:#983c12}
+@media(max-width:740px){.hero>*{max-width:100%}.hero:before,.hero:after{opacity:.08}.path,.rooms{grid-template-columns:1fr}.path div{padding:12px 16px}.path b{display:inline-block;margin:0 12px 0 0}.focus p{display:block}.focus b{display:block}.rooms article{padding:16px}#days{grid-template-columns:repeat(3,1fr)}header{flex-wrap:wrap;gap:8px}nav{gap:12px}.savebar{gap:0}.savebar button{width:100%}#status{margin:4px 0}.roof{font-size:14px}.focus{padding:10px 16px}h2{font-size:24px}#days details{padding:0 7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero p{font-size:clamp(17px,2.3vw,21px)}#bottle>div:nth-child(2) p{margin:16px 0}.path div:nth-child(3){background:#f5dec6}.path div:last-child{background:#e0ebe2}.intro{margin:36px 0 20px;max-width:760px}.intro h3,.reading h3,.transition,#focus h3{font-size:clamp(20px,3vw,25px);margin:1.35em 0 .5em}.intro h3{margin:0}
+.plate{margin:24px 0 32px;display:grid;grid-template-columns:34% 1fr;background:#e5ece4;border-radius:18px;overflow:hidden}
+.flask{position:relative;margin:24px auto;width:84%;max-width:235px;min-height:310px;isolation:isolate}
+.glass{position:absolute;inset:0;background:linear-gradient(90deg,#153e34,#397868 14%,#185247 35%,#123c32 84%,#246456),#24564b;clip-path:polygon(33% 0,67% 0,67% 6%,64% 6%,64% 31%,65% 36%,70% 40%,89% 46%,96% 51%,99% 58%,99% 94%,97% 98%,91% 100%,9% 100%,3% 98%,1% 94%,1% 58%,4% 51%,11% 46%,30% 40%,35% 36%,36% 31%,36% 6%,33% 6%)}
+.glass:after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(110deg,#c5e1c440,#96c5aa33);border-top:2px solid #bdd5be}
+.cork{position:absolute;width:32%;left:34%;top:-2%;height:3%;border-radius:50%;background:#d6a56d;z-index:2}
+.band{position:absolute;width:100%;text-align:center;color:#fff7dd;font:600 16px/1.45 serif;transform:translateY(-50%)}
+.b1{top:11%}.b2{top:34%;color:#ffce8e}.b3{top:64%}.b4{top:89%}
+.labels{display:grid;grid-template-rows:repeat(4,1fr);padding:10px 24px 10px 0}.labels div{align-content:center;padding:11px 0;border-bottom:1px solid #c2d3c9}.labels div:last-child{border:0}.labels b{display:block;color:#1d5146}.labels div:nth-child(2) b{color:#934216}
+.reading{max-width:750px;margin:auto;font-size:17px;line-height:1.95}.reading p{margin:12px 0}.parallel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.parallel div{border-top:2px solid #547c6c;padding:14px;background:#fffdf7;font-size:16px}.parallel div+div{border-color:#bc763c;background:#f7e6cf}.parallel b{display:block}
+blockquote{margin:24px 0;padding:20px 26px;border-left:3px solid #256451;background:#e6ece4;font-family:serif;font-size:19px}blockquote small{display:block;font-family:system-ui;margin-bottom:8px}
+.rooms a{display:block;text-decoration:none;padding:19px;background:#fffdf9}.rooms a:hover,.rooms a:focus-visible{background:#f4eedc}.rooms .chosen,tbody .chosen{background:#fae5c6}.rooms a h3{font-size:20px;margin:0 0 8px}.rooms a p{font-size:14px;line-height:1.65;margin:0}.rooms a:after{content:"↘";float:right;color:#617f71;margin-top:-3px}.rooms a p{padding-right:12px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:18px 0;font-size:15px;line-height:1.7}thead{background:#1d4c42;color:white}th,td{text-align:left;padding:16px 14px;vertical-align:top;overflow-wrap:anywhere}thead th:first-child{width:14%}tbody th{font-size:17px}tbody tr{background:#fffdf8;border-bottom:1px solid #d4dccf;scroll-margin:24vh}tbody tr:target{outline:2px solid #bd7337;outline-offset:-2px}tbody small{display:block;color:#86421a;font-weight:500}td a{display:block;color:#794012;font-size:14px;font-weight:600}#focus>a{display:inline-block;margin-top:20px}#diary{scroll-margin:10px}
+@media(max-width:740px){.plate{grid-template-columns:27% 1fr;gap:10px}.labels{padding-right:12px;font-size:14px;line-height:1.6}.labels div{padding:10px 0}.flask{width:100%;max-height:420px;align-self:center;height:86%;min-height:0}.band{font-size:14px}.b1,.b2{writing-mode:vertical-rl;display:grid;place-items:center;letter-spacing:1px}.b2{top:31%}.parallel{grid-template-columns:1fr}.reading{font-size:16px}blockquote{padding:12px 18px;font-size:17px}.rooms{grid-template-columns:repeat(3,1fr)}.rooms a{padding:12px 8px}.rooms a h3{font-size:16px}.rooms a span{display:block;font-size:12px;margin:2px 0}.rooms a p{font-size:13px;padding:0}.rooms a:after{display:none}table,tbody,tr,th,td{display:block;width:100%}thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}tbody tr{padding:12px 14px;margin-bottom:10px;border-radius:10px}tbody th,td{padding:4px 0}tbody small{display:inline;margin-left:10px}td{display:grid;grid-template-columns:56px 1fr}td:before{content:attr(data-label);font-size:14px;color:#83603b;font-weight:600}td a{grid-column:2}.rooms a h3{white-space:normal}}
+@media print{.savebar,nav{display:none}tr,.plate,.parallel{break-inside:avoid}*{print-color-adjust:exact}}
+
+.demo-note{background:#fae5c6;color:#7a3d12;text-align:center;font-size:13px;line-height:1.6;padding:7px 12px}
+</style></head><body>
+<div class="demo-note">虚构示范　·　人物、对话和日期都是编的，只用来展示认知之镜交付的样子</div>
+<header><b>认知之镜</b><nav><a href="#bottle">小瓶子</a><a href="#house">大房子</a><a href="#focus">本月实践</a><a href="#diary">写下今天 ↘</a></nav></header>
+<main><section id="bottle">
+<div class="hero"><small>认知之镜 V5.0　／　虚构示范</small>
+<h1>你说想让小许独立判断，<br>周一却改完方案才问他，<br>周五又替他回了客户。</h1>
+<p>他独自做判断的那一分钟，究竟留在了哪里？</p>
+<a href="#focus">下次，我可以怎么选 ↓</a></div>
+<div class="intro">
+<h2>我的小瓶子</h2>
+<h3>一看到可能出错，我就先把它补上。</h3>
+<p>你已经说过自己“有点放不下手”。再往里看一层，我怀疑你最难察觉的，是时间早就宽裕了，你却还在用“来不及”时的办法。</p>
+</div>
+<figure class="plate">
+<div class="flask" aria-hidden="true"><div class="cork"></div><div class="glass"></div><div class="band b1">瓶口</div><div class="band b2">瓶颈</div><div class="band b3">瓶身</div><div class="band b4">瓶底</div></div>
+<div class="labels">
+<div><b>瓶口 · 多一个选择</b>先看离截止还有多久，再决定要不要接手。</div>
+<div><b>瓶颈 · 前提悄悄变了</b>“来不及了”在紧急时成立，时间宽裕时你也照这样做。</div>
+<div><b>瓶身 · 熟练的办法</b>一看到方案里可能出错的地方，先亲手改好，事情当场就稳了。</div>
+<div><b>瓶底 · 珍惜的价值</b>交出去的东西，不能让客户失望。</div>
+</div>
+</figure>
+<div class="reading">
+<h3>你为什么如此相信“我先改一下”</h3>
+<p>去年秋天的一次发布，前一晚你发现报价表里有个公式错了。你一个人改到凌晨，第二天客户签了字。后来你几次提到这件事，说“那次要是等别人，就来不及了”。对你而言，亲手兜底确实救过一次场。</p>
+<p>这段经历让我理解了你的习惯。只要先改好，结果就稳；结果稳了，大家就放心。三月以来，你在方案评审、周会纪要和客户群里做的选择，都指向同一个结果，<strong>交出去的东西，必须先过我这一关。</strong></p>
+<h3>两次选择，分岔都在“还有多少时间”</h3>
+<p>3 月 11 日周一，小许交来方案，你回了一句“你先定”。当晚你把方案改了三处，第二天早上发回去，问他“这样行不行”。</p>
+<p>3 月 15 日周五，客户在群里问上线时间。小许正在打字，你先回了“下周三”。那一次，离客户要的答复期限还有两天。</p>
+<div class="parallel"><div><b>交付只剩十分钟时</b>你替同事答完，客户及时得到准信。这时接手，是对的。</div><div><b>离截止还有两天时</b>你同样先发了自己的答案。答案一发，就很难知道小许独自会怎么选。</div></div>
+<h3>同一件事，为什么会越做越顺手</h3>
+<p>你看到一处可能出错，伸手改掉，事情马上稳了。客户满意，上级说“还是你靠谱”。每一次接手都有立刻的回报，而小许本可以得到的那次练习，没人会提起。下一次，你更习惯先伸手。</p>
+<p>这就是我怀疑的瓶颈。<strong>“来不及”只在紧急时成立；时间宽裕了，你还是先伸手。最先到手的回报，挤掉了你真正想要的结果，让他能独立判断。</strong>这是根据两段材料的推断，还需要你来判断。</p>
+<h3>哪里我可能看错了</h3>
+<p>4 月的季度复盘会，你让新人主持，自己只在最后补了一句。场合本来就是为培养人设计的时候，你能忍住不接手。所以我把判断缩小到日常工作：信号一出现，你会先伸手。</p>
+<p>还有另一种解释：也许不是习惯，而是客户确实只认你。两种解释会预测不同的结果。下次时间宽裕时，让小许先回客户。如果客户照样接受，更像习惯；如果客户追着要你确认，更像角色要求，<strong>我就该撤回“抢答挤掉了练习”的推断。</strong></p>
+<blockquote><small>一句可以拿来辨认自己的话 · 供你修正</small>当我看到同事的方案里可能有问题时，我习惯先改好再问他，因为这样结果最稳。它在截止前十分钟帮了我；时间宽裕时，我容易漏掉他独自判断的机会。下次一想说“我先顺手改一下”，我还可以先问一句“离截止还有多久？”</blockquote>
+</div>
+<p class="meta">本页全部为虚构示范：人物、对话、日期都是编的。真实的镜子只根据你和常用智能体的长期互动生成，并注明取材范围和未知。</p>
+</section>
+<section id="house"><h2>我的大房子</h2>
+<p>保留实践之室里“能救场”的本事，先打开他者之室。点任一房间，看看同一件事还可以怎么做。</p>
+<div class="roof">容得下未知，也改得了主意</div>
+<div class="rooms"><a href="#r1"><h3>求真之室</h3><p>哪件事能证明不必你兜底？</p></a>
+<a href="#r2"><h3>求道之室</h3><p>“负责”还有别的意思吗？</p></a>
+<a href="#r3"><h3>创造之室</h3><p>少改一处，方案会怎样？</p></a>
+<a href="#r4" class="chosen"><h3>他者之室<span>本月</span></h3><p>先听他讲三分钟</p></a>
+<a href="#r5"><h3>未知之室</h3><p>让一个问题晚半天答</p></a>
+<a href="#r6"><h3>实践之室<span>已有优势</span></h3><p>你真的能救场</p></a>
+<a href="#r7"><h3>审美之室</h3><p>他的方案好在哪？</p></a>
+<a href="#r8"><h3>静默之室</h3><p>有什么可以不回？</p></a>
+<a href="#r9"><h3>反思之室</h3><p>哪次接手其实不必？</p></a>
+</div>
+<div class="floor">地基 · 真实经历、身体感受、人与人的关系</div>
+<h3 class="transition">九个维度，九种可以多出来的选择</h3>
+<p class="meta">左边是已有做法或待探索的问题，右边是可以试的变化。“探索”表示材料还不够。本月只选高亮的一行。</p>
+<table><thead><tr><th scope="col">维度</th><th scope="col">从 · 我熟悉的起点</th><th scope="col">到 · 多一种选择</th><th scope="col">什么时候值得试</th></tr></thead><tbody><tr id="r1"><th scope="row">求真</th><td data-label="从">看到可能出错，就当作一定会出错</td><td data-label="到">先说清什么结果能证明它其实没问题</td><td data-label="时机">下一份同事交来的方案</td></tr>
+<tr id="r2"><th scope="row">求道</th><td data-label="从">把“负责”理解为结果不出错</td><td data-label="到">也把“让别人学会”算进负责</td><td data-label="时机">年底给团队写评价时</td></tr>
+<tr id="r3"><th scope="row">创造</th><td data-label="从">把方案改到自己满意</td><td data-label="到">只标出问题，留给作者自己改</td><td data-label="时机">一份不急着交的方案</td></tr>
+<tr id="r4" class="chosen"><th scope="row">他者<small>本月</small></th><td data-label="从">读方案时猜他为什么这样写</td><td data-label="到">先请他讲三分钟思路，再开口</td><td data-label="时机">离截止还有一天以上时<a href="#focus">试一次 ↓</a></td></tr>
+<tr id="r5"><th scope="row">未知<small>探索</small></th><td data-label="从">客户一问，立刻给准话</td><td data-label="到">说“确认后今天下班前回复”，留出半天</td><td data-label="时机">一个可以等半天的问题</td></tr>
+<tr id="r6"><th scope="row">实践<small>已有优势</small></th><td data-label="从">紧急时亲手救场</td><td data-label="到">救完场，请同事复述一遍怎么做的</td><td data-label="时机">下一次截止前的接手</td></tr>
+<tr id="r7"><th scope="row">审美<small>探索</small></th><td data-label="从">看方案先找错</td><td data-label="到">先说一处写得好的地方</td><td data-label="时机">下一次评审开场</td></tr>
+<tr id="r8"><th scope="row">静默<small>探索</small></th><td data-label="从">群里一有提问就回</td><td data-label="到">一小时内不抢第一个回复</td><td data-label="时机">一个不紧急的工作群提问</td></tr>
+<tr id="r9"><th scope="row">反思</th><td data-label="从">复盘时检查结果对不对</td><td data-label="到">复盘时问一句“这次是谁做的判断”</td><td data-label="时机">下一次周会</td></tr>
+</tbody></table>
+</section>
+<section id="focus"><h2>这 30 天，只留意一个瞬间</h2>
+<h3>下一次你想说“我先顺手改一下”之前。</h3>
+<div class="focus">
+<p><b>先问自己</b>“离截止还有多久？如果超过一天，这次能不能先听他讲？”</p>
+<p><b>给两种答案留位置</b>不到一天，就安心接手，事后请他复述一遍。超过一天，先请小许把结论发来，你隔两小时再看，只标问题，不直接改。</p>
+<p><b>能推翻我的事实</b>如果几次时间宽裕时你都等了，却发现客户只认你的答复，我就该把“习惯”改成“角色要求”。如果没遇到这样的时刻，就保留未知。</p>
+</div><a href="#diary">写下今天的选择 ↓</a></section>
+<section id="diary" data-cycle="demo-cognitive-mirror-v5">
+<h2>我的 30 天</h2><small>示范页：可以试着写几句，再点保存，看看下载的效果。</small>
+<p>今天，哪一刻值得留下？一句话就够了。也可以留空。</p>
+<noscript>预览未启用脚本。请下载文件，用桌面浏览器打开后记录。</noscript><div id="days"></div>
+<details><summary>文件内的记录副本（下载后更新）</summary><pre id="entries" style="white-space:pre-wrap;overflow-wrap:anywhere">[]</pre></details>
+<p>第 30 天结束后，将最新下载的 HTML 和 V5.0 蓝图一起交回原智能体，说“再照一次，请对照起点重画两张图”。</p>
+<div class="savebar"><button type="button" id="save">保存含记录的 HTML</button>
+<p role="status" id="status">输入后请保存新版。下次打开最新下载的文件。</p></div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('diary'), days=root.querySelector('#days'),
+ status=root.querySelector('#status'), key='mirror:'+root.dataset.cycle;
+ if(!days.children.length) for(let i=1;i<=30;i++){
+   const d=document.createElement('details'), h=document.createElement('summary'),
+   t=document.createElement('textarea');
+   h.textContent='第 '+i+' 天'; t.setAttribute('aria-label','第 '+i+' 天记录');
+   t.rows=3; t.style.cssText='width:100%;box-sizing:border-box;font:inherit';
+   d.append(h,t); days.append(d);
+ }
+ const fields=[...days.querySelectorAll('textarea')];
+ const values=()=>fields.map(t=>t.value);
+ const openNext=()=>{const t=fields.find(t=>!t.value.trim())||fields[29];t.parentElement.open=true};
+ const saved=JSON.parse(root.querySelector('#entries').textContent);
+ fields.forEach((t,i)=>t.value=saved[i]||'');
+ let cache=null;
+ try{cache=JSON.parse(localStorage.getItem(key))}catch{}
+ if(Array.isArray(cache)&&cache.length===30&&cache.every(x=>typeof x==='string')
+   &&JSON.stringify(cache)!==JSON.stringify(values())){
+   if(confirm('此浏览器还有一份不同的同轮草稿。确定载入草稿？取消则保留文件内记录。'))
+     fields.forEach((t,i)=>t.value=cache[i]);
+ }
+ const mark=()=>fields.forEach(t=>t.parentElement.classList.toggle('written',Boolean(t.value.trim())));
+ mark(); openNext();
+ days.addEventListener('input',()=>{
+   mark();
+   try{localStorage.setItem(key,JSON.stringify(values()));
+     status.textContent='已暂存到此浏览器。请保存新版，原文件不会自动更新。'}
+   catch{status.textContent='浏览器未暂存，请立即保存含记录的 HTML。'}
+ });
+ function pack(html,logs){
+   const safe=JSON.stringify(logs,null,2).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+   return '<!doctype html>\n'+html.replace(/(<pre id="entries"[^>]*>)[\s\S]*?(<\/pre>)/,(_,a,b)=>a+safe+b);
+ }
+ root.querySelector('#save').onclick=()=>{
+   const page=document.documentElement.cloneNode(true);
+   page.querySelector('#days').replaceChildren();
+   page.querySelectorAll('details').forEach(d=>d.open=false);
+   page.querySelector('#status').textContent='继续记录后，请重新保存。';
+   const url=URL.createObjectURL(new Blob([pack(page.outerHTML,values())],{type:'text/html;charset=utf-8'}));
+   const a=document.createElement('a'); a.href=url;
+   a.download='认知之镜-示范-'+Date.now()+'.html'; document.body.append(a); a.click(); a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+   status.textContent='已请求下载，请确认文件已保存。';
+ };
+})();
+</script>
+<footer class="meta">认知之镜 V5.0 · 虚构示范　｜　页面只在本地运行：不联网、不上传，记录只存在你下载的文件里。</footer></main></body></html>

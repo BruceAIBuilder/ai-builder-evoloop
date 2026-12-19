@@ -3,6 +3,11 @@
 ## Unreleased
 
 ### Added
+- **快速构建 Explore** (owner request of 2026-12-19, [proposal](proposals/2026-explore-quick-build.md)): a second way in, next to starter blueprints — try a working piece first, then copy one paragraph to your AI to make your own version.
+  - `/explore/` (`explore/README.md`): gallery of works with live synthetic demos; nav item "快速构建", sidebar group, a home-page section; `explore/TEMPLATE.md` explains how to list a work.
+  - First work: **认知之镜 V5.0** (`explore/cognitive-mirror/`): the blueprint in full (also served as `/explore/cognitive-mirror/blueprint.md` for agents), a work page with two remix paths (use it on yourself / adapt the method), boundaries and status (candidate). The public demo (`site/public/explore/cognitive-mirror/demo.html`) is a made-up team lead, not the author's own page.
+  - `ExploreGallery.vue` and `ExploreWork.vue` (demo in a sandboxed iframe: scripts and downloads only), data from `explore/works.data.ts`.
+  - `scripts/validate.py` checks Explore works (fields, demo file exists, `demo_synthetic: true`, `derived_from` exists, the same "verified needs ≥3 reuse records" gate as starters); 6 negative tests in `scripts/test_validator.py`. `llms.txt` lists Explore works; journey feedback accepts `starter=cognitive-mirror`.
 - **Journey feedback in the guided journey** (phase 2 of the site's Evolve flywheel): `evoloop` skill 0.2.0, rule 9 — after a round, a give-up or being stuck twice on one step, the AI asks once whether the person wants to leave journey feedback, lets them correct the choices, and gives only a prefilled link to `/feedback#journey?…`; the person submits it. Same note in `START.md` and `docs/first-build.md`. Eval cases J09–J11 (show first, link only, never submit; once only; not mid-journey).
 - `scripts/export_feedback.py`: turns the `/admin` download into a [feedback export](schemas/feedback-export.schema.json) for `scripts/triage.py` (journey feedback = uses, prompt copies = opportunities; spam and hidden items left out). Tests in `scripts/test_tools.py`.
 - `/evolve` and `/en/evolve` — "你说，我们改了 / You said, we changed": a dated public log of changes made because of feedback, linked from the home-page closing block; weekly triage steps in `site/README.md`.

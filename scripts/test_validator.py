@@ -112,6 +112,35 @@ def run_starter(name, change, expect) -> bool:
         return hit
 
 
+EXPLORE_BASE = validate.ROOT / "explore" / "cognitive-mirror"
+
+EXPLORE_CASES = [
+    ("Explore work 'verified' without reuse records", ("status: candidate", "status: verified"), "requires at least 3 reuse_records"),
+    ("Explore work with a real-data demo", ("demo_synthetic: true", "demo_synthetic: false"), "demo_synthetic must be true"),
+    ("Explore work whose demo file is missing", ("demo: /explore/cognitive-mirror/demo.html", "demo: /explore/cognitive-mirror/missing.html"), "does not exist"),
+    ("high-risk Explore work", ("risk: 中", "risk: 高"), "high-risk works are not listed"),
+    ("Explore work remixed from an unknown work", ("derived_from: null", "derived_from: no-such-work"), "is not an Explore work"),
+    ("Explore work without the remix section", ("## 改成我的", "## 怎么用"), "missing section '## 改成我的'"),
+]
+
+
+def run_explore(name, change, expect) -> bool:
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp) / EXPLORE_BASE.name
+        d.mkdir()
+        (d / "blueprint.md").write_text((EXPLORE_BASE / "blueprint.md").read_text(encoding="utf-8"), encoding="utf-8")
+        text = (EXPLORE_BASE / "README.md").read_text(encoding="utf-8")
+        assert change[0] in text, f"mutation anchor not found: {change[0]!r}"
+        (d / "README.md").write_text(text.replace(change[0], change[1], 1), encoding="utf-8")
+        r = validate.Report()
+        validate.validate_explore_work(d, {EXPLORE_BASE.name}, r)
+        hit = any(expect in e for e in r.errors)
+        print(f"{'PASS' if hit else 'FAIL'}  rejects: {name}")
+        if not hit:
+            print("      errors were:", r.errors or "(none)")
+        return hit
+
+
 def main() -> int:
     # sanity: the base case itself must be valid
     r = validate.Report()
@@ -125,7 +154,12 @@ def main() -> int:
     if r.errors:
         print("Base starter is not valid; fix it first:", *r.errors, sep="\n  ")
         return 1
-    results = [run_one(*c) for c in CASES] + [secret_scan_test()] + [run_starter(*c) for c in STARTER_CASES]
+    r = validate.Report()
+    validate.validate_explore_work(EXPLORE_BASE, {EXPLORE_BASE.name}, r)
+    if r.errors:
+        print("Base Explore work is not valid; fix it first:", *r.errors, sep="\n  ")
+        return 1
+    results = [run_one(*c) for c in CASES] + [secret_scan_test()] + [run_starter(*c) for c in STARTER_CASES] + [run_explore(*c) for c in EXPLORE_CASES]
     ok = sum(results)
     print(f"\n{ok}/{len(results)} negative tests passed")
     return 0 if ok == len(results) else 1

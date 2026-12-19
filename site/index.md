@@ -17,6 +17,35 @@ hero:
 
 <HeroPaths lang="zh" />
 
+## 快速构建：看到喜欢的，改成你的
+
+<p class="section-lead">先试一个别人用 AI 做好的作品，喜欢就复制一段话给你的 AI，做出属于你的版本。</p>
+
+<div class="card-grid two">
+<div class="x-card">
+
+<p class="kicker">个人成长 · 首个作品</p>
+
+### [认知之镜](/explore/cognitive-mirror/)
+
+一面陪你 30 天的镜子：看清你最信任的思维方式在哪一步限制了你，再试着打开一扇新门。
+
+<p><a class="no-icon" href="/explore/cognitive-mirror/demo.html" target="_blank" rel="noopener">试一试示范 ↗</a> · <a href="/explore/cognitive-mirror/#改成我的">改成我的 →</a></p>
+
+</div>
+<div class="x-card">
+
+<p class="kicker">上架你的作品</p>
+
+### [下一个作品，可能是你做的](/explore/template)
+
+用 AI 做出了别人也想要的东西？一个虚构示范、一份蓝图、一页说明，就能上架。
+
+</div>
+</div>
+
+[全部作品 →](/explore/)
+
 ## 从一个起步蓝图开始
 
 起步蓝图是写好的一整段指令，复制给你的 AI，它会按三飞轮带你做出一个能运行的作品。

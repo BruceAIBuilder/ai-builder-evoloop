@@ -37,6 +37,8 @@ CASES = ROOT / "cases"
 SKILLS = ROOT / "skills"
 TEMPLATES = ROOT / "templates"
 STARTERS = ROOT / "starters"
+EXPLORE = ROOT / "explore"
+SITE_PUBLIC = ROOT / "site" / "public"
 SCHEMA = ROOT / "schemas" / "case.schema.json"
 
 REQUIRED_CASE_FILES = ["case.yaml", "BLUEPRINT.md", "BUILD.md", "EVOLVE.md"]
@@ -61,6 +63,12 @@ STARTER_RISKS = {"低", "中"}  # high-risk tasks are not turned into starters
 STARTER_STATUS = {"candidate", "verified"}
 CHECK_STATES = {"pass", "fail", "not_checked", "tool_error", "not_applicable"}
 STARTER_VERIFIED_MIN_REUSE = 3
+
+# Explore works (explore/<slug>/README.md): a working piece with a synthetic demo that others remix. See explore/TEMPLATE.md.
+EXPLORE_SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+EXPLORE_CATEGORIES = {"personal-growth", "ai-work", "work-scene", "learning"}
+EXPLORE_TEXT_FIELDS = ["title", "tagline", "kind", "version", "maker", "needs"]
+EXPLORE_SECTIONS = ["## 你会得到什么", "## 改成我的", "## 边界", "## 用过之后", "## 版本与许可"]
 
 # (copy in skill assets) -> (canonical template)
 SYNC_PAIRS = [
@@ -375,6 +383,90 @@ def validate_starter_file(f: Path, r: Report) -> None:
         r.err(where, "section '复制这段给你的 AI' must contain a ```text block to copy")
 
 
+def validate_reuse_fields(fm: dict, where: str, r: Report) -> None:
+    """tested_on / reuse_records and the 'verified' gate, shared by starters and Explore works."""
+    tested = fm.get("tested_on")
+    reuse = fm.get("reuse_records")
+    if not isinstance(tested, list):
+        r.err(where, "tested_on must be a list (empty = not tested yet)")
+        tested = []
+    if not isinstance(reuse, list):
+        r.err(where, "reuse_records must be a list (empty = no reuse yet)")
+        reuse = []
+    for i, t in enumerate(tested):
+        if not isinstance(t, dict) or not t.get("tool") or not t.get("date") or t.get("result") not in CHECK_STATES:
+            r.err(where, f"tested_on[{i}] needs tool, date and a result in {sorted(CHECK_STATES)}")
+    for i, u in enumerate(reuse):
+        if not isinstance(u, dict) or not u.get("by") or not u.get("date") or not u.get("result") or not u.get("link"):
+            r.err(where, f"reuse_records[{i}] needs by, date, result and link")
+    if fm.get("status") == "verified":
+        if len(reuse) < STARTER_VERIFIED_MIN_REUSE:
+            r.err(where, f"status 'verified' requires at least {STARTER_VERIFIED_MIN_REUSE} reuse_records by others")
+        if not any(isinstance(t, dict) and t.get("result") == "pass" for t in tested):
+            r.err(where, "status 'verified' requires at least one tested_on record with result 'pass'")
+
+
+def validate_explore_work(d: Path, slugs: set[str], r: Report) -> None:
+    f = d / "README.md"
+    where = rel(f)
+    if not EXPLORE_SLUG_RE.match(d.name):
+        r.err(rel(d), "Explore folder name must be lower-case letters, digits and hyphens")
+    fm, body = parse_frontmatter(f.read_text(encoding="utf-8"))
+    if not isinstance(fm, dict):
+        r.err(where, "Explore work must start with valid YAML frontmatter (see explore/TEMPLATE.md)")
+        return
+    for k in EXPLORE_TEXT_FIELDS:
+        if not isinstance(fm.get(k), str) or not fm[k].strip():
+            r.err(where, f"{k} must be a non-empty string")
+    if fm.get("category") not in EXPLORE_CATEGORIES:
+        r.err(where, f"category must be one of {sorted(EXPLORE_CATEGORIES)}")
+    if fm.get("risk") not in STARTER_RISKS:
+        r.err(where, f"risk must be one of {sorted(STARTER_RISKS)}; high-risk works are not listed")
+    if fm.get("status") not in STARTER_STATUS:
+        r.err(where, f"status must be one of {sorted(STARTER_STATUS)}")
+    if not isinstance(fm.get("minutes_to_first_use"), int):
+        r.err(where, "minutes_to_first_use must be an integer")
+    added = fm.get("added")
+    if not (hasattr(added, "isoformat") or (isinstance(added, str) and re.match(r"^\d{4}-\d{2}-\d{2}$", added))):
+        r.err(where, "added must be a date YYYY-MM-DD")
+    # The demo is public: it must exist in site/public and be synthetic.
+    demo = fm.get("demo")
+    if not isinstance(demo, str) or not demo.startswith(f"/explore/{d.name}/"):
+        r.err(where, f"demo must be a path under /explore/{d.name}/ (a file in site/public)")
+    elif not (SITE_PUBLIC / demo.lstrip("/")).is_file():
+        r.err(where, f"demo file site/public{demo} does not exist")
+    if fm.get("demo_synthetic") is not True:
+        r.err(where, "demo_synthetic must be true: public demos use made-up people and data only")
+    cover = fm.get("cover")
+    if cover and not (SITE_PUBLIC / str(cover).lstrip("/")).is_file():
+        r.err(where, f"cover file site/public{cover} does not exist")
+    bp = fm.get("blueprint")
+    if bp and not (d / str(bp)).is_file():
+        r.err(where, f"blueprint file '{bp}' does not exist next to README.md")
+    src = fm.get("derived_from")
+    if src and src not in slugs:
+        r.err(where, f"derived_from '{src}' is not an Explore work in this repository")
+    validate_reuse_fields(fm, where, r)
+    if "<ExploreWork />" not in body:
+        r.err(where, "add <ExploreWork /> under the title (the demo and the two buttons)")
+    for sec in EXPLORE_SECTIONS:
+        if not re.search(rf"^{re.escape(sec)}\s*$", body, re.M):
+            r.err(where, f"missing section '{sec}'")
+    m = re.search(r"^## 改成我的\s*$(.*?)(?=^## [^#])", body, re.M | re.S)
+    if m and "```text" not in m.group(1):
+        r.err(where, "section '改成我的' must contain a ```text block to copy")
+
+
+def validate_explore(r: Report) -> int:
+    if not EXPLORE.is_dir():
+        return 0
+    dirs = sorted(p for p in EXPLORE.iterdir() if p.is_dir() and (p / "README.md").is_file())
+    slugs = {p.name for p in dirs}
+    for d in dirs:
+        validate_explore_work(d, slugs, r)
+    return len(dirs)
+
+
 def validate_starters(r: Report) -> int:
     if not STARTERS.is_dir():
         return 0
@@ -439,10 +531,11 @@ def main(argv: list[str]) -> int:
             validate_case(d, schema, r)
         validate_skills(r)
         n_starters = validate_starters(r)
+        n_explore = validate_explore(r)
         validate_sync(r)
         validate_evals(r)
-        scan_secrets([CASES, SKILLS, STARTERS], r)
-        print(f"Checked {len(case_dirs)} case(s), {n_starters} starter blueprint(s), skills, template sync, evals.")
+        scan_secrets([CASES, SKILLS, STARTERS, EXPLORE, SITE_PUBLIC / "explore"], r)
+        print(f"Checked {len(case_dirs)} case(s), {n_starters} starter blueprint(s), {n_explore} Explore work(s), skills, template sync, evals.")
 
     for line in r.warnings + r.errors:
         print(line)

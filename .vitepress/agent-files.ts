@@ -132,6 +132,7 @@ const LLMS_SECTIONS: { title: string; entries: Entry[] }[] = [
       { src: 'skills/evoloop/SKILL.md', text: 'evoloop 引导 Skill', note: '用户把本站或仓库发给你时：由你带他一步步走完一轮三飞轮（English）。' },
       { src: 'docs/agents.md', note: '各 Agent（Claude Code、Codex、Gemini CLI、Grok Build、Muse Code、Hermes、OpenClaw、WorkBuddy）的 Skill 位置、安装命令和继续方式。' },
       { src: 'starters/README.md', text: '起步蓝图 Starter blueprints', note: '第一个 AI 作品和工作场景的起点。任务相近时先推荐它。' },
+      { src: 'explore/README.md', text: '快速构建 Explore', note: '已经能打开的作品：先试示范，再按作品页“改成我的”那一节带用户做自己的版本。' },
       { src: 'docs/first-build.md', note: '给新手：从起步蓝图造出第一个能运行的 AI 作品。' },
       { src: 'docs/quickstart.md', note: '用一个低风险任务走完 Blueprint → Build → Evolve。' },
       { src: 'templates/launch-prompt.md', note: '给人复制的启动指令、六张场景卡、AI 打不开网址时的离线完整版。' },
@@ -206,6 +207,12 @@ export function writeAgentFiles(outDir: string, ctx: AgentFileContext): void {
   if (starters.length) {
     lines.push('## 起步蓝图 Starter blueprints', '')
     for (const s of starters) lines.push(`- [${ctx.title(s)}](${ctx.site}${mdUrl(ctx.pageUrl(s))})`)
+    lines.push('')
+  }
+  const works = docSources.filter((s) => /^explore\/[^/]+\/README\.md$/.test(s)).sort()
+  if (works.length) {
+    lines.push('## 快速构建 Explore', '')
+    for (const s of works) lines.push(`- [${ctx.title(s)}](${ctx.site}${mdUrl(ctx.pageUrl(s))})`)
     lines.push('')
   }
   lines.push('## 模板 Templates', '')
