@@ -132,6 +132,20 @@ function starterItems(category: string): DefaultTheme.SidebarItem[] {
     .map((s) => item(s))
 }
 
+// Explore works (快速构建): one folder per work, explore/<slug>/README.md (+ optional blueprint.md).
+function exploreItems(): DefaultTheme.SidebarItem[] {
+  return fs
+    .readdirSync(path.join(ROOT, 'explore'), { withFileTypes: true })
+    .filter((d) => d.isDirectory() && exists(`explore/${d.name}/README.md`))
+    .map((d) => d.name)
+    .sort()
+    .map((name) => {
+      const base = `explore/${name}`
+      const subs = exists(`${base}/blueprint.md`) ? [item(`${base}/blueprint.md`, '蓝图全文')] : []
+      return { text: title(`${base}/README.md`), link: pageUrl(`${base}/README.md`), collapsed: subs.length ? true : undefined, items: subs.length ? subs : undefined }
+    })
+}
+
 function templateItems(): DefaultTheme.SidebarItem[] {
   return SOURCES.filter((s) => /^templates\/[^/]+\.md$/.test(s))
     .sort()
@@ -151,6 +165,11 @@ const zhSidebar: DefaultTheme.Sidebar = [
       item('AGENTS.md', 'AGENTS.md（GitHub 模式入口）'),
       item('README.zh-CN.md', '概览'),
     ],
+  },
+  {
+    text: '快速构建',
+    collapsed: false,
+    items: [item('explore/README.md', '全部作品'), ...exploreItems(), item('explore/TEMPLATE.md', '上架你的作品')],
   },
   {
     text: '起步蓝图',
@@ -219,6 +238,7 @@ const enSidebar: DefaultTheme.Sidebar = [
     text: 'Chinese documentation',
     items: [
       item('docs/first-build.md', 'Build your first AI piece (zh)'),
+      item('explore/README.md', 'Explore: remix a working piece (zh)'),
       item('starters/README.md', 'Starter blueprints (zh)'),
       item('docs/why-ai-builder.md', 'Vision and origins (zh)'),
       item('docs/quickstart.md', 'Quickstart (zh)'),
@@ -312,6 +332,7 @@ export default defineConfig({
           nav: [
             { text: 'AI 新手', link: '/docs/first-build' },
             { text: 'AI Builder', link: '/start' },
+            { text: '快速构建', link: '/explore/' },
             { text: '起步蓝图', link: '/starters/' },
             { text: '工程体系', link: '/engineering' },
             { text: '工具包', link: '/skills/evoloop-builder/' },

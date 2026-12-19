@@ -7,6 +7,8 @@ import HeroPaths from './components/HeroPaths.vue'
 import FeedbackBoard from './components/FeedbackBoard.vue'
 import AdminPanel from './components/AdminPanel.vue'
 import PageFeedback from './components/PageFeedback.vue'
+import ExploreGallery from './components/ExploreGallery.vue'
+import ExploreWork from './components/ExploreWork.vue'
 
 let counter = 0
 
@@ -43,6 +45,8 @@ export default {
     app.component('HeroPaths', HeroPaths)
     app.component('FeedbackBoard', FeedbackBoard)
     app.component('AdminPanel', AdminPanel)
+    app.component('ExploreGallery', ExploreGallery)
+    app.component('ExploreWork', ExploreWork)
   },
   setup() {
     const route = useRoute()

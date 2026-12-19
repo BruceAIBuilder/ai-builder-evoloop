@@ -19,6 +19,7 @@ Skills live in `skills/` (also exposed at `.agents/skills/` and `.claude/skills/
 ## Repository map
 
 - `starters/` — starter blueprints (起步蓝图): ready-to-use prompts with a filled lite blueprint, for a first AI piece (`ai-work`) or a work scene (`work-scene`). Offer a matching one before a blank blueprint. A starter is `candidate` until ≥3 reuse records by others (the validator checks).
+- `explore/<slug>/` — Explore works (快速构建): a working piece with a synthetic demo in `site/public/explore/<slug>/`, and a "改成我的" section that others copy to their AI to remix it. When the user sends a work page, show the demo first, then run one flywheel round asking only how their version differs. Same `candidate`/`verified` rule as starters (the validator checks); demos must be synthetic.
 - `START.md` — the entry page for AI agents given only the website URL (`/start`): website mode vs GitHub mode, first turn, reading order. Keep it short and self-contained.
 - `ENGINEERING.md` — the engineering system (start here for concepts).
 - `docs/` — quickstart, case protocol, vendor best practices, governance & safety, operations playbook, framework source notes.

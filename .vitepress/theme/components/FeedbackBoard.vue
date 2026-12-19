@@ -111,7 +111,7 @@ const T = {
 const t = computed(() => T[lang.value])
 
 const STARTERS = ['ai-character', 'web-mini-app', 'doc-qa-bot', 'study-cards', 'work-cockpit', 'data-dashboard', 'ppt-builder',
-  'weekly-report', 'meeting-notes-to-todos', 'customer-email-draft', 'research-brief', 'first-skill']
+  'weekly-report', 'meeting-notes-to-todos', 'customer-email-draft', 'research-brief', 'first-skill', 'cognitive-mirror']
 const TOOLS: [string, string][] = [
   ['claude', 'Claude'], ['chatgpt', 'ChatGPT'], ['gemini', 'Gemini'], ['deepseek', 'DeepSeek'], ['doubao', '豆包 Doubao'],
   ['kimi', 'Kimi'], ['qwen', '通义千问 Qwen'], ['claude-code', 'Claude Code'], ['codex', 'Codex'], ['gemini-cli', 'Gemini CLI'],
