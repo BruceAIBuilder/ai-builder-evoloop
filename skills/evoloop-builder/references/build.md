@@ -11,6 +11,12 @@
 
 Also review in reverse when models improve: fold a sub-agent back (prompts → skills, API calls → tools), one at a time, comparing evals per task over multiple runs.
 
+**Parallel building (S3 only, on trial):**
+- *Done is not passed.* A worker's "completed" is progress, never a check result. Start dependent work only when the required checks are `pass`; `not_checked` and `tool_error` do not unblock. Checks come from executable tests or someone who did not build that slice.
+- *One run package per worker*, for its slice only, readable without the earlier conversation. Writable areas must not overlap. A retry keeps the run package and gets a new run_id.
+- *A person's review capacity sets the parallel limit.* When results wait for review, stop dispatching. Count review, merge and rework time as cost.
+- Agreement between AIs is not a check; disagreement marks where a person may need to decide.
+
 ## Tools for agents
 
 Few and task-shaped (not one tool per endpoint) · clear namespaced names · high-signal responses with sensible truncation and a concise/detailed mode · actionable errors (expected format, example) · "no result" distinct from "query failed" · read before write; split side effects into prepare → authorized execute → query status · identity/tenant injected by the trusted runtime, never by the model · improve tools with evals and trace reading.

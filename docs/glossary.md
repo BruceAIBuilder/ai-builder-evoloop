@@ -26,7 +26,7 @@
 | **进度** | `in_progress` · `completed` · `stopped` · `blocked` · `unknown` | 一次运行、一个会话、一轮工作的进度 | 检查结果 |
 | **阶段（分开记录）** | 运行物：`built` / `trialed` / `real_use` / `reusable`；运行范围：`none` / `offline_replay` / `live_shadow` / `real_business`；采用：`none` / `pilot` / `formal` | 运行记录、回执、案例 | — |
 
-规则：`not_checked`、`tool_error` 都不是 `pass`；`in_progress` 只用于门和进度，不用于单项检查。门的 `in_progress` 只在观察窗或证据收集还在进行时使用；观察窗已经结束、证据仍不够判断时写 `not_checked`，证据显示不满足条件时写 `fail`。
+规则：`not_checked`、`tool_error` 都不是 `pass`；进度的 `completed` 也不是 `pass`；`in_progress` 只用于门和进度，不用于单项检查。门的 `in_progress` 只在观察窗或证据收集还在进行时使用；观察窗已经结束、证据仍不够判断时写 `not_checked`，证据显示不满足条件时写 `fail`。
 
 ## 3. 同一概念的不同说法
 

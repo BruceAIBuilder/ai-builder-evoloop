@@ -14,6 +14,7 @@ No visitor feedback yet. The log starts with the first one.
 
 | Date | From | What changed | Change |
 |---|---|---|---|
+| 2026-12-23 | Maintainer review | Engineering system v1.2 candidate: when several AIs build in parallel, "done" is not "passed", each AI gets its own run package, and a person's review capacity sets how many run at once (on trial) | [PR #23](https://github.com/BruceAIBuilder/ai-builder-evoloop/pull/23) |
 | 2026-12-17 | Maintainer review | The site's "build receipt" is renamed "journey feedback", so it is not confused with the method's build receipt template; after a round, a give-up or being stuck twice, the AI asks once whether you want to leave journey feedback, gives you only a prefilled link, and you submit it yourself; this page added | [PR #21](https://github.com/BruceAIBuilder/ai-builder-evoloop/pull/21) |
 | 2026-12-16 | Maintainer review | Home page closes with "Build, feed back, evolve, round after round"; message board, page feedback, journey feedback and maintainer page added; home-page agent list trimmed | [PR #20](https://github.com/BruceAIBuilder/ai-builder-evoloop/pull/20) |
 

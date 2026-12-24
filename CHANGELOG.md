@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- **Engineering system v1.2-candidate** (owner request of 2026-12-23, [proposal](proposals/2026-parallel-build.md), on trial): three rules for S3 parallel building in `ENGINEERING.md` §3.2 — done is not passed; one run package per worker; a person's review capacity sets the parallel limit. Optional block in `templates/run-package.md`; `evoloop-builder` 0.2.0; eval cases M09–M11 (`not_run`); Orca and two vendor sources in `docs/vendor-best-practices.md`. No new framework term, numbered concept or required field; definitions, B1–B9, gates and decisions unchanged.
 - **快速构建 Explore** (owner request of 2026-12-19, [proposal](proposals/2026-explore-quick-build.md)): a second way in, next to starter blueprints — try a working piece first, then copy one paragraph to your AI to make your own version.
   - `/explore/` (`explore/README.md`): gallery of works with live synthetic demos; nav item "快速构建", sidebar group, a home-page section; `explore/TEMPLATE.md` explains how to list a work.
   - First work: **认知之镜 V5.0** (`explore/cognitive-mirror/`): the blueprint in full (also served as `/explore/cognitive-mirror/blueprint.md` for agents), a work page with two remix paths (use it on yourself / adapt the method), boundaries and status (candidate). The public demo (`site/public/explore/cognitive-mirror/demo.html`) is a made-up team lead, not the author's own page.
