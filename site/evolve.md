@@ -14,7 +14,7 @@ next: false
 
 | 日期 | 来自 | 改了什么 | 改动 |
 |---|---|---|---|
-| 2026-12-23 | 站长复盘 | 工程体系升到 v1.2 候选版：多个 AI 同时构建时，“做完”不等于“通过”，每个 AI 一份运行包，同时开几个由人审得过来的数量决定（试行） | [PR #23](https://github.com/BruceAIBuilder/ai-builder-evoloop/pull/23) |
+| 2026-12-23 | 站长复盘 | 工程体系升到 v1.2 候选版：多个 AI 同时构建时，“做完”不等于“通过”，每个 AI 一份运行包，同时开几个由人审得过来的数量决定（试行） | [PR #24](https://github.com/BruceAIBuilder/ai-builder-evoloop/pull/24) |
 | 2026-12-19 | 站长复盘 | 新增「快速构建」：先试一个能打开的作品，再复制一段话给你的 AI，改成你自己的版本；首个作品是「认知之镜」 | [PR #22](https://github.com/BruceAIBuilder/ai-builder-evoloop/pull/22) |
 | 2026-12-17 | 站长复盘 | 网站上的「构建回执」改名「旅程反馈」，与方法里的构建回执模板区分开；AI 带你走完一轮、放弃或卡住两次时，会问一次要不要留旅程反馈，只给预填链接，由你自己提交；新增本页 | [PR #21](https://github.com/BruceAIBuilder/ai-builder-evoloop/pull/21) |
 | 2026-12-16 | 站长复盘 | 首页结尾改为「构建、反馈、进化，一圈一圈，生生不息」；新增留言板、页面一键反馈、旅程反馈和站长后台；首页 Agent 列表精简 | [PR #20](https://github.com/BruceAIBuilder/ai-builder-evoloop/pull/20) |
