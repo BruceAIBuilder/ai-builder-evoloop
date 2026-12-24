@@ -1,10 +1,10 @@
 ---
 title: AI Builder EvoLoop · AI 三飞轮工程体系
 subtitle: Operational Edition — 可交给 AI 直接执行、可提交案例、可持续进化的开放工程体系
-version: v1.1-candidate (Operational Edition)
+version: v1.2-candidate (Operational Edition)
 base: AI Builder EvoLoop Engineering Framework v1.0 Candidate（工程母本，见 docs/framework/）
 status: candidate — 待权利人审查与实践验证
-date: 2026-12-14
+date: 2026-12-23
 language: zh-CN
 ---
 
@@ -274,6 +274,14 @@ EvoLoop 在此之上增加的东西：
 - 不要因为“看起来更先进”而升级；Agent 通常以延迟和成本换效果。
 - 模型变强后，要**反向审视**：能否把子代理折叠回主循环、把其提示词改为 Skill、把其 API 改为工具，并用评测对比（每次只折叠一个，按任务看变化，多次运行防止偶发退化）。
 
+**确实用到 S3 并行构建时，加三条规则**（试行，依据与否决条件见[提案](proposals/2026-parallel-build.md)；S0–S2 不需要）：
+
+1. **做完不等于通过。** 工人报告“完成”只更新进度，不改变检查结果。后续任务要等前一项的必需检查为 `pass` 才开始；`not_checked` 和 `tool_error` 都不放行。检查由没有参与构建的一方做，或由可执行的测试做。
+2. **每个工人一份运行包。** 只写它那一片的目标、边界、上下文、评测和完成定义，让没看过前面对话的执行者也能开工。并行的几份运行包，可写范围不能重叠。失败重试沿用同一份运行包，换新的 run_id。
+3. **并行数量由人能认真审完多少决定。** 待审的结果积压时，先停止派新任务。成本要算上审查、合并和返工的人时。
+
+几个 AI 给出相同答案，不能代替检查；答案不同，说明这里可能需要人来判断。
+
 ### 3.3 Harness：围绕模型的受控运行环境
 
 | 组件 | 职责 | 最小实现（个人） | 生产实现（组织） |
@@ -374,7 +382,7 @@ flowchart TD
 
 [`templates/run-record.md`](templates/run-record.md) · [`templates/continuation-package.md`](templates/continuation-package.md) · [`templates/run-package.md`](templates/run-package.md)（含代码代理扩展项）· [`templates/build-receipt.md`](templates/build-receipt.md) · [`templates/build-questions.md`](templates/build-questions.md)
 
-反模式：Agent 数量增长而返工与成本上升 · 只写“禁止”而工具可任意执行 · 执行者自评代替结果验证 · 部署命令成功就宣布业务成功 · 为让测试通过而修改评分规则。
+反模式：Agent 数量增长而返工与成本上升 · 把工人报告的“完成”当作检查通过 · 只写“禁止”而工具可任意执行 · 执行者自评代替结果验证 · 部署命令成功就宣布业务成功 · 为让测试通过而修改评分规则。
 
 ---
 
@@ -629,7 +637,7 @@ C_total = C_intent + C_context + C_execution + C_verification
 | 文档 | 版本 | 关系 |
 |---|---|---|
 | 工程母本 | v1.0 Candidate | 定义与参考规范（发布审查中，见 docs/framework/） |
-| 本操作版 | v1.1-candidate | 在母本基础上增加厂商对齐、Kit 与案例协议；不改变母本定义 |
+| 本操作版 | v1.2-candidate | 在母本基础上增加厂商对齐、Kit 与案例协议；v1.2 增加 S3 并行构建的三条试行规则（§3.2）；不改变母本定义 |
 | 通用协作协议 | v3.1 Candidate | 九要素、执行内核等的来源，保持独立版本链 |
 
 ### 11.2 证据边界
@@ -649,4 +657,4 @@ C_total = C_intent + C_context + C_execution + C_verification
 
 ---
 
-**Blueprint. Build. Evolve.** — *AI Builder EvoLoop · Engineering System v1.1-candidate*
+**Blueprint. Build. Evolve.** — *AI Builder EvoLoop · Engineering System v1.2-candidate*

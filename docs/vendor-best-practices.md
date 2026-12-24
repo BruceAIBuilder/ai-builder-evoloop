@@ -18,6 +18,7 @@
 | 资料 | 核心实践（转述） | EvoLoop 落点 |
 |---|---|---|
 | [Building effective agents](https://www.anthropic.com/research/building-effective-agents)（2024-12-19） | 区分 Workflow（预定义代码路径）与 Agent（模型动态决定流程与工具）；先找最简单的方案，只在需要时增加复杂度，可能根本不需要 Agent | B8 最简充分；Build 结构阶梯 S0–S3 |
+| [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)（2025-06-13） | 派给子代理的任务要写清目标、输出格式、可用工具与来源、任务边界，写得含糊会重复劳动；多 Agent 的 token 用量约为普通聊天的 15 倍；多数编码任务可真正并行的部分较少 | Build §3.2 S3 并行构建：每个工人一份运行包；先证明值得并行 |
 | [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)（2025-09-11） | 工具是确定性系统与非确定性 Agent 之间的契约；选对要实现的工具、命名空间划界、返回有意义的上下文、控制 token、把工具描述当提示词来写；用评测和 Agent 自身来迭代工具 | Build §3.4 工具工程；B6 |
 | [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)（2025-09-29） | 上下文是有限资源；追求“最小的高信号 token 集合”；按需探索、压缩、结构化笔记与子代理隔离上下文 | Blueprint §2.6 四层上下文架构 |
 | Agent Skills（2025-10 发布，2025-12-18 作为开放标准，见 [agentskills.io](https://agentskills.io/specification)） | 一个文件夹 + `SKILL.md`；渐进披露：元数据 → 正文 → 资源 | Kit 的 Skill 格式；资产化载体 |
@@ -34,7 +35,7 @@
 | 资料 | 核心实践（转述） | EvoLoop 落点 |
 |---|---|---|
 | [A practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) | Agent = 模型 + 工具 + 指令；先判断确定性方案是否足够；从单 Agent 起步；护栏是分层防御；超过失败阈值或高风险动作时转人工 | CP1；B7；Build §3.8 |
-| [Harness engineering](https://openai.com/index/harness-engineering/)（2026-02-11） | 团队以“零手写代码”为约束构建产品，工程师的主要工作变成设计环境、明确意图、建立反馈回路；人的时间与注意力是唯一稀缺资源 | 三飞轮总体定位：人负责 Blueprint 与 Evolve 的判断，Agent 负责 Build 的执行 |
+| [Harness engineering](https://openai.com/index/harness-engineering/)（2026-02-11） | 团队以“零手写代码”为约束构建产品，工程师的主要工作变成设计环境、明确意图、建立反馈回路；人的时间与注意力是唯一稀缺资源；代码产出变快后，瓶颈转到人的质量检查。该团队的应对是让 Agent 多做自查和互审，人的审查可选 | 三飞轮总体定位：人负责 Blueprint 与 Evolve 的判断，Agent 负责 Build 的执行；§3.2 并行数量由审查能力决定（EvoLoop 的取舍不同：保留独立检查） |
 | [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) | 评测驱动开发；任务特定评测；记录一切以挖掘评测用例；尽量自动化；用人工评估校准自动指标；警惕“感觉评测”与有偏数据集。注：该页面同时说明其托管 Evals 平台已在 2026-11 关停——评测资产应保持可移植 | Build §3.7；“评测资产可移植”原则 |
 | [Evaluate agent workflows · Trace grading](https://developers.openai.com/api/docs/guides/agent-evals/) | 用结构化标准给端到端轨迹（模型调用、工具调用、护栏、交接）打分，回答“是否选对工具/该交接时交接/是否违反策略” | 轨迹评估；Evolve 偏差回溯 |
 | [Codex best practices](https://developers.openai.com/codex/learn/best-practices) | AGENTS.md 是给 Agent 的开放 README，应短而准；只有同样错误重复出现才加规则；把重复工作变成 Skill；稳定后自动化 | 常驻层设计；AGENTS.md |
@@ -77,3 +78,16 @@
 
 - [METR](https://metr.org/blog/2026-02-24-uplift-update/)（2026-02-24）指出：随着 AI 工具普及，愿意参与“禁用 AI”对照的开发者变少、任务选择也会偏移，任务级生产力更难测量——这正是 EvoLoop 要求基线、观察窗与竞争解释的原因。
 - 安全：[OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/) 是威胁建模参考，不构成认证。
+
+## 7. 开源工具实践：Orca
+
+[Orca](https://github.com/stablyai/orca)（MIT）是并行运行多个编码 Agent 的桌面应用。以下依据 2026-12-23 的源码与内置指南（提交 `ea4c01c`），只读了代码，没有安装运行。
+
+| 做法（转述） | EvoLoop 的取舍 |
+|---|---|
+| 每个任务可用独立的 git 工作区；派工说明要写清目标、改动、约束、可编辑范围和完成证据；任务编号与每次派发的编号分开 | 采纳：并入运行包和 run_id，不新增模板 |
+| 工人做完就报成功，即使测试发现了缺陷；依赖它的任务随即解锁。指南提醒：需要好结果才能继续的任务，应读过报告后再启动 | 只采纳提醒：后续任务看检查结果，不看“完成” |
+| 指南建议同时约 4 个工人 | 不采用固定数字，由人的审查能力决定 |
+| 新启动的 Agent 默认带跳过权限确认的参数 | 不采纳：使用前先改为需要确认 |
+
+Orca 是可选工具，不是使用 EvoLoop 的前提；编排功能目前标为实验性。

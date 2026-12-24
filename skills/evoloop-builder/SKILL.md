@@ -3,8 +3,8 @@ name: evoloop-builder
 description: Build, plan, run, evaluate or improve an AI capability (prompt, skill, tool, workflow, agent, automation) with the AI Builder EvoLoop triple flywheel — Blueprint → Build → Evolve. Use when the user wants to turn a real problem or expert know-how into a working AI solution with verifiable real-world value, or mentions EvoLoop, 三飞轮, 共绘蓝图, AI Builder, 九要素, 价值验证. Do not use for trivial one-off questions (answer directly) or for writing a case submission (use evoloop-case-writer).
 license: MIT
 metadata:
-  version: "0.1.0"
-  framework: "AI Builder EvoLoop v1.1-candidate"
+  version: "0.2.0"
+  framework: "AI Builder EvoLoop v1.2-candidate"
   repository: "https://github.com/BruceAIBuilder/ai-builder-evoloop"
 ---
 
@@ -37,7 +37,7 @@ Judge **risk separately** (low / medium / high / pause-and-escalate / refuse). S
 
 ## Step 2 — Build (构建与真实运行)
 
-1. Pick the **simplest sufficient structure**: S0 single call → S1 workflow → S2 bounded single agent → S3 multi-agent. Escalate only with a measured reason.
+1. Pick the **simplest sufficient structure**: S0 single call → S1 workflow → S2 bounded single agent → S3 multi-agent. Escalate only with a measured reason. For S3 parallel building: one run package per worker, no overlapping writable areas, dependents start on checks that `pass` (not on "done"), and no more workers than a person can review.
 2. Define "done" up front (e.g. implement + run tests + fix failures + record evidence) and a budget/stop rule.
 3. Build the smallest runnable thing, test it on normal, edge, negative, and adversarial inputs, then iterate: run → read traces → cluster failures → fix the most common → rerun.
 4. Record checks in five states: `pass | fail | not_checked | tool_error | not_applicable`. Keep artifact state, run scope, and adoption separate. Use [assets/run-record.md](assets/run-record.md).

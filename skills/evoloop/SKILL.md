@@ -4,7 +4,7 @@ description: Lead a person step by step through one full AI Builder EvoLoop roun
 license: MIT
 metadata:
   version: "0.2.0"
-  framework: "AI Builder EvoLoop v1.1-candidate"
+  framework: "AI Builder EvoLoop v1.2-candidate"
   repository: "https://github.com/BruceAIBuilder/ai-builder-evoloop"
 ---
 
