@@ -9,7 +9,7 @@
 | S2 | bounded single agent (Goal + Boundary + Eval + Loop) | measurable context-bloat degradation, true parallelism, tool confusion | with/without eval |
 | S3 | sub-agents / multi-agent | — | measurable gain from parallelism, isolation, or independent verification |
 
-Also review in reverse when models improve: fold a sub-agent back (prompts → skills, API calls → tools), one at a time, comparing evals per task over multiple runs.
+Also review in reverse when models improve: fold a sub-agent back (prompts → skills, API calls → tools), one at a time, comparing evals per task over multiple runs. Same for rules, skills and check steps (on trial): after a model upgrade, remove one at a time and keep it out if the evals hold. Never trim safety, permission or honest-record rules.
 
 **Parallel building (S3 only, on trial):**
 - *Done is not passed.* A worker's "completed" is progress, never a check result. Start dependent work only when the required checks are `pass`; `not_checked` and `tool_error` do not unblock. Checks come from executable tests or someone who did not build that slice.
@@ -32,13 +32,19 @@ One folder + `SKILL.md` (frontmatter `name`, `description`). Description = trigg
 - Grade outcome **and** trajectory (tool choice, parameters, recovery, whether it should have asked).
 - Code graders first; model rubric graders calibrated against human expert labels; weight by error cost.
 - Multiple trials per case; report variance, not the best run.
-- Hillclimb: run all → read traces → cluster failures by root cause → fix the most common → rerun for regressions; set a budget and stop rule; version releases.
+- Hillclimb: run all → read traces → cluster failures by root cause → fix the most common → rerun for regressions; set a budget and stop rule; version releases. Repeat the baseline first to see how much the score moves by itself; change one thing per round; a gain smaller than that movement is not a gain; if the tuning cases improve and the held-out set does not, revert.
 - Keep eval sets and graders in portable files in the repo, not locked to one vendor platform.
 - **Test the testers**: if tests and code share a mistake, "all green" means nothing. Copy expected values from an authoritative source and cite it; recompute with an independent reference implementation where you can; mutation-test the checker once (break one expectation or inject one error and confirm it fails).
+
+## Reviews that converge (on trial)
+
+Give the reviewer written criteria; "is it good?" gets rubber-stamped. First pass covers everything, later passes only the new changes and open findings. Report the class of problem, not one instance. Default cap: 3 rounds, then stop, rethink the approach or the blueprint, and let a person decide. Running out of rounds is not a pass; an open critical error always blocks. Once tests and grading rules are set, the builder may not edit them while fixing the implementation; if a test looks wrong, log it as a build question for a person.
 
 ## Guardrails & permissions
 
 Layered guardrails (privacy and content safety first, then add from real failures). Human intervention when failure thresholds are exceeded or for high-risk (sensitive, irreversible, costly) actions. Credentials stay outside the agent's environment (inject via proxy). Risky calls can be deferred until a human responds. Run levels: RUN-L0 observe · L1 advise · L2 prepare for approval · L3 bounded execution · L4 continuous agent — most first business practices start at L1.
+
+**Raising autonomy (on trial).** Per task type, by record, decided by the entitled person: log the AI's recommendation next to the human decision; raise one level only after the agreed count and agreement standard with zero critical errors; keep sampling afterwards; on a critical error or a drop below the standard, step back down first. Judge the action's risk, not the model's strength: a stronger model gets no extra authority. An approval comes from an entitled person and covers one version; changed content needs a new approval; another AI's "OK" is not an approval. A step that reads untrusted external content does not also hold high-privilege actions.
 
 ## Release ladder
 
@@ -47,6 +53,8 @@ local build → synthetic tests → representative historical replay → live sh
 ## Long-running (T3)
 
 Runs within sessions; an event inbox (durable table + handler + single worker) for webhooks, schedules and messages; memory stores only what can't be looked up elsewhere; checkpoints; on resume re-verify blueprint and authorization and read back pending external actions; unknown state → query, don't retry blindly; start quiet and earn the user's attention.
+
+**Scheduled runs (on trial):** (1) a cheap scripted precheck decides whether to run; log skips with the reason · (2) read each source from a bookmark, not a fixed time window · (3) a failed read is `tool_error`: name the missing source in the output, don't move its bookmark, never report "nothing new" · (4) mark something sent or written only after a receipt; unclear result → query first, don't resend · (5) the user's preferences are read-only to the agent and re-read every run; if unreadable, stop and say so.
 
 ## Minimal trace events
 

@@ -10,4 +10,4 @@
 2. 删除或改写不宜公开的来源细节（如内部资料编号对应的私有材料）；
 3. 在 [CHANGELOG.md](../../CHANGELOG.md) 中记录。
 
-在此之前，[ENGINEERING.md](../../ENGINEERING.md)（操作版 v1.2-candidate）已包含使用本体系所需的全部定义。
+在此之前，[ENGINEERING.md](../../ENGINEERING.md)（操作版 v1.3-candidate）已包含使用本体系所需的全部定义。

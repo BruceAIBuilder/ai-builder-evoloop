@@ -14,6 +14,7 @@ next: false
 
 | 日期 | 来自 | 改了什么 | 改动 |
 |---|---|---|---|
+| 2026-12-24 | 站长复盘 | 工程体系升到 v1.3 候选版（试行）：说不清想要什么时，AI 先给 2–3 个粗样让你挑；AI 互相审查最多三轮；给 AI 放权要看记录；定时任务读不到资料时要说明，不能写成“没有新情况”；反馈每次变成一处小修改，由人审过才生效 | [PR #25](https://github.com/BruceAIBuilder/ai-builder-evoloop/pull/25) |
 | 2026-12-23 | 站长复盘 | 工程体系升到 v1.2 候选版：多个 AI 同时构建时，“做完”不等于“通过”，每个 AI 一份运行包，同时开几个由人审得过来的数量决定（试行） | [PR #24](https://github.com/BruceAIBuilder/ai-builder-evoloop/pull/24) |
 | 2026-12-19 | 站长复盘 | 新增「快速构建」：先试一个能打开的作品，再复制一段话给你的 AI，改成你自己的版本；首个作品是「认知之镜」 | [PR #22](https://github.com/BruceAIBuilder/ai-builder-evoloop/pull/22) |
 | 2026-12-17 | 站长复盘 | 网站上的「构建回执」改名「旅程反馈」，与方法里的构建回执模板区分开；AI 带你走完一轮、放弃或卡住两次时，会问一次要不要留旅程反馈，只给预填链接，由你自己提交；新增本页 | [PR #21](https://github.com/BruceAIBuilder/ai-builder-evoloop/pull/21) |
