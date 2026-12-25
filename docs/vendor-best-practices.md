@@ -1,6 +1,6 @@
 # 厂商最佳实践 × 三飞轮映射
 
-> 本文用**自己的话**概述各机构公开资料中与 EvoLoop 相关的工程实践，并标注它们落在三飞轮的哪个环节。请以原文为准；各机构的数据为其自身场景中的自报结果，不代表在其他项目中有同等收益。检索与核对日期：2026-12-14。
+> 本文用**自己的话**概述各机构公开资料中与 EvoLoop 相关的工程实践，并标注它们落在三飞轮的哪个环节。请以原文为准；各机构的数据为其自身场景中的自报结果，不代表在其他项目中有同等收益。检索与核对日期：2026-12-14；第 8 节依据所有者提供的网页存档（2026-11-18 抓取），整理于 2026-12-24。
 
 ## 总览：同一结构的四种表述
 
@@ -91,3 +91,33 @@
 | 新启动的 Agent 默认带跳过权限确认的参数 | 不采纳：使用前先改为需要确认 |
 
 Orca 是可选工具，不是使用 EvoLoop 的前提；编排功能目前标为实验性。
+
+## 8. v1.3 新增：Anthropic 与其客户的公开做法
+
+下面都是转述。除 Orca 外，资料全部由 Anthropic 发布，客户案例也经它挑选，数字是各家自报，**不能当作互相独立的证据**。
+
+| 做法 | 来源 | EvoLoop 落点 |
+|---|---|---|
+| 先出多个方向的低保真草样，再混合、细化；规格写得越细，不同投入档位的结果越接近 | [Claude Design 设计师的用法](https://claude.com/resources/articles/how-the-product-designer-who-built-claude-design-uses-it-to-explore-ideas-before-building-them)（2026-07-24）· [Spending your effort](https://claude.dev/blog/spending-your-effort/)（2026-09-25） | §2.2 先看粗样 |
+| 换用新模型后逐个拆掉运行环境里的部件，看哪些仍然有用；Claude Code 对新一代模型删掉八成以上系统提示词，自家编码评测没有可测的下降 | [Harness design](https://www.anthropic.com/engineering/harness-design-long-running-apps)（2026-03-24）· [New rules of context engineering](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/)（2026-07-24）· [Harnessing Claude's intelligence](https://claude.com/resources/articles/harnessing-claudes-intelligence)（2026-04-02） | §3.2 减法 |
+| 审查三轮后请作者重新考虑做法；几轮之后只看新差异；按问题类别报告。审查标准含糊时，核验者容易直接放行 | [Claude Code 团队的代码审查](https://claude.dev/blog/solving-code-review-at-anthropic/)（2026-10-16）· [Multi-agent coordination patterns](https://claude.com/resources/articles/multi-agent-coordination-patterns)（2026-04-10） | §3.6 审查收敛 |
+| 修缺陷先写会失败的测试，修的时候不许改测试 | [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook)（2026-08-21） | §3.6 第 4 条 |
+| 爬坡前先确认评测噪声小于想要的改进；每轮一处改动；训练集变好而测试集不变就撤回 | [Automating eval design and hillclimbing](https://claude.dev/blog/automating-eval-design-and-hillclimbing/)（2026-10-07） | §3.7 爬坡 |
+| ABC Legal：智能体先给建议、由人决定，证明不逊于人之后才自动执行，并继续测量 | [ABC Legal 案例](https://claude.com/resources/articles/how-abc-legal-turned-every-employee-into-a-builder-with-claude-managed-agents)（2026-08-17） | §3.8 逐级放权 |
+| Curative：超出标准的报价起初全由人审批，后来逐步放宽，并加了一个审核智能体，它放不过的再由人批 | [Curative 案例](https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude)（2026-11-10） | §3.8 逐级放权 |
+| Balyasny：更强的模型不因此得到更大权限 | [Balyasny 案例](https://claude.com/resources/articles/working-at-the-frontier-how-balyasny-asset-management-evaluates-and-governs-claude-fable-5)（2026-09-17） | §3.8 看风险不看模型 |
+| 新的 AI 审查者先走影子模式，自动批准要抽查；智能体的批准不算人的批准，批准只对应一个具体提交 | [Anthropic 的开发安全](https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle)（2026-07-21）· 上面的代码审查一文 | §3.8 抽查与批准 |
+| 读不可信内容的智能体不给高权限，动作交给另一个智能体 | [Dynamic workflows](https://claude.dev/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code/)（2026-06-02） | §3.8 读写分开 |
+| 定时任务用书签续读、读取失败要写明、发送得到确认再记账、偏好对智能体只读 | [Building effective agent automations](https://claude.dev/blog/building-effective-agent-automations/)（2026-10-08） | §3.10 第 2–5 条 |
+| 异常检测用确定性脚本，越过阈值才调用模型 | 上面的 SDLC playbook；[Orca](https://github.com/stablyai/orca) 的定时预检是另一个来源 | §3.10 第 1 条 |
+| Warp：改进用的 Skill 定期汇总人的反馈，提一处小修改，走 PR 由人合并 | [Warp 案例](https://claude.com/resources/articles/how-warp-builds-self-improving-agents-on-claude)（2026-08-26）；ABC Legal 的做法相近 | §4.6 反馈变修改 |
+| Asana：人人能对当次任务给反馈，只有管理员和编辑能写进长期记忆 | [Asana 案例](https://claude.com/resources/articles/agents-you-can-coach-how-asana-builds-human-agent-teams-with-claude)（2026-09-29） | §4.6 谁能改长期规则 |
+| 省下的人工审查时间，用回滚率和事故率作护栏；用量只看作活跃信号 | 上面的代码审查一文 · [Slack 案例](https://claude.com/resources/articles/turning-conversation-into-knowledge-how-slack-builds-human-agent-teams)（2026-08-19）· [Claude Code 成本与 ROI](https://claude.com/resources/articles/how-to-manage-costs-and-demonstrate-roi-for-claude-code-on-google-cloud)（2026-10-27） | §5 省时与护栏 |
+
+**没有采纳，或做法不同的：**
+
+- Claude Code 团队让一部分低风险改动在自动检查全绿后直接合并，不要人批准。那里有合并队列、功能开关和快速回滚；多数个人和小团队没有，所以 EvoLoop 不设为默认。
+- 该团队认为没有人需要在脑中保有整个代码库的完整模型，需要时请 AI 现写讲解。这和 EvoLoop 要求人能接管的取向有张力，列为竞争证据。“改哪一块，先请 AI 讲清哪一块”可以作为学习办法。
+- Curative 由审核智能体放行大部分加价申请。EvoLoop 允许用 AI 先筛，但凡是规定要人批准的地方，AI 的同意不能代替。
+- 用合并数量、代码行数证明价值：不采纳，那是产出，不是净价值。
+- 上千智能体协作、自建版本系统、各档模型的价格与选型：与本体系的使用者关系不大，或变化太快，不写进规则。

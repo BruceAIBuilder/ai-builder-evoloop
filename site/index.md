@@ -163,7 +163,7 @@ AI Builder 三飞轮是 AI Builder X 的原创开放方法，完整体系见[三
 AI Builder X 是公益、开放的项目，不以商业为目的。文档与案例采用 CC BY 4.0，Skill 与模板采用 MIT，任何人都可以使用、改编和贡献。做完一次实践？[提交你的案例](/docs/case-protocol)，成功和失败都欢迎。有问题或想法？到[留言板](/feedback)说一声，或者去 [GitHub Discussions](https://github.com/BruceAIBuilder/ai-builder-evoloop/discussions) 讨论。
 
 ::: info 当前状态与引用
-网站与工具包 v0.1、工程体系 v1.2，都是**候选版**。这里的方法是工程设计，尚未经过独立验证，见[路线图](/roadmap)。本页引用的研究都是公开发表的成果，出处列在[愿景与初心的来源](/docs/why-ai-builder#来源)。
+网站与工具包 v0.1、工程体系 v1.3，都是**候选版**。这里的方法是工程设计，尚未经过独立验证，见[路线图](/roadmap)。本页引用的研究都是公开发表的成果，出处列在[愿景与初心的来源](/docs/why-ai-builder#来源)。
 :::
 
 <div class="agent-start agent-start-end">

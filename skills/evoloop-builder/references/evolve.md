@@ -25,7 +25,7 @@ Baseline from reviewable records or proper measurement; define comparison, sampl
 
 ## Net value
 
-`C_total = intent + context + execution + verification + coordination + maintenance + risk`. Unit cost of a qualified task = all related cost in the window ÷ qualified completions ("not computable" if zero). Keep failed-task cost in the numerator. Freed hours ≠ cash saved. Unacceptable risk is a constraint, not a number to offset.
+`C_total = intent + context + execution + verification + coordination + maintenance + risk`. Unit cost of a qualified task = all related cost in the window ÷ qualified completions ("not computable" if zero). Keep failed-task cost in the numerator. Freed hours ≠ cash saved. Define what counts as one finished item before counting; read saved hours together with rework, rollbacks and incidents (if those rise, the time only moved). Usage and token counts show activity, not value. Unacceptable risk is a constraint, not a number to offset.
 
 ## Deviation → where to look
 
@@ -46,6 +46,8 @@ continue · revise · rollback-or-compensate · freeze · stop. Not sunk cost. C
 ## Gated learning loop for assets
 
 After a complex task, a tricky fix, or a non-trivial workflow → propose a **candidate** asset (skill, template, knowledge unit, eval, counter-example) → human approves the write → new-input test → **validated** → real/representative reuse + owner approval → **reusable** (scoped). Prefer targeted patches over rewrites; keep versions. Treat third-party skills as supply chain (review, pin, isolate, scan). Rerun regression evals on every model upgrade. Never let an agent widen permissions or change evaluation rules on its own.
+
+**Turning feedback into edits (on trial).** Capture feedback where the work happens, in the person's words, with the *why*; a thumbs-down alone doesn't say what to change. On a regular schedule, draft one minimal edit as a change request that cites the feedback behind it; a person reviews before it lands. Feedback can be wrong: check it against sources and earlier decisions. Name who may change lasting rules; everyone else's feedback applies to the task at hand. When tidying memory: keep source and date, never auto-edit the owner's decisions, cap how much one pass removes, archive what is taken out, and make wrong memories removable.
 
 ## Evolve yourself (optional, consent-based)
 

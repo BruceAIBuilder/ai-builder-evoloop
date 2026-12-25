@@ -22,6 +22,10 @@ Write "unknown" instead of inventing. Write "N/A + reason" instead of padding.
 
 **CP2 — Ready to build?** (T2/T3) Systems and data reachable and permitted; test environment close to reality; SOPs and edge cases documented; named owners (business owner, domain expert with time, builder, acceptor); security/compliance review started early for high risk.
 
+## When they can't say what good looks like (on trial)
+
+For taste, experience, or a vague "how will we know": make 2–3 cheap, throwaway drafts in clearly different directions, let the person say what to keep and what to drop, then lock acceptance. Drafts use made-up data and only clarify the need: they are not the build and not evidence.
+
 ## Acceptance contract (lock before production testing)
 
 Main metric · critical-error list (zero tolerance) · guardrail metrics · human-in-the-loop checkpoints · disconfirming condition and the action it triggers. Changing it later is a major change that needs re-confirmation.

@@ -4,7 +4,7 @@ description: Turn a completed or in-progress AI building practice into an EvoLoo
 license: MIT
 metadata:
   version: "0.1.0"
-  framework: "AI Builder EvoLoop v1.2-candidate"
+  framework: "AI Builder EvoLoop v1.3-candidate"
   spec: "docs/case-protocol.md"
 ---
 

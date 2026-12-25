@@ -1,10 +1,10 @@
 ---
 title: AI Builder EvoLoop · AI 三飞轮工程体系
 subtitle: Operational Edition — 可交给 AI 直接执行、可提交案例、可持续进化的开放工程体系
-version: v1.2-candidate (Operational Edition)
+version: v1.3-candidate (Operational Edition)
 base: AI Builder EvoLoop Engineering Framework v1.0 Candidate（工程母本，见 docs/framework/）
 status: candidate — 待权利人审查与实践验证
-date: 2026-12-23
+date: 2026-12-24
 language: zh-CN
 ---
 
@@ -171,6 +171,8 @@ EvoLoop 在此之上增加的东西：
 
 `理解 → 重构 → 提出候选 → 检验 → 共识`。AI 先根据已知信息起草，标注假设，只问 1–3 个真正会改变结果的问题；起草与无副作用准备直接做，不等待。
 
+**说不清想要什么时，先看粗样**（试行，见[提案](proposals/2026-feedback-and-autonomy.md)）。涉及审美或体验，或者用户说不清“怎样算好”时，先做 2–3 个便宜、可丢弃、方向明显不同的粗样，请用户指出要什么、不要什么，再锁定验收。粗样用虚构数据，只用来澄清需求，不算构建完成，也不算证据。
+
 ### 2.3 准入两检查点（借鉴 Anthropic FDE 流程，按规模裁剪）
 
 **CP1 值得用 AI 构建吗？**
@@ -273,6 +275,7 @@ EvoLoop 在此之上增加的东西：
 两个反方向的提醒：
 - 不要因为“看起来更先进”而升级；Agent 通常以延迟和成本换效果。
 - 模型变强后，要**反向审视**：能否把子代理折叠回主循环、把其提示词改为 Skill、把其 API 改为工具，并用评测对比（每次只折叠一个，按任务看变化，多次运行防止偶发退化）。
+- 规则、Skill 和检查步骤也要反向审视（试行）：换用更强的模型后，每次去掉一条，用同一套评测对比，没有变差就删掉。安全、权限和如实记录的规则不在删减之列。
 
 **确实用到 S3 并行构建时，加三条规则**（试行，依据与否决条件见[提案](proposals/2026-parallel-build.md)；S0–S2 不需要）：
 
@@ -335,6 +338,13 @@ flowchart TD
 
 **完成定义前置**：在任务开始时写清“完成”包含什么（例如“实现 + 运行测试 + 修复失败 + 记录证据”），否则强模型可能过早停下请求审查，弱约束又可能导致无界运行。
 
+**审查要能收敛**（试行，见[提案](proposals/2026-feedback-and-autonomy.md)）。AI 审、AI 改的循环可能一直转下去，所以：
+
+1. 审查者手里要有写明的标准。只说“看看好不好”，多半会放行。
+2. 首轮看全，之后只看新改动和没解决的问题。发现一个问题，就指出这一类，让构建者一次改全。
+3. 默认最多 3 轮。还没通过就停下来，重新看做法或蓝图，由人决定下一步。轮数用完不等于通过，关键错误没清零不能放行。
+4. 测试和评分规则写定后，构建者修实现时不能改它们；认为测试写错了，就记进[构建问题单](templates/build-questions.md)，由人决定。
+
 ### 3.7 Eval 工程
 
 | 实践 | 要点 |
@@ -345,7 +355,7 @@ flowchart TD
 | Grader 优先级 | 能用代码判定就用代码；语义判断用模型 rubric 评分，并与领域专家人工评分**校准** |
 | 按错误代价加权 | 关键错误权重远高于格式问题 |
 | 多次试验 | 非确定性系统每个用例多次运行，报告波动，不挑最好一次 |
-| 爬坡（Hillclimbing） | 全量运行 → 读 Trace → 按根因聚类失败 → 先修最常见的失败模式 → 重跑检查回归；**设定预算与停止规则**；版本化发布 |
+| 爬坡（Hillclimbing） | 全量运行 → 读 Trace → 按根因聚类失败 → 先修最常见的失败模式 → 重跑检查回归；**设定预算与停止规则**；版本化发布。先把基线重复跑几次，看清分数自己会波动多少；每次只改一处，改进小于波动就不算改进；调优用的用例变好、保留集没变，就撤回 |
 | 检验检验者 | 测试和实现可能犯同一个错，“全部通过”就毫无意义。三层做法：① 预期值由人从权威来源抄录并注明出处；② 能复算的用独立参考实现复算；③ 对检查器做变异测试——故意改坏一个预期或注入一个错误，确认它会报错 |
 | 评测资产可移植 | 评测集与 Grader 以开放格式存放在仓库中，不锁定在任何单一厂商的评测平台 |
 
@@ -357,6 +367,12 @@ flowchart TD
 - **人工介入两类触发**：超过失败阈值（重试/动作次数）；高风险动作（敏感、不可逆、高代价）。
 - **凭据不进入 Agent 环境**：通过代理在出站请求中注入；高风险调用可“延迟”——结束本次运行、保存会话，等待人确认后再继续。
 - **运行级别 RUN-L0…L4**：观察整理 → 分析建议 → 准备待确认 → 边界内执行 → 持续代理。多数首次业务实践从 L1 开始；级别描述工作方式，不是权限令牌。
+- **放权看记录，按任务类型逐级放**（试行，见[提案](proposals/2026-feedback-and-autonomy.md)）：
+  - 先由 AI 给建议、人来决定，两者都记下来。某一类任务达到事先写好的次数和一致标准，并且没有关键错误，才由有权的人上调一级。
+  - 上调后继续抽查。出现关键错误或低于标准，先降回原级，再查原因。
+  - 看动作的风险，不看模型有多强。换了更强的模型，不自动放权；高风险动作仍逐次确认。
+  - 批准必须来自有权的人，而且只对当时那个版本有效，内容改了要重新批准。另一个 AI 说“可以”不算批准。
+  - 读取外部不可信内容的环节，不同时拥有高权限动作。
 - **威胁模型**：目标劫持/提示注入、工具误用、身份与权限滥用、数据外泄、供应链（含第三方 Skill）、记忆污染、级联故障、过度信任、资源失控、评估操纵（参考 OWASP Agentic Applications Top 10）。
 
 ### 3.9 发布阶梯
@@ -374,6 +390,14 @@ flowchart TD
 - 检查点保存最小必要信息；恢复前重新确认蓝图与授权、回读未决外部动作；状态不明不盲目重试。
 - 先“安静”，再逐步赢得用户注意力：用评测调节 Agent 主动打扰的频率。
 
+**定时运行的五条规则**（试行，见[提案](proposals/2026-feedback-and-autonomy.md)）：
+
+1. **先预检**：用便宜的脚本判断这次要不要运行，条件不满足就跳过，并记下原因。
+2. **从上次读到的位置接着读**，不用“最近 24 小时”这类固定时间窗，否则晚跑会漏，早跑会重复。
+3. **读不到不等于没有新情况**：来源读取失败记为 `tool_error`，在结果里写明缺了哪个来源，读取位置不往前移。
+4. **确认成功后才更新记录**：发送或写入拿到回执，才标记已完成。结果不明就先查询，不直接重发。
+5. **用户的偏好和规则由人维护**：AI 只读，每次运行重新读取；读不到就停下说明，不按旧规则继续。
+
 ### 3.11 可观测性
 
 日志（发生了什么）、追踪（完整轨迹：模型调用、工具调用、护栏、交接）、指标（成功率、错误、成本、延迟、人工介入）三者结合。最小 Trace 事件：`run.start · context.resolved · action.proposed/authorized · action.completed/unknown · eval.completed · run.stopped/completed · feedback.recorded · decision.recorded`。不记录密钥与无关个人信息。
@@ -382,7 +406,7 @@ flowchart TD
 
 [`templates/run-record.md`](templates/run-record.md) · [`templates/continuation-package.md`](templates/continuation-package.md) · [`templates/run-package.md`](templates/run-package.md)（含代码代理扩展项）· [`templates/build-receipt.md`](templates/build-receipt.md) · [`templates/build-questions.md`](templates/build-questions.md)
 
-反模式：Agent 数量增长而返工与成本上升 · 把工人报告的“完成”当作检查通过 · 只写“禁止”而工具可任意执行 · 执行者自评代替结果验证 · 部署命令成功就宣布业务成功 · 为让测试通过而修改评分规则。
+反模式：Agent 数量增长而返工与成本上升 · 把工人报告的“完成”当作检查通过 · 只写“禁止”而工具可任意执行 · 把读取失败写成“没有新情况” · 执行者自评代替结果验证 · 部署命令成功就宣布业务成功 · 为让测试通过而修改评分规则。
 
 ---
 
@@ -466,6 +490,13 @@ flowchart TD
    → 依赖/模型/规则变化：暂停 → 复验 → 恢复 / 过期 / 撤销
 ```
 
+**让反馈真的变成修改**（试行，见[提案](proposals/2026-feedback-and-autonomy.md)）。反馈常常随会话结束而消失，可以这样接住：
+
+1. **在干活的地方顺手收**：记下原话和“为什么”。只有点赞或点踩，不知道该改哪里。
+2. **定期汇总，每次只提一处最小修改**：AI 对照反馈起草[变更单](templates/change-request.md)，写明依据哪几条；人审过才合并。
+3. **反馈也可能是错的**：先对照资料和已有决定核对。写明谁能改长期规则，其他人的反馈只作用于当次任务。
+4. **整理记忆要设限**：保留来源和日期；负责人的决定不能被自动删改；单次删减有上限，移出的内容进归档；错误的记忆要能清掉。
+
 - **第三方 Skill 视同供应链**：来源审核、版本锁定、隔离试用、安全扫描后再启用。
 - **每次模型升级都跑回归评测**；成本与漂移设置告警；SOP 与 Agent 指令保持同步，由明确的负责人维护。
 - 复用次数 ≠ 复利：比较后续同类任务的适配时间、人工审核、质量、安全、成本与复用范围。
@@ -538,6 +569,7 @@ C_total = C_intent + C_context + C_execution + C_verification
 ```
 
 - 失败任务的成本保留在分子中；释放的工时不自动等于现金节省。
+- 先定义什么算“完成一件”，再数数量。省下的人时要和返工、回滚、事故一起看：后者上升，说明时间只是挪了地方。使用次数和 token 用量只说明有人在用。
 - 收入、利润、时间、质量、风险分别列示；不可接受的风险是约束，不货币化抵消。
 - 个人学习/生活/创作保留体验、理解、精力、自主性等非货币维度。
 
@@ -637,7 +669,7 @@ C_total = C_intent + C_context + C_execution + C_verification
 | 文档 | 版本 | 关系 |
 |---|---|---|
 | 工程母本 | v1.0 Candidate | 定义与参考规范（发布审查中，见 docs/framework/） |
-| 本操作版 | v1.2-candidate | 在母本基础上增加厂商对齐、Kit 与案例协议；v1.2 增加 S3 并行构建的三条试行规则（§3.2）；不改变母本定义 |
+| 本操作版 | v1.3-candidate | 在母本基础上增加厂商对齐、Kit 与案例协议；v1.2 增加 S3 并行构建的三条试行规则（§3.2）；v1.3 增加六处试行规则：粗样（§2.2）、减法（§3.2）、审查收敛（§3.6）、逐级放权（§3.8）、定时运行（§3.10）、反馈变修改（§4.6）；不改变母本定义 |
 | 通用协作协议 | v3.1 Candidate | 九要素、执行内核等的来源，保持独立版本链 |
 
 ### 11.2 证据边界
@@ -648,7 +680,7 @@ C_total = C_intent + C_context + C_execution + C_verification
 
 ### 11.3 主要参考资料（按飞轮归类的详细解读见 [docs/vendor-best-practices.md](docs/vendor-best-practices.md)）
 
-- Anthropic — [Building effective agents](https://www.anthropic.com/research/building-effective-agents)（2024-12-19）· [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)（2025-09-11）· [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)（2025-09-29）· [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)（2025-11-26）· [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)（2026-01-09）· [How AI assistance impacts the formation of coding skills](https://www.anthropic.com/research/AI-assistance-coding-skills)（2026-01-29）· [How Claude Code is used in practice](https://www.anthropic.com/research/claude-code-expertise)（2026-06-16）· [When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)（2026-10-22）· [Building always-on agents](https://claude.com/resources/articles/building-always-on-agents)（2026-11-13）· [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)（2026-12-07）
+- Anthropic — [Building effective agents](https://www.anthropic.com/research/building-effective-agents)（2024-12-19）· [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)（2025-09-11）· [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)（2025-09-29）· [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)（2025-11-26）· [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)（2026-01-09）· [How AI assistance impacts the formation of coding skills](https://www.anthropic.com/research/AI-assistance-coding-skills)（2026-01-29）· [How Claude Code is used in practice](https://www.anthropic.com/research/claude-code-expertise)（2026-06-16）· [When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)（2026-10-22）· [Building always-on agents](https://claude.com/resources/articles/building-always-on-agents)（2026-11-13）· [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)（2026-12-07）；v1.3 新增的 Anthropic 及其客户资料，见[厂商最佳实践第 8 节](docs/vendor-best-practices.md)
 - OpenAI — [A practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) · [Harness engineering](https://openai.com/index/harness-engineering/)（2026-02-11）· [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) · [Evaluate agent workflows / trace grading](https://developers.openai.com/api/docs/guides/agent-evals/) · [Codex best practices](https://developers.openai.com/codex/learn/best-practices) · [Using skills to accelerate OSS maintenance](https://developers.openai.com/blog/skills-agents-sdk)（2026-03-09）· [Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)（2026-09-11）
 - Nous Research — [Hermes Agent 文档](https://hermes-agent.nousresearch.com/docs/)（学习闭环、Skills 系统）· [GitHub](https://github.com/NousResearch/hermes-agent)
 - Google — [Kaggle 5-Day AI Agents Intensive 白皮书系列](https://cloud.google.com/blog/products/ai-machine-learning/a-devs-guide-to-production-ready-ai-agents)（Introduction to Agents / Tools & MCP / Context Engineering: Sessions & Memory / Agent Quality / Prototype to Production）· [A methodical approach to agent evaluation](https://cloud.google.com/blog/topics/developers-practitioners/a-methodical-approach-to-agent-evaluation)（2025-11-17）· [Driving the Agent Quality Flywheel from Your Coding Agent](https://developers.googleblog.com/driving-the-agent-quality-flywheel-from-your-coding-agent/)（2026-06-30）· [The Outer Loop, Insights First](https://developers.googleblog.com/en/the-outer-loop-insights-first-an-ambient-quality-agent-that-diagnoses-your-production-agent/)（2026-10-08）· [Gemini CLI Agent Skills](https://geminicli.com/docs/cli/skills/)
@@ -657,4 +689,4 @@ C_total = C_intent + C_context + C_execution + C_verification
 
 ---
 
-**Blueprint. Build. Evolve.** — *AI Builder EvoLoop · Engineering System v1.2-candidate*
+**Blueprint. Build. Evolve.** — *AI Builder EvoLoop · Engineering System v1.3-candidate*

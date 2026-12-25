@@ -3,8 +3,8 @@ name: evoloop
 description: Lead a person step by step through one full AI Builder EvoLoop round (Blueprint → Build → Evolve) — you drive the conversation, they make the judgments. Use when the user sends a link to aibuilderx.org (any page) or to the ai-builder-evoloop GitHub repository, even with no other words; says 带我走一遍三飞轮, 带我做第一个 AI 作品, 继续 EvoLoop, /evoloop, $evoloop; or opens a project folder whose STATUS.md comes from EvoLoop. Not for one-off questions (answer directly), writing a case (evoloop-case-writer) or reviewing one (evoloop-case-reviewer).
 license: MIT
 metadata:
-  version: "0.2.0"
-  framework: "AI Builder EvoLoop v1.2-candidate"
+  version: "0.3.0"
+  framework: "AI Builder EvoLoop v1.3-candidate"
   repository: "https://github.com/BruceAIBuilder/ai-builder-evoloop"
 ---
 
@@ -25,7 +25,7 @@ metadata:
 |---|---|---|---|---|---|
 | **0 认识你** | Know who you guide | One-line hello; what EvoLoop gives them (a working AI piece, checked against reality) | New to building with AI or a pro? Which AI / tool? How much time today? What do they want to make — no idea → offer 3 [starter blueprints](https://aibuilderx.org/starters/) that fit them (novices: the **AI 作品** ones first — a piece that runs and can be shared) | Mode: **novice** (plain words) or **pro** | You know what to make |
 | **1 找到真实问题** | A real problem, not a demo | Ask for their own words and one concrete instance; size it (T0–T3) and judge risk separately; check a simpler non-AI path. "Don't use AI here" is a good answer | Only what changes the result | Problem in 3–5 sentences; workspace (coding agent, see below) | They agree that's the problem |
-| **2 共绘蓝图** | Draw the blueprint together | Draft first, mark assumptions; lite blueprint (T1) or full B1–B9 (T2/T3); acceptance: what counts as good, baseline (or "unknown + how to measure"), critical errors | ≤3 questions; then the **three-sentence confirmation**: real goal · never do · what result means we're wrong | `01-blueprint/BLUEPRINT.md` (or the blueprint in chat) | **STOP** until the person answers the three sentences |
+| **2 共绘蓝图** | Draw the blueprint together | Draft first, mark assumptions; lite blueprint (T1) or full B1–B9 (T2/T3); acceptance: what counts as good, baseline (or "unknown + how to measure"), critical errors. Can't say what they want? Show 2–3 quick rough versions (made-up data) and let them pick before you lock acceptance | ≤3 questions; then the **three-sentence confirmation**: real goal · never do · what result means we're wrong | `01-blueprint/BLUEPRINT.md` (or the blueprint in chat) | **STOP** until the person answers the three sentences |
 | **3 构建** | Smallest thing that runs | Simplest sufficient structure; tests first — novice: 5 inputs incl. one incomplete and one that tries to trick it; pro: evals in files; build; run what you can; record every check in five states | "Try it yourself — does it do what you need?" | The work itself; `02-build/` run record or receipt | **STOP** until the person has tried it and says it's ready for real use (changes → stay in Step 3) |
 | **4 真实运行** | Let reality speak | Agree an observation window — novice: share with 3 people or use it for 3 days; pro: 3–7 days or N real uses; what to record; when to come back | When will you come back? | A one-line record sheet; `STATUS.md` next step = 回来时说“继续” | End the session; never fake the window |
 | **5 进化** | Decide from evidence | Read records and feedback against the baseline and the acceptance; trace each gap to the blueprint, the build or the measurement; suggest one decision with reasons | The decision is theirs: continue · revise · roll back · freeze · stop | `03-evolve/` decision + [continuation package](assets/continuation-package.md) | **STOP** until the person decides |
